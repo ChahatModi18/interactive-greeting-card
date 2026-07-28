@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Interactive Festival & Greeting Card</title>
 
   <!-- OPENGRAPH & TWITTER META TAGS FOR WHATSAPP PREVIEWS -->
@@ -43,38 +43,40 @@
     /* CANVAS VISUAL BACKGROUND LAYER (STEPS 2 & 3) */
     canvas { display: block; width: 100vw; height: 100vh; cursor: pointer; position: absolute; top: 0; left: 0; z-index: 1; }
     
-    /* OVERLAY SCREENS STYLING */
+    /* OVERLAY SCREENS STYLING - FULLY MOBILE RESPONSIVE */
     .overlay-screen {
       position: absolute; top: 0; left: 0; width: 100%; height: 100%;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       z-index: 10; transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-      overflow-y: auto; padding: 20px 0;
+      overflow-y: auto; padding: 15px; -webkit-overflow-scrolling: touch;
     }
 
     .overlay-screen.hidden { opacity: 0; pointer-events: none; transform: scale(1.05); }
 
-    /* STEP 1: BRIGHT FROSTED GLASS FORM CARD */
+    /* STEP 1: BRIGHT FROSTED GLASS FORM CARD (RESPONSIVE MAX-WIDTH) */
     .input-card {
-      background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(20px);
-      padding: 24px 26px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.9);
-      display: flex; flex-direction: column; align-items: center; gap: 8px; width: 390px;
+      background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 20px 18px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.9);
+      display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%; max-width: 390px;
       box-shadow: 0 20px 40px rgba(99, 102, 241, 0.12), 0 10px 20px rgba(0, 0, 0, 0.05); z-index: 3;
+      margin: auto;
     }
 
     .input-card h2 {
       background: linear-gradient(135deg, #4f46e5, #d97706, #e11d48);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      font-size: 1.35rem; margin-bottom: 4px; letter-spacing: 1px; font-weight: 800;
+      font-size: 1.25rem; margin-bottom: 2px; letter-spacing: 1px; font-weight: 800;
     }
 
-    .input-card label { color: #312e81; font-size: 0.82rem; font-weight: 600; align-self: flex-start; }
+    .input-card label { color: #312e81; font-size: 0.78rem; font-weight: 600; align-self: flex-start; }
 
-    .input-row { display: flex; gap: 8px; width: 100%; }
+    .input-row { display: flex; gap: 6px; width: 100%; }
 
     .input-card input, .input-card select, .reply-box textarea, .input-card textarea {
-      padding: 8px 12px; border-radius: 12px; border: 1px solid #cbd5e1;
-      background: rgba(255, 255, 255, 0.9); color: #1e1b4b; font-family: inherit;
-      font-size: 0.88rem; outline: none; width: 100%; transition: border-color 0.2s, box-shadow 0.2s;
+      padding: 8px 10px; border-radius: 12px; border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.95); color: #1e1b4b; font-family: inherit;
+      font-size: 0.85rem; outline: none; width: 100%; transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .input-card input:focus, .input-card select:focus, .input-card textarea:focus {
@@ -85,27 +87,27 @@
     .input-card optgroup { background: #f8fafc; color: #4338ca; font-weight: bold; }
     .input-card option { background: #ffffff; color: #1e1b4b; }
 
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; margin-top: 6px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-top: 4px; }
 
     .btn-main {
-      flex: 1 1 100%; padding: 11px 16px;
+      flex: 1 1 100%; padding: 10px 14px;
       background: linear-gradient(135deg, #4f46e5, #7c3aed);
       border: none; border-radius: 20px; color: white; font-weight: bold;
-      cursor: pointer; font-size: 0.95rem; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.35);
+      cursor: pointer; font-size: 0.9rem; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.35);
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .btn-whatsapp {
-      flex: 1; padding: 9px 12px; background: #25D366;
+      flex: 1; padding: 8px 10px; background: #25D366;
       border: none; border-radius: 20px; color: white; font-weight: bold;
-      cursor: pointer; font-size: 0.82rem; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+      cursor: pointer; font-size: 0.78rem; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
       transition: transform 0.2s;
     }
 
     .btn-share {
-      flex: 1; padding: 9px 12px; background: rgba(255, 215, 0, 0.2);
+      flex: 1; padding: 8px 10px; background: rgba(255, 215, 0, 0.2);
       border: 1px solid #ffd700; border-radius: 20px; color: #ffd700;
-      font-weight: bold; cursor: pointer; font-size: 0.82rem;
+      font-weight: bold; cursor: pointer; font-size: 0.78rem;
       transition: background 0.2s, transform 0.2s, border-color 0.2s;
     }
 
@@ -118,9 +120,10 @@
     }
 
     .envelope-prompt {
-      color: #ffd700; font-size: 1.1rem; font-weight: bold;
+      color: #ffd700; font-size: 1rem; font-weight: bold;
       margin-top: 20px; text-shadow: 0 0 10px rgba(255,215,0,0.8);
       animation: pulse 1.5s infinite alternate;
+      text-align: center;
     }
 
     @keyframes pulse {
@@ -129,7 +132,7 @@
     }
 
     .envelope-wrapper {
-      position: relative; width: 280px; height: 175px;
+      position: relative; width: 260px; height: 160px;
       cursor: pointer; transform-style: preserve-3d;
       transition: transform 0.8s ease-in-out;
     }
@@ -137,7 +140,7 @@
     .envelope-wrapper.flipping { transform: rotateY(180deg); }
 
     .envelope-wrapper.open {
-      transform: rotateY(180deg) translateY(140px) scale(0.5);
+      transform: rotateY(180deg) translateY(120px) scale(0.45);
       opacity: 0; transition: transform 1s ease-in-out, opacity 0.8s ease-in-out 0.2s;
     }
 
@@ -151,35 +154,35 @@
       background: linear-gradient(135deg, #e0ac24 0%, #b8860b 100%);
       border: 2px solid #ffd700; display: flex; flex-direction: column;
       justify-content: center; align-items: center; color: #1a002c;
-      font-weight: bold; font-family: 'Georgia', serif; text-align: center; padding: 15px;
+      font-weight: bold; font-family: 'Georgia', serif; text-align: center; padding: 12px;
     }
 
     .envelope-front .stamp {
-      position: absolute; top: 12px; right: 12px; width: 34px; height: 40px;
+      position: absolute; top: 10px; right: 10px; width: 30px; height: 36px;
       border: 2px dashed #a81c1c; background: #fff; display: flex;
-      justify-content: center; align-items: center; font-size: 18px;
+      justify-content: center; align-items: center; font-size: 16px;
     }
 
     .envelope-front .to-text {
-      font-size: 1rem; color: #3a0007; text-transform: uppercase; letter-spacing: 1px;
+      font-size: 0.9rem; color: #3a0007; text-transform: uppercase; letter-spacing: 1px;
     }
 
     .envelope-back { background: #c58f17; transform: rotateY(180deg); }
 
     .envelope-flap {
       position: absolute; top: 0; left: 0; width: 0; height: 0;
-      border-left: 140px solid transparent; border-right: 140px solid transparent;
-      border-top: 100px solid #fce181; transform-origin: top;
+      border-left: 130px solid transparent; border-right: 130px solid transparent;
+      border-top: 90px solid #fce181; transform-origin: top;
       transition: transform 0.6s ease; z-index: 3;
     }
 
     .envelope-wrapper.unsealing .envelope-flap { transform: rotateX(180deg); z-index: 1; }
 
     .seal {
-      width: 44px; height: 44px; background: #a81c1c; border-radius: 50%;
-      position: absolute; top: 72px; left: 118px; z-index: 4; border: 2px solid #ffd700;
+      width: 40px; height: 40px; background: #a81c1c; border-radius: 50%;
+      position: absolute; top: 65px; left: 110px; z-index: 4; border: 2px solid #ffd700;
       display: flex; justify-content: center; align-items: center; color: #ffd700;
-      font-size: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.4); transition: opacity 0.3s;
+      font-size: 18px; box-shadow: 0 4px 8px rgba(0,0,0,0.4); transition: opacity 0.3s;
     }
 
     .envelope-wrapper.unsealing .seal { opacity: 0; }
@@ -188,22 +191,23 @@
     .card-overlay {
       position: absolute; top: 0; left: 0; width: 100%; height: 100%;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
-      pointer-events: none; text-align: center; color: #fff; padding: 20px;
-      opacity: 0; transition: opacity 1.5s ease-in-out; z-index: 5;
+      pointer-events: none; text-align: center; color: #fff; padding: 15px;
+      opacity: 0; transition: opacity 1.5s ease-in-out; z-index: 5; overflow-y: auto;
     }
 
     .card-overlay.visible { opacity: 1; pointer-events: auto; }
 
     h1 {
-      font-size: 2.2rem; color: #ffd700; text-shadow: 0 0 15px rgba(255, 215, 0, 0.9);
-      margin-bottom: 20px; letter-spacing: 2px; font-weight: bold;
+      font-size: 1.6rem; color: #ffd700; text-shadow: 0 0 15px rgba(255, 215, 0, 0.9);
+      margin-bottom: 12px; letter-spacing: 1px; font-weight: bold;
     }
 
     .shloka {
-      font-size: 1.25rem; color: #ffd700; opacity: 0; transition: opacity 2s ease-in;
-      font-weight: bold; line-height: 1.8; text-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
-      cursor: pointer; pointer-events: auto; padding: 10px 18px; border-radius: 12px;
+      font-size: 1.05rem; color: #ffd700; opacity: 0; transition: opacity 2s ease-in;
+      font-weight: bold; line-height: 1.6; text-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+      cursor: pointer; pointer-events: auto; padding: 8px 12px; border-radius: 12px;
       transition: background 0.3s, transform 0.2s, opacity 2s ease-in;
+      max-width: 100%;
     }
 
     .shloka:hover {
@@ -214,59 +218,62 @@
     .shloka.visible { opacity: 1; }
 
     .shloka-hint {
-      font-size: 0.8rem; color: #fce181; opacity: 0.85; font-weight: normal;
-      margin-top: 5px; display: block; font-style: italic;
+      font-size: 0.75rem; color: #fce181; opacity: 0.85; font-weight: normal;
+      margin-top: 4px; display: block; font-style: italic;
     }
 
     .greeting {
-      font-family: 'Consolas', monospace; font-size: 1.05rem; color: #ffffff;
-      margin-top: 20px; min-height: 180px; white-space: pre-line; line-height: 1.6;
-      max-width: 650px; width: 100%; pointer-events: none;
+      font-family: 'Consolas', monospace; font-size: 0.92rem; color: #ffffff;
+      margin-top: 15px; min-height: 140px; white-space: pre-line; line-height: 1.5;
+      max-width: 600px; width: 100%; pointer-events: none;
       text-shadow: 0 0 8px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,0.9);
     }
 
     .card-action-bar {
-      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
-      margin-top: 20px; opacity: 0; pointer-events: none; transition: opacity 1s ease;
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin-top: 15px; opacity: 0; pointer-events: none; transition: opacity 1s ease;
     }
 
     .card-action-bar.visible { opacity: 1; pointer-events: auto; }
 
     /* PERMANENT COPYRIGHT WATERMARK FOOTER */
     .app-footer-watermark {
-      position: fixed; bottom: 8px; left: 0; width: 100%;
-      text-align: center; font-size: 0.75rem; color: rgba(255, 255, 255, 0.65);
+      position: fixed; bottom: 6px; left: 0; width: 100%;
+      text-align: center; font-size: 0.7rem; color: rgba(255, 255, 255, 0.65);
       z-index: 15; pointer-events: none; font-family: 'Consolas', monospace;
       letter-spacing: 0.5px; text-shadow: 0 1px 3px rgba(0,0,0,0.9);
     }
     .form-screen-footer {
-      margin-top: 12px; color: #4338ca; opacity: 0.8; font-size: 0.75rem; text-align: center;
+      margin-top: 10px; color: #4338ca; opacity: 0.8; font-size: 0.7rem; text-align: center;
     }
 
     /* MODAL POPUPS */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex; justify-content: center; align-items: center;
       z-index: 20; opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+      padding: 15px;
     }
 
     .modal-overlay.active { opacity: 1; pointer-events: auto; }
 
     .modal-box {
       background: #1a002c; border: 1px solid #ffd700; border-radius: 15px;
-      padding: 22px; width: 360px; text-align: center; color: #fff;
-      display: flex; flex-direction: column; gap: 12px;
+      padding: 18px; width: 100%; max-width: 340px; text-align: center; color: #fff;
+      display: flex; flex-direction: column; gap: 10px;
       box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
     }
 
-    .modal-box h3 { color: #ffd700; font-size: 1.1rem; }
-    .modal-box p { font-size: 0.95rem; line-height: 1.6; color: #fce181; font-style: italic; }
+    .modal-box h3 { color: #ffd700; font-size: 1rem; }
+    .modal-box p { font-size: 0.88rem; line-height: 1.5; color: #fce181; font-style: italic; }
 
     .toast {
-      position: fixed; bottom: 35px; background: #ffd700; color: #000;
-      padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;
+      position: fixed; bottom: 30px; background: #ffd700; color: #000;
+      padding: 7px 14px; border-radius: 20px; font-weight: bold; font-size: 0.8rem;
       opacity: 0; transition: opacity 0.4s ease; pointer-events: none; z-index: 100;
+      left: 50%; transform: translateX(-50%); white-space: nowrap;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -306,7 +313,7 @@
       <label id="recipientLabel" style="margin-top: 2px;">Recipient's Name & Title:</label>
       <div class="input-row">
         <input type="text" id="teacherName" placeholder="e.g. Sharma" />
-        <select id="salutation" style="width: 110px;" onchange="onSalutationChange()">
+        <select id="salutation" style="width: 100px;" onchange="onSalutationChange()">
           <option value="Sir">Sir</option>
           <option value="Ma'am">Ma'am</option>
           <option value="Guruji">Guruji</option>
@@ -314,7 +321,7 @@
           <option value="">-- None --</option>
         </select>
         <!-- Custom Salutation Input Field for Custom Recipient -->
-        <input type="text" id="customSalutation" placeholder="Title/Role" style="display:none; width: 120px;" />
+        <input type="text" id="customSalutation" placeholder="Title/Role" style="display:none; width: 110px;" />
       </div>
 
       <label style="margin-top: 2px;">Select Sanskrit Shloka:</label>
@@ -324,7 +331,7 @@
 
       <label style="margin-top: 2px;">Your Role / Relationship:</label>
       <div class="input-row">
-        <select id="designation" style="width: 120px;">
+        <select id="designation" style="width: 110px;">
           <option value="Student">Student</option>
           <option value="Son">Son</option>
           <option value="Daughter">Daughter</option>
@@ -381,7 +388,7 @@
 
         <option value="custom">-- Write Custom Message --</option>
       </select>
-      <textarea id="customMessage" style="height: 55px; resize: none;" placeholder="Write or edit your message here..."></textarea>
+      <textarea id="customMessage" style="height: 50px; resize: none;" placeholder="Write or edit your message here..."></textarea>
 
       <div class="btn-group">
         <button class="btn-main" onclick="generateAndShowEnvelope()">✨ Generate & View Card</button>
@@ -444,7 +451,7 @@
         <input type="text" id="respondingTeacherName" placeholder="Your Name / Title" />
       </div>
 
-      <textarea id="teacherReplyText" placeholder="Write a response..."></textarea>
+      <textarea id="teacherReplyText" style="height: 60px; resize: none;" placeholder="Write a response..."></textarea>
       
       <div class="btn-group">
         <button class="btn-main" style="background: linear-gradient(45deg, #ffd700, #ff8c00); color: #000;" onclick="speakBlessing()">🗣️ Voice Message</button>
@@ -467,7 +474,6 @@
       height = canvas.height = window.innerHeight;
     });
 
-    // COMPREHENSIVE MAPPED SHLOKA DATABASE WITH DETAILED CONTEXTS & YOUTH/EVERGREEN FOCUS
     const SHLOKA_DATA = {
       "1": {
         category: ["teacher", "mentor", "gurupurnima", "teachersday", "custom"],
@@ -604,9 +610,7 @@
       });
     }
 
-    function onSalutationChange() {
-      // Helper function if needed when salutation dropdown changes
-    }
+    function onSalutationChange() {}
 
     function onRecipientCategoryChange() {
       const cat = document.getElementById('recipientCategory').value;
@@ -686,7 +690,6 @@
       document.getElementById('shlokaModal').classList.toggle('active', show);
     }
 
-    // HYDRATE STATE FROM URL (SHORTER & NORMAL PARAMETERS)
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('customMessage').value = ALL_MESSAGE_PRESETS["gp_evergreen"];
       updateShlokaDropdown();
@@ -759,7 +762,6 @@
       window.location.href = window.location.pathname;
     }
 
-    // SHORTER & NORMAL URL SERIALIZATION PARAMETERS
     function getGeneratedURL() {
       const o = encodeURIComponent(document.getElementById('occasionSelect').value);
       const c = encodeURIComponent(document.getElementById('recipientCategory').value);
@@ -840,7 +842,6 @@
       const occTitle = OCCASION_HEADINGS[occKey] || "Greeting Card";
       const url = getGeneratedURL();
 
-      // RECIPIENT FORMATTING FOR WHATSAPP (INCLUDES NAME + TITLE OR JUST NAME IF NONE CHOSEN)
       let recipientDisplay = teacher ? `${teacher}${title ? ' ' + title : ''}` : (title || "Respected One");
 
       const sender = student ? `${student}${studentClass ? ' (' + studentClass + ')' : ''}` : `Your ${designation}`;
@@ -922,10 +923,6 @@
 
       safeCopyToClipboard(fullUrl, "Reply card link copied!");
     }
-
-    // =========================================================================
-    // 🎨 RESTORED WARM ATMOSPHERIC CANVAS ANIMATION ENGINE
-    // =========================================================================
 
     class Star {
       constructor() {
