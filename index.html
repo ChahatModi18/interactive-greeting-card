@@ -310,6 +310,7 @@
           <option value="Sir">Sir</option>
           <option value="Ma'am">Ma'am</option>
           <option value="Guruji">Guruji</option>
+          <option value="Friend">Friend</option>
           <option value="">-- None --</option>
         </select>
         <!-- Custom Salutation Input Field for Custom Recipient -->
@@ -330,6 +331,7 @@
           <option value="Child">Child</option>
           <option value="Mentee">Mentee</option>
           <option value="Best Friend">Best Friend</option>
+          <option value="Friend">Friend</option>
           <option value="Disciple">Disciple</option>
           <option value="Alumnus">Alumnus</option>
           <option value="Well Wisher">Well Wisher</option>
@@ -646,7 +648,7 @@
           label.textContent = `${cat === 'friend' ? "Best Friend's" : "Sibling's"} Name:`;
           document.getElementById('teacherName').placeholder = "e.g. Alex / Priya";
           designationSelect.value = cat === 'friend' ? "Best Friend" : "Child";
-          salutationSelect.value = "";
+          salutationSelect.value = "Friend";
           document.getElementById('presetSelect').value = "f_friend_guide";
         } else {
           label.textContent = "Recipient's Name & Title:";
