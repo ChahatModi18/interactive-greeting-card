@@ -300,14 +300,13 @@
           <option value="Ma'am">Ma'am</option>
           <option value="Guruji">Guruji</option>
         </select>
+        <!-- Custom Salutation Input Field for Custom Recipient -->
+        <input type="text" id="customSalutation" placeholder="Title/Role" style="display:none; width: 120px;" />
       </div>
 
       <label style="margin-top: 2px;">Select Sanskrit Shloka:</label>
       <select id="shlokaSelect">
-        <option value="1">1. Gurorapi Vachah Pathyam (Evergreen Words)</option>
-        <option value="2">2. Ajnana Timirandhasya (Torch of Wisdom)</option>
-        <option value="3">3. Vidya Dadati Vinayam (Virtue & Humility)</option>
-        <option value="4">4. Ajnana Hrid-Granthi (Destroyer of Doubts)</option>
+        <!-- Dynamically populated based on Recipient & Occasion -->
       </select>
 
       <label style="margin-top: 2px;">Your Role / Relationship:</label>
@@ -321,6 +320,7 @@
           <option value="Best Friend">Best Friend</option>
           <option value="Disciple">Disciple</option>
           <option value="Alumnus">Alumnus</option>
+          <option value="Well Wisher">Well Wisher</option>
         </select>
         <input type="text" id="studentPosition" placeholder="Class / Org / Year" />
       </div>
@@ -446,22 +446,100 @@
       height = canvas.height = window.innerHeight;
     });
 
+    // COMPREHENSIVE SHLOKA DATABASE MAPPED BY RECIPIENTS & FESTIVALS
     const SHLOKA_DATA = {
-      "1": {
-        text: "गुरोरपि वचः पथ्यं न तु वाक्यं विचारतः ।<br>गुरुवाक्यामृतं पीत्वा न पुनर्जायते तमः ॥",
-        meaning: "“The teachings of a Guru are ever-beneficial and require no doubt. Drinking the nectar of a teacher's words ensures that darkness never enters one's life again.”"
+      // TEACHER / GURU / MENTOR
+      "guru_1": {
+        category: ["teacher", "mentor"],
+        label: "Gurur Brahma Gurur Vishnu (Supreme Trinity)",
+        text: "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ।<br>गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
+        meaning: "“The Guru is Brahma (the Creator), the Guru is Vishnu (the Preserver), and the Guru is Shiva (the Destroyer). The Guru is the supreme divinity in human form. Salutations to that revered Guru.”"
       },
-      "2": {
+      "guru_2": {
+        category: ["teacher", "mentor"],
+        label: "Ajnana Timirandhasya (Torch of Wisdom)",
         text: "अज्ञानतिमिरान्धस्य ज्ञानाञ्जनशलाकया ।<br>चक्षुरुन्मीलितं येन तस्मै श्रीगुरवे नमः ॥",
         meaning: "“Salutations to the revered Guru who opens the eyes of a seeker blinded by the darkness of ignorance, using the illumination stick of wisdom.”"
       },
-      "3": {
-        text: "विद्या ददाति विनयं विनयाद्याति पात्रताम् ।<br>पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम् ॥",
-        meaning: "“True knowledge bestowed by a teacher brings humility; from humility comes worthy character, purpose, and lasting happiness.”"
+      "guru_3": {
+        category: ["teacher", "mentor"],
+        label: "Gurorapi Vachah Pathyam (Evergreen Words)",
+        text: "गुरोरपि वचः पथ्यं न तु वाक्यं विचारतः ।<br>गुरुवाक्यामृतं पीत्वा न पुनर्जायते तमः ॥",
+        meaning: "“The teachings of a Guru are ever-beneficial and require no doubt. Drinking the nectar of a teacher's words ensures that darkness never enters one's life again.”"
       },
-      "4": {
-        text: "अज्ञानहृद्ग्रन्थिभिदो ज्ञानभास्करमूर्तये ।<br>सर्वसंशयसंहर्त्रे तस्मै श्रीगुरवे नमः ॥",
-        meaning: "“Salutations to the Guru, who is like the blazing Sun of knowledge, untying the knots of ignorance in the heart and destroying all doubts.”"
+
+      // MOTHER (MOM)
+      "mom_1": {
+        category: ["mom"],
+        label: "Mata Gurunam Gurutasi (Highest Guru)",
+        text: "नास्ति मातृसमा छाया नास्ति मातृसमा गतिः ।<br>नास्ति मातृसमं त्राणं नास्ति मातृसमा प्रपा ॥",
+        meaning: "“There is no shade equal to a mother, no shelter like a mother, no protection like a mother, and no giver of life like a mother.”"
+      },
+      "mom_2": {
+        category: ["mom"],
+        label: "Mata Bhumih Putro Aham (Mother Earth & Love)",
+        text: "माता भूमिः पुत्रो अहम् पृथिव्याः ।<br>उपासते जननीं सर्वसत्त्वाः ॥",
+        meaning: "“The Mother is as sacred and nourishing as Earth itself, and I am her child. Salutations to the unconditional love of a mother.”"
+      },
+
+      // FATHER (DAD)
+      "dad_1": {
+        category: ["dad"],
+        label: "Pita Swargah Pita Dharmah (Pillar & Heaven)",
+        text: "पिता स्वर्गः पिता धर्मः पिता हि परमं तपः ।<br>पितरि प्रीतिमापन्ने प्रीयन्ते सर्वदेवताः ॥",
+        meaning: "“Father is Heaven, Father is Righteousness, Father is the ultimate austerity. When the Father is pleased, all divine forces are pleased.”"
+      },
+
+      // PARENTS (MOM & DAD)
+      "parents_1": {
+        category: ["parents"],
+        label: "Matru Devo Bhava, Pitru Devo Bhava (Divine Parents)",
+        text: "मातृदेवो भव । पितृदेवो भव ।<br>आचार्यदेवो भव । अतिथिदेवो भव ॥",
+        meaning: "“Honor your Mother as Divine, honor your Father as Divine, honor your Teacher as Divine, and honor your Guest as Divine.”"
+      },
+
+      // FRIENDS & SIBLINGS
+      "friend_1": {
+        category: ["friend", "sibling"],
+        label: "Amritam Bandhutvam (True Friendship Nectar)",
+        text: "परोक्षे कार्यहन्तारं प्रत्यक्षे प्रियवादिनम् ।<br>वर्जयेत्तादृशं मित्रं विषकुम्भं पयोमुखम् ॥",
+        meaning: "“Cherish a true friend whose guidance keeps you grounded, whose loyalty is steadfast, and whose friendship is like pure nectar.”"
+      },
+      "friend_2": {
+        category: ["friend", "sibling"],
+        label: "Dhane Tyage Cha Mitram (True Companionship)",
+        text: "उत्सवे व्यसने चैव दुर्भिक्षे राष्ट्रविप्लवे ।<br>राजद्वारे श्मशाने च यस्तिष्ठति स बान्धवः ॥",
+        meaning: "“He who stands by you in times of joy, in sorrow, in adversity, and in every phase of life is a true friend and sibling.”"
+      },
+
+      // DIWALI FESTIVAL
+      "diwali_1": {
+        category: ["diwali"],
+        label: "Tamaso Ma Jyotirgamaya (Darkness to Light)",
+        text: "ॐ असतो मा सद्गमय ।<br>तमसो मा ज्योतिर्गमय । मृत्युोर्मा अमृतं गमय ॥",
+        meaning: "“Lead us from falsehood to truth, lead us from darkness to light, lead us from mortality to immortality.”"
+      },
+      "diwali_2": {
+        category: ["diwali"],
+        label: "Shubham Karoti Kalyanam (Auspicious Light)",
+        text: "शुभं करोति कल्याणमारोग्यं धनसम्पदा ।<br>शत्रुबुद्धिविनाशाय दीपज्योतिर्नमोऽस्तु ते ॥",
+        meaning: "“Salutations to the light of the lamp that brings auspiciousness, health, prosperity, and destroys all negative thoughts.”"
+      },
+
+      // NEW YEAR FESTIVAL
+      "newyear_1": {
+        category: ["newyear"],
+        label: "Sarve Bhavantu Sukhinah (Universal Peace & Joy)",
+        text: "सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ।<br>सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥",
+        meaning: "“May all beings be happy, may all beings be healthy and free from illness, may all see good in everything, and may no one suffer.”"
+      },
+
+      // GENERAL / CUSTOM
+      "custom_1": {
+        category: ["custom"],
+        label: "Vidya Dadati Vinayam (Virtue & Humility)",
+        text: "विद्या ददाति विनयं विनयाद्याति पात्रताम् ।<br>पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम् ॥",
+        meaning: "“True knowledge bestowed brings humility; from humility comes worthy character, purpose, and lasting happiness.”"
       }
     };
 
@@ -500,45 +578,93 @@
       "newyear": "ny_wishes"
     };
 
+    // DYNAMICALLY POPULATE SHLOKAS ACCORDING TO RECIPIENT CATEGORY & FESTIVAL
+    function updateShlokaDropdown() {
+      const cat = document.getElementById('recipientCategory').value;
+      const occasion = document.getElementById('occasionSelect').value;
+      const shlokaSelect = document.getElementById('shlokaSelect');
+
+      shlokaSelect.innerHTML = '';
+
+      let matchingKeys = [];
+
+      // Check occasion-specific shlokas first (e.g. Diwali / New Year)
+      if (occasion === 'diwali' || occasion === 'newyear') {
+        matchingKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].category.includes(occasion));
+      }
+
+      // If no occasion-specific ones or for Guru Purnima/Teacher's Day, match recipient category
+      if (matchingKeys.length === 0) {
+        matchingKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].category.includes(cat));
+      }
+
+      // Fallback if no specific match found
+      if (matchingKeys.length === 0) {
+        matchingKeys = Object.keys(SHLOKA_DATA);
+      }
+
+      matchingKeys.forEach(key => {
+        const opt = document.createElement('option');
+        opt.value = key;
+        opt.textContent = SHLOKA_DATA[key].label;
+        shlokaSelect.appendChild(opt);
+      });
+    }
+
     function onRecipientCategoryChange() {
       const cat = document.getElementById('recipientCategory').value;
       const salutationSelect = document.getElementById('salutation');
+      const customSalutationInput = document.getElementById('customSalutation');
       const designationSelect = document.getElementById('designation');
       const label = document.getElementById('recipientLabel');
 
-      if (cat === 'mom') {
-        label.textContent = "Mother's Name / Title:";
-        document.getElementById('teacherName').placeholder = "e.g. Mom / Mummy";
-        designationSelect.value = "Child";
-        salutationSelect.value = "Ma'am";
-        document.getElementById('presetSelect').value = "p_mom_love";
-      } else if (cat === 'dad') {
-        label.textContent = "Father's Name / Title:";
-        document.getElementById('teacherName').placeholder = "e.g. Dad / Papa";
-        designationSelect.value = "Child";
-        salutationSelect.value = "Sir";
-        document.getElementById('presetSelect').value = "p_dad_pillar";
-      } else if (cat === 'parents') {
-        label.textContent = "Parents' Names / Title:";
-        document.getElementById('teacherName').placeholder = "e.g. Mom & Dad";
-        designationSelect.value = "Child";
-        salutationSelect.value = "Guruji";
-        document.getElementById('presetSelect').value = "p_parents_first";
-      } else if (cat === 'friend') {
-        label.textContent = "Best Friend's Name:";
-        document.getElementById('teacherName').placeholder = "e.g. Alex";
-        designationSelect.value = "Best Friend";
-        salutationSelect.value = "Guruji";
-        document.getElementById('presetSelect').value = "f_friend_guide";
-      } else {
-        label.textContent = "Recipient's Name & Title:";
-        document.getElementById('teacherName').placeholder = "e.g. Sharma";
-        designationSelect.value = "Student";
-        salutationSelect.value = "Sir";
+      // Toggle Custom Salutation Input Field for Custom Recipient
+      if (cat === 'custom') {
+        salutationSelect.style.display = 'none';
+        customSalutationInput.style.display = 'inline-block';
+        label.textContent = "Custom Recipient's Name & Title:";
+        document.getElementById('teacherName').placeholder = "e.g. Mentor / Name";
+        designationSelect.value = "Well Wisher";
         document.getElementById('presetSelect').value = "gp_evergreen";
+      } else {
+        salutationSelect.style.display = 'inline-block';
+        customSalutationInput.style.display = 'none';
+
+        if (cat === 'mom') {
+          label.textContent = "Mother's Name / Title:";
+          document.getElementById('teacherName').placeholder = "e.g. Mom / Mummy";
+          designationSelect.value = "Child";
+          salutationSelect.value = "Ma'am";
+          document.getElementById('presetSelect').value = "p_mom_love";
+        } else if (cat === 'dad') {
+          label.textContent = "Father's Name / Title:";
+          document.getElementById('teacherName').placeholder = "e.g. Dad / Papa";
+          designationSelect.value = "Child";
+          salutationSelect.value = "Sir";
+          document.getElementById('presetSelect').value = "p_dad_pillar";
+        } else if (cat === 'parents') {
+          label.textContent = "Parents' Names / Title:";
+          document.getElementById('teacherName').placeholder = "e.g. Mom & Dad";
+          designationSelect.value = "Child";
+          salutationSelect.value = "Guruji";
+          document.getElementById('presetSelect').value = "p_parents_first";
+        } else if (cat === 'friend' || cat === 'sibling') {
+          label.textContent = `${cat === 'friend' ? "Best Friend's" : "Sibling's"} Name:`;
+          document.getElementById('teacherName').placeholder = "e.g. Alex / Priya";
+          designationSelect.value = cat === 'friend' ? "Best Friend" : "Child";
+          salutationSelect.value = "Guruji";
+          document.getElementById('presetSelect').value = "f_friend_guide";
+        } else {
+          label.textContent = "Recipient's Name & Title:";
+          document.getElementById('teacherName').placeholder = "e.g. Sharma";
+          designationSelect.value = "Student";
+          salutationSelect.value = "Sir";
+          document.getElementById('presetSelect').value = "gp_evergreen";
+        }
       }
 
       applyPresetMessage();
+      updateShlokaDropdown();
     }
 
     function onOccasionChange() {
@@ -547,6 +673,7 @@
 
       document.getElementById('presetSelect').value = defaultPresetKey;
       applyPresetMessage();
+      updateShlokaDropdown();
     }
 
     function applyPresetMessage() {
@@ -558,7 +685,7 @@
 
     function toggleShlokaMeaning(show) {
       const shlokaKey = document.getElementById('shlokaSelect').value;
-      const shlokaInfo = SHLOKA_DATA[shlokaKey] || SHLOKA_DATA["1"];
+      const shlokaInfo = SHLOKA_DATA[shlokaKey] || SHLOKA_DATA["guru_1"];
       document.getElementById('shlokaMeaningText').textContent = shlokaInfo.meaning;
       document.getElementById('shlokaModal').classList.toggle('active', show);
     }
@@ -566,6 +693,7 @@
     // HYDRATE STATE FROM URL
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('customMessage').value = ALL_MESSAGE_PRESETS["gp_evergreen"];
+      updateShlokaDropdown();
 
       const params = new URLSearchParams(window.location.search);
       
@@ -579,7 +707,13 @@
           document.getElementById('teacherName').value = params.get('teacher');
           document.getElementById('respondingTeacherName').value = `${params.get('teacher')} ${params.get('title') || ''}`;
         }
-        if (params.has('title')) document.getElementById('salutation').value = params.get('title');
+        if (params.has('title')) {
+          if (document.getElementById('recipientCategory').value === 'custom') {
+            document.getElementById('customSalutation').value = params.get('title');
+          } else {
+            document.getElementById('salutation').value = params.get('title');
+          }
+        }
         if (params.has('shloka')) document.getElementById('shlokaSelect').value = params.get('shloka');
         if (params.has('designation')) document.getElementById('designation').value = params.get('designation');
         if (params.has('class')) document.getElementById('studentPosition').value = params.get('class');
@@ -613,12 +747,12 @@
     // STEP 1 -> STEP 2: SHOW STANDALONE ENVELOPE SCREEN AND FADE OUT MESH BG
     function generateAndShowEnvelope() {
       const teacherName = document.getElementById('teacherName').value.trim();
-      const salutation = document.getElementById('salutation').value;
       const catKey = document.getElementById('recipientCategory').value;
+      const salutation = catKey === 'custom' ? document.getElementById('customSalutation').value.trim() : document.getElementById('salutation').value;
 
       let frontText = "✨ Personal Invitation ✨";
       if (teacherName) {
-        frontText = `To: ${teacherName} ${catKey === 'teacher' ? salutation : ''}`;
+        frontText = `To: ${teacherName} ${salutation ? salutation : ''}`;
       }
       document.getElementById('envelopeFrontToText').textContent = frontText;
 
@@ -635,7 +769,7 @@
       const occasion = encodeURIComponent(document.getElementById('occasionSelect').value);
       const cat = encodeURIComponent(document.getElementById('recipientCategory').value);
       const teacher = encodeURIComponent(document.getElementById('teacherName').value.trim());
-      const title = encodeURIComponent(document.getElementById('salutation').value);
+      const title = encodeURIComponent(cat === 'custom' ? document.getElementById('customSalutation').value.trim() : document.getElementById('salutation').value);
       const shloka = encodeURIComponent(document.getElementById('shlokaSelect').value);
       const designation = encodeURIComponent(document.getElementById('designation').value);
       const studentClass = encodeURIComponent(document.getElementById('studentPosition').value.trim());
@@ -702,17 +836,17 @@
 
     function shareWhatsApp() {
       const teacher = document.getElementById('teacherName').value.trim();
-      const title = document.getElementById('salutation').value;
+      const cat = document.getElementById('recipientCategory').value;
+      const title = cat === 'custom' ? document.getElementById('customSalutation').value.trim() : document.getElementById('salutation').value;
       const student = document.getElementById('studentName').value.trim();
       const studentClass = document.getElementById('studentPosition').value.trim();
       const designation = document.getElementById('designation').value;
       const occKey = document.getElementById('occasionSelect').value;
       const occTitle = OCCASION_HEADINGS[occKey] || "Greeting Card";
-      const cat = document.getElementById('recipientCategory').value;
       const url = getGeneratedURL();
 
       let recipient = teacher ? `${teacher} ${title}` : title;
-      if (cat === 'mom' || cat === 'dad' || cat === 'parents' || cat === 'friend') {
+      if (cat === 'mom' || cat === 'dad' || cat === 'parents' || cat === 'friend' || cat === 'sibling') {
         recipient = teacher || title;
       }
 
@@ -972,7 +1106,7 @@
       const occasionKey = document.getElementById('occasionSelect').value;
       const catKey = document.getElementById('recipientCategory').value;
       const teacherInput = document.getElementById('teacherName').value.trim();
-      const salutation = document.getElementById('salutation').value;
+      const salutation = catKey === 'custom' ? document.getElementById('customSalutation').value.trim() : document.getElementById('salutation').value;
       const shlokaKey = document.getElementById('shlokaSelect').value;
       const designation = document.getElementById('designation').value;
       const positionInput = document.getElementById('studentPosition').value.trim();
@@ -981,7 +1115,7 @@
 
       document.getElementById('cardHeading').textContent = OCCASION_HEADINGS[occasionKey] || OCCASION_HEADINGS["gurupurnima"];
 
-      const shlokaInfo = SHLOKA_DATA[shlokaKey] || SHLOKA_DATA["1"];
+      const shlokaInfo = SHLOKA_DATA[shlokaKey] || SHLOKA_DATA["guru_1"];
       document.getElementById('shlokaDisplay').innerHTML = `${shlokaInfo.text}<span class="shloka-hint">💡 (Click Shloka for Meaning)</span>`;
 
       // 1. 3D Side Flip
@@ -1032,8 +1166,8 @@
 
       } else {
         let recipientTitle = teacherName ? `${teacherName} ${salutation}` : salutation;
-        if (catKey === 'mom' || catKey === 'dad' || catKey === 'parents' || catKey === 'friend') {
-          recipientTitle = teacherName || (catKey === 'mom' ? 'Mom' : catKey === 'dad' ? 'Dad' : catKey === 'parents' ? 'Mom & Dad' : 'Dear Friend');
+        if (catKey === 'mom' || catKey === 'dad' || catKey === 'parents' || catKey === 'friend' || catKey === 'sibling') {
+          recipientTitle = teacherName || (catKey === 'mom' ? 'Mom' : catKey === 'dad' ? 'Dad' : catKey === 'parents' ? 'Mom & Dad' : catKey === 'sibling' ? 'Dear Sibling' : 'Dear Friend');
         }
 
         let studentSignOff = `\n\nWith utmost love & respect,\nYour ${designation}`;
