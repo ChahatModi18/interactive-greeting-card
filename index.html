@@ -7,7 +7,7 @@
 
   <!-- OPENGRAPH & TWITTER META TAGS FOR WHATSAPP PREVIEWS -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="✨ You Have Received an Interactive Greeting Envelope! ✨">
+  <meta property="og:title" content="✨ You Have Received an Interactive Greeting Card! ✨">
   <meta property="og:description" content="Tap to open your personalized card with glowing diyas, animated flower petals, fireworks, and traditional Sanskrit blessings.">
   <meta property="og:site_name" content="Interactive Festival Greeting Card">
   <meta property="og:image" content="https://images.unsplash.com/photo-1605647540924-852290f6b0d5?q=80&w=1200&auto=format&fit=crop">
@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="630">
   
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="✨ You Have Received an Interactive Greeting Envelope! ✨">
+  <meta name="twitter:title" content="✨ You Have Received an Interactive Greeting Card! ✨">
   <meta name="twitter:description" content="Tap to open your personalized card with glowing diyas, animated flower petals, fireworks, and traditional Sanskrit blessings.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1605647540924-852290f6b0d5?q=80&w=1200&auto=format&fit=crop">
 
@@ -306,10 +306,11 @@
       <label id="recipientLabel" style="margin-top: 2px;">Recipient's Name & Title:</label>
       <div class="input-row">
         <input type="text" id="teacherName" placeholder="e.g. Sharma" />
-        <select id="salutation" style="width: 110px;">
+        <select id="salutation" style="width: 110px;" onchange="onSalutationChange()">
           <option value="Sir">Sir</option>
           <option value="Ma'am">Ma'am</option>
           <option value="Guruji">Guruji</option>
+          <option value="">-- None --</option>
         </select>
         <!-- Custom Salutation Input Field for Custom Recipient -->
         <input type="text" id="customSalutation" placeholder="Title/Role" style="display:none; width: 120px;" />
@@ -395,7 +396,7 @@
       <!-- Front side of 3D Envelope -->
       <div class="envelope-front">
         <div class="stamp">🕉️</div>
-        <div id="envelopeFrontToText" class="to-text">✨ Personal Invitation ✨</div>
+        <div id="envelopeFrontToText" class="to-text">✨ Personal Greeting ✨</div>
       </div>
       <!-- Back side of 3D Envelope -->
       <div class="envelope-back">
@@ -466,77 +467,66 @@
 
     // COMPREHENSIVE MAPPED SHLOKA DATABASE WITH DETAILED CONTEXTS & YOUTH/EVERGREEN FOCUS
     const SHLOKA_DATA = {
-      // 1. Evergreen Lessons & Youth Guidance (Option 3)
       "1": {
         category: ["teacher", "mentor", "gurupurnima", "teachersday", "custom"],
         label: "1. Gurorapi Vachah Pathyam (Evergreen Words)",
         text: "गुरोरपि वचः पथ्यं न तु वाक्यं विचारतः ।<br>गुरुवाक्यामृतं पीत्वा न पुनर्जायते तमः ॥",
         meaning: "“The teachings of a Guru are ever-beneficial and require no doubt. Drinking the nectar of a teacher's words ensures that darkness never enters one's life again.”"
       },
-      // 2. Torch of Wisdom for Youth (Option 1)
       "2": {
         category: ["teacher", "mentor", "gurupurnima", "teachersday", "custom"],
         label: "2. Ajnana Timirandhasya (Torch of Wisdom)",
         text: "अज्ञानतिमिरान्धस्य ज्ञानाञ्जनशलाकया ।<br>चक्षुरुन्मीलितं येन तस्मै श्रीगुरवे नमः ॥",
         meaning: "“To the Guru who opens the eyes of a youth blinded by the darkness of ignorance, with the healing light-stick of wisdom — to that revered Guru, I bow with utmost respect.”"
       },
-      // 3. The Evergreen Tree of Virtue (Option 2)
       "3": {
         category: ["teacher", "mentor", "gurupurnima", "teachersday", "custom"],
         label: "3. Vidya Dadati Vinayam (Virtue & Character)",
         text: "विद्या ददाति विनयं विनयाद्याति पात्रताम् ।<br>पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम् ॥",
         meaning: "“True knowledge bestowed by a teacher brings humility; from humility comes worthy character; from character comes nobility, purpose, and true happiness.”"
       },
-      // 4. The Destroyer of All Doubts (Option 4)
       "4": {
         category: ["teacher", "mentor", "gurupurnima", "teachersday", "custom"],
         label: "4. Ajnana Hrid-Granthi (Destroyer of Doubts)",
         text: "अज्ञानहृद्ग्रन्थिभिदो ज्ञानभास्करमूर्तये ।<br>सर्वसंशयसंहर्त्रे तस्मै श्रीगुरवे नमः ॥",
         meaning: "“Salutations to the Guru, who is like the blazing Sun of knowledge, untying the knots of ignorance in the heart and destroying all doubts.”"
       },
-      // 5. Gurur Brahma Gurur Vishnu
       "5": {
         category: ["teacher", "mentor", "gurupurnima", "teachersday"],
         label: "5. Gurur Brahma Gurur Vishnu (Supreme Trinity)",
         text: "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ।<br>गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
         meaning: "“The Guru is Brahma (the Creator), the Guru is Vishnu (the Preserver), and the Guru is Shiva (the Destroyer). The Guru is the supreme divinity in human form. Salutations to that revered Guru.”"
       },
-      // MOTHER (MOM)
       "mom_1": {
         category: ["mom"],
         label: "Mata Gurunam Gurutasi (Highest Guru)",
         text: "नास्ति मातृसमा छाया नास्ति मातृसमा गतिः ।<br>नास्ति मातृसमं त्राणं नास्ति मातृसमा प्रपा ॥",
         meaning: "“There is no shade equal to a mother, no shelter like a mother, no protection like a mother, and no giver of life like a mother.”"
       },
-      // FATHER (DAD)
       "dad_1": {
         category: ["dad"],
         label: "Pita Swargah Pita Dharmah (Pillar & Heaven)",
         text: "पिता स्वर्गः पिता धर्मः पिता हि परमं तपः ।<br>पितरि प्रीतिमापन्ने प्रीयन्ते सर्वदेवताः ॥",
         meaning: "“Father is Heaven, Father is Righteousness, Father is the ultimate austerity. When the Father is pleased, all divine forces are pleased.”"
       },
-      // PARENTS
       "parents_1": {
         category: ["parents"],
         label: "Matru Devo Bhava, Pitru Devo Bhava (Divine Parents)",
         text: "मातृदेवो भव । पितृदेवो भव ।<br>आचार्यदेवो भव । अतिथिदेवो भव ॥",
         meaning: "“Honor your Mother as Divine, honor your Father as Divine, honor your Teacher as Divine, and honor your Guest as Divine.”"
       },
-      // FRIENDS & SIBLINGS
       "friend_1": {
         category: ["friend", "sibling"],
         label: "Amritam Bandhutvam (True Friendship Nectar)",
         text: "उत्सवे व्यसने चैव दुर्भिक्षे राष्ट्रविप्लवे ।<br>राजद्वारे श्मशाने च यस्तिष्ठति स बान्धवः ॥",
         meaning: "“He who stands by you in times of joy, in sorrow, in adversity, and in every phase of life is a true friend and sibling.”"
       },
-      // DIWALI
       "diwali_1": {
         category: ["diwali"],
         label: "Tamaso Ma Jyotirgamaya (Darkness to Light)",
         text: "ॐ असतो मा सद्गमय ।<br>तमसो मा ज्योतिर्गमय । मृत्युोर्मा अमृतं गमय ॥",
         meaning: "“Lead us from falsehood to truth, lead us from darkness to light, lead us from mortality to immortality.”"
       },
-      // NEW YEAR
       "newyear_1": {
         category: ["newyear"],
         label: "Sarve Bhavantu Sukhinah (Universal Peace & Joy)",
@@ -557,8 +547,6 @@
       "p_mom_love": "Your love is my greatest strength and your wisdom is my brightest light.\nThank you for being my mother, my mentor, and my first Guru.",
       "p_dad_pillar": "Thank you for showing me how to walk with integrity, resilience, and courage.\nYou are my pillar of strength and my eternal guide.",
       "f_friend_guide": "True friends guide us through darkness and keep us grounded in light.\nThank you for being my guide, my sharpest critic, and my dearest friend.",
-      
-      // GURU PURNIMA & GENERAL WISDOM PRESETS
       "gp_evergreen": "Your words are evergreen lessons that stay with me every day.\nThank you for illuminating my youth, guiding my path, and shaping my future.",
       "gp_guiding": "Thank you for guiding me, inspiring me, and helping me grow.\nYour wisdom and light have made a lasting impact on my journey.",
       "gp_torchlight": "In a world full of noise, your guidance has been my steady torchlight and moral compass.",
@@ -569,17 +557,12 @@
       "gp_youth_impact": "Your guidance shaped my formative years and gave me the courage to pursue my dreams.\nThank you for being a profound light during my youth.",
       "gp_lifelong_lessons": "Long after classes end, your life lessons remain my guiding principles.\nThank you for instilling values that will last a lifetime.",
       "gp_deep_gratitude": "Your words carry depth that transforms confusion into clarity and hesitation into confidence.\nI am forever grateful for your mentorship.",
-
-      // TEACHER'S DAY SPECIAL PRESETS
       "td_lifelong": "A great teacher doesn't just teach lessons; they inspire a lifelong passion for learning.\nThank you for shaping who I am today. Happy Teacher's Day!",
       "td_classroom": "Thank you for your untiring patience, kindness, and dedication in the classroom.\nYour teachings extend far beyond textbooks. Happy Teacher's Day!",
       "td_confidence": "Thank you for igniting my curiosity, building my confidence, and always believing in me.",
-
-      // DIWALI & NEW YEAR PRESETS
       "dw_light": "Just as Diwali lights dispel darkness, your wisdom dispels ignorance.\nMay the divine lights of Diwali fill your life with peace, health, and joy!",
       "dw_festive": "Wishing you and your family a joyous and prosperous Diwali.\nThank you for continuously illuminating my life with your guidance.",
       "ny_wishes": "Wishing you a healthy, peaceful, and glorious New Year!\nThank you for your steadfast guidance and mentorship throughout the year.",
-
       "custom": ""
     };
 
@@ -590,7 +573,6 @@
       "newyear": "ny_wishes"
     };
 
-    // DYNAMICALLY POPULATE SHLOKAS ACCORDING TO RECIPIENT CATEGORY & FESTIVAL
     function updateShlokaDropdown() {
       const cat = document.getElementById('recipientCategory').value;
       const occasion = document.getElementById('occasionSelect').value;
@@ -600,17 +582,14 @@
 
       let matchingKeys = [];
 
-      // Check occasion-specific shlokas first (e.g. Diwali / New Year / Guru Purnima / Teacher's Day)
       if (occasion === 'diwali' || occasion === 'newyear' || occasion === 'gurupurnima' || occasion === 'teachersday') {
         matchingKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].category.includes(occasion));
       }
 
-      // If no occasion-specific ones, match recipient category
       if (matchingKeys.length === 0) {
         matchingKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].category.includes(cat));
       }
 
-      // Fallback if no specific match found
       if (matchingKeys.length === 0) {
         matchingKeys = Object.keys(SHLOKA_DATA);
       }
@@ -623,6 +602,10 @@
       });
     }
 
+    function onSalutationChange() {
+      // Helper function if needed when salutation dropdown changes
+    }
+
     function onRecipientCategoryChange() {
       const cat = document.getElementById('recipientCategory').value;
       const salutationSelect = document.getElementById('salutation');
@@ -630,7 +613,6 @@
       const designationSelect = document.getElementById('designation');
       const label = document.getElementById('recipientLabel');
 
-      // Toggle Custom Salutation Input Field for Custom Recipient
       if (cat === 'custom') {
         salutationSelect.style.display = 'none';
         customSalutationInput.style.display = 'inline-block';
@@ -646,25 +628,25 @@
           label.textContent = "Mother's Name / Title:";
           document.getElementById('teacherName').placeholder = "e.g. Mom / Mummy";
           designationSelect.value = "Child";
-          salutationSelect.value = "Ma'am";
+          salutationSelect.value = "";
           document.getElementById('presetSelect').value = "p_mom_love";
         } else if (cat === 'dad') {
           label.textContent = "Father's Name / Title:";
           document.getElementById('teacherName').placeholder = "e.g. Dad / Papa";
           designationSelect.value = "Child";
-          salutationSelect.value = "Sir";
+          salutationSelect.value = "";
           document.getElementById('presetSelect').value = "p_dad_pillar";
         } else if (cat === 'parents') {
           label.textContent = "Parents' Names / Title:";
           document.getElementById('teacherName').placeholder = "e.g. Mom & Dad";
           designationSelect.value = "Child";
-          salutationSelect.value = "Guruji";
+          salutationSelect.value = "";
           document.getElementById('presetSelect').value = "p_parents_first";
         } else if (cat === 'friend' || cat === 'sibling') {
           label.textContent = `${cat === 'friend' ? "Best Friend's" : "Sibling's"} Name:`;
           document.getElementById('teacherName').placeholder = "e.g. Alex / Priya";
           designationSelect.value = cat === 'friend' ? "Best Friend" : "Child";
-          salutationSelect.value = "Guruji";
+          salutationSelect.value = "";
           document.getElementById('presetSelect').value = "f_friend_guide";
         } else {
           label.textContent = "Recipient's Name & Title:";
@@ -702,36 +684,36 @@
       document.getElementById('shlokaModal').classList.toggle('active', show);
     }
 
-    // HYDRATE STATE FROM URL
+    // HYDRATE STATE FROM URL (SHORTER & NORMAL PARAMETERS)
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('customMessage').value = ALL_MESSAGE_PRESETS["gp_evergreen"];
       updateShlokaDropdown();
 
       const params = new URLSearchParams(window.location.search);
       
-      if (params.has('teacher') || params.has('student') || params.has('blessing')) {
-        if (params.has('occasion')) document.getElementById('occasionSelect').value = params.get('occasion');
-        if (params.has('cat')) {
-          document.getElementById('recipientCategory').value = params.get('cat');
+      if (params.has('t') || params.has('s') || params.has('b')) {
+        if (params.has('o')) document.getElementById('occasionSelect').value = params.get('o');
+        if (params.has('c')) {
+          document.getElementById('recipientCategory').value = params.get('c');
           onRecipientCategoryChange();
         }
-        if (params.has('teacher') && params.get('teacher')) {
-          document.getElementById('teacherName').value = params.get('teacher');
-          document.getElementById('respondingTeacherName').value = `${params.get('teacher')} ${params.get('title') || ''}`;
+        if (params.has('t') && params.get('t')) {
+          document.getElementById('teacherName').value = params.get('t');
+          document.getElementById('respondingTeacherName').value = `${params.get('t')} ${params.get('ti') || ''}`.trim();
         }
-        if (params.has('title')) {
+        if (params.has('ti')) {
           if (document.getElementById('recipientCategory').value === 'custom') {
-            document.getElementById('customSalutation').value = params.get('title');
+            document.getElementById('customSalutation').value = params.get('ti');
           } else {
-            document.getElementById('salutation').value = params.get('title');
+            document.getElementById('salutation').value = params.get('ti');
           }
         }
-        if (params.has('shloka')) document.getElementById('shlokaSelect').value = params.get('shloka');
-        if (params.has('designation')) document.getElementById('designation').value = params.get('designation');
-        if (params.has('class')) document.getElementById('studentPosition').value = params.get('class');
-        if (params.has('student')) document.getElementById('studentName').value = params.get('student');
-        if (params.has('msg') && params.get('msg')) {
-          document.getElementById('customMessage').value = decodeURIComponent(params.get('msg'));
+        if (params.has('sk')) document.getElementById('shlokaSelect').value = params.get('sk');
+        if (params.has('d')) document.getElementById('designation').value = params.get('d');
+        if (params.has('cl')) document.getElementById('studentPosition').value = params.get('cl');
+        if (params.has('s')) document.getElementById('studentName').value = params.get('s');
+        if (params.has('m') && params.get('m')) {
+          document.getElementById('customMessage').value = decodeURIComponent(params.get('m'));
           document.getElementById('presetSelect').value = "custom";
         }
 
@@ -739,13 +721,12 @@
         const occKey = document.getElementById('occasionSelect').value;
         const occTitle = OCCASION_HEADINGS[occKey] || "Greetings";
         
-        if (params.has('blessing') && params.get('blessing')) {
-          document.getElementById('teacherReplyText').value = decodeURIComponent(params.get('blessing'));
+        if (params.has('b') && params.get('b')) {
+          document.getElementById('teacherReplyText').value = decodeURIComponent(params.get('b'));
         } else {
           document.getElementById('teacherReplyText').value = `God bless you, ${studentName}! May wisdom, discipline, and success illuminate your journey always. Happy ${occTitle.replace(/✨|📚|🪔|🎆/g, '').trim()}! 🙏`;
         }
 
-        // Direct skip to Envelope screen when opening a shared link
         document.getElementById('formBg').classList.add('hidden');
         document.getElementById('formScreen').classList.add('hidden');
         document.getElementById('envelopeScreen').classList.remove('hidden');
@@ -756,15 +737,14 @@
       }
     });
 
-    // STEP 1 -> STEP 2: SHOW STANDALONE ENVELOPE SCREEN AND FADE OUT MESH BG
     function generateAndShowEnvelope() {
       const teacherName = document.getElementById('teacherName').value.trim();
       const catKey = document.getElementById('recipientCategory').value;
       const salutation = catKey === 'custom' ? document.getElementById('customSalutation').value.trim() : document.getElementById('salutation').value;
 
-      let frontText = "✨ Personal Invitation ✨";
+      let frontText = "✨ Personal Greeting ✨";
       if (teacherName) {
-        frontText = `To: ${teacherName} ${salutation ? salutation : ''}`;
+        frontText = `To: ${teacherName}${salutation ? ' ' + salutation : ''}`;
       }
       document.getElementById('envelopeFrontToText').textContent = frontText;
 
@@ -777,18 +757,19 @@
       window.location.href = window.location.pathname;
     }
 
+    // SHORTER & NORMAL URL SERIALIZATION PARAMETERS
     function getGeneratedURL() {
-      const occasion = encodeURIComponent(document.getElementById('occasionSelect').value);
-      const cat = encodeURIComponent(document.getElementById('recipientCategory').value);
-      const teacher = encodeURIComponent(document.getElementById('teacherName').value.trim());
-      const title = encodeURIComponent(cat === 'custom' ? document.getElementById('customSalutation').value.trim() : document.getElementById('salutation').value);
-      const shloka = encodeURIComponent(document.getElementById('shlokaSelect').value);
-      const designation = encodeURIComponent(document.getElementById('designation').value);
-      const studentClass = encodeURIComponent(document.getElementById('studentPosition').value.trim());
-      const student = encodeURIComponent(document.getElementById('studentName').value.trim());
-      const msg = encodeURIComponent(document.getElementById('customMessage').value.trim());
+      const o = encodeURIComponent(document.getElementById('occasionSelect').value);
+      const c = encodeURIComponent(document.getElementById('recipientCategory').value);
+      const t = encodeURIComponent(document.getElementById('teacherName').value.trim());
+      const ti = encodeURIComponent(document.getElementById('recipientCategory').value === 'custom' ? document.getElementById('customSalutation').value.trim() : document.getElementById('salutation').value);
+      const sk = encodeURIComponent(document.getElementById('shlokaSelect').value);
+      const d = encodeURIComponent(document.getElementById('designation').value);
+      const cl = encodeURIComponent(document.getElementById('studentPosition').value.trim());
+      const s = encodeURIComponent(document.getElementById('studentName').value.trim());
+      const m = encodeURIComponent(document.getElementById('customMessage').value.trim());
 
-      return `${window.location.origin}${window.location.pathname}?occasion=${occasion}&cat=${cat}&teacher=${teacher}&title=${title}&shloka=${shloka}&designation=${designation}&class=${studentClass}&student=${student}&msg=${msg}`;
+      return `${window.location.origin}${window.location.pathname}?o=${o}&c=${c}&t=${t}&ti=${ti}&sk=${sk}&d=${d}&cl=${cl}&s=${s}&m=${m}`;
     }
 
     function safeCopyToClipboard(textToCopy, successMessage) {
@@ -857,18 +838,16 @@
       const occTitle = OCCASION_HEADINGS[occKey] || "Greeting Card";
       const url = getGeneratedURL();
 
-      let recipient = teacher ? `${teacher} ${title}` : title;
-      if (cat === 'mom' || cat === 'dad' || cat === 'parents' || cat === 'friend' || cat === 'sibling') {
-        recipient = teacher || title;
-      }
+      // RECIPIENT FORMATTING FOR WHATSAPP (INCLUDES NAME + TITLE OR JUST NAME IF NONE CHOSEN)
+      let recipientDisplay = teacher ? `${teacher}${title ? ' ' + title : ''}` : (title || "Respected One");
 
       const sender = student ? `${student}${studentClass ? ' (' + studentClass + ')' : ''}` : `Your ${designation}`;
       const cleanOccasion = occTitle.replace(/✨|📚|🪔|🎆/g, '').trim();
 
       const formattedText = `🌸 *${cleanOccasion.toUpperCase()} GREETING* 🌸\n\n` +
-                            `*To:* ${recipient}\n` +
+                            `*To:* ${recipientDisplay}\n` +
                             `*From:* ${sender}\n\n` +
-                            `I have created a special interactive greeting envelope for you with floating petals, diyas, and traditional Sanskrit blessings.\n\n` +
+                            `I have created a special interactive greeting card for you, ${recipientDisplay}, featuring floating petals, diyas, and traditional Sanskrit blessings.\n\n` +
                             `👉 *Tap link to open your card:* \n${url}\n\n` +
                             `_With deepest love, respect & gratitude_ 🙏\n\n` +
                             `© 2026 Interactive Greeting Card • Created by Chahat Modi`;
@@ -936,8 +915,8 @@
       const replyText = encodeURIComponent(document.getElementById('teacherReplyText').value.trim());
       const respondingTeacher = encodeURIComponent(document.getElementById('respondingTeacherName').value.trim());
       
-      const baseUrl = getGeneratedURL().replace(/&msg=[^&]*/, '');
-      const fullUrl = `${baseUrl}&blessing=${replyText}&replyBy=${respondingTeacher}`;
+      const baseUrl = getGeneratedURL().replace(/&m=[^&]*/, '');
+      const fullUrl = `${baseUrl}&b=${replyText}&rb=${respondingTeacher}`;
 
       safeCopyToClipboard(fullUrl, "Reply card link copied!");
     }
@@ -946,7 +925,6 @@
     // 🎨 RESTORED WARM ATMOSPHERIC CANVAS ANIMATION ENGINE
     // =========================================================================
 
-    // 1. STARS ENGINE
     class Star {
       constructor() {
         this.x = Math.random() * width;
@@ -965,7 +943,6 @@
       }
     }
 
-    // 2. FALLING PETALS ENGINE WITH WIND PHYSICS
     class Petal {
       constructor() { this.reset(false); }
       reset(topSpawn = true) {
@@ -999,7 +976,6 @@
       }
     }
 
-    // 3. DIYA & INCENSE SMOKE ENGINE
     class Smoke {
       constructor(x, y) { this.originX = x; this.originY = y; this.reset(); }
       reset() {
@@ -1027,7 +1003,6 @@
       }
     }
 
-    // 4. INTERACTIVE FIREWORKS ENGINE
     class FireworkParticle {
       constructor(x, y) {
         this.x = x; this.y = y;
@@ -1055,7 +1030,6 @@
       }
     }
 
-    // INITIALIZE CANVAS SCENE ENTITIES
     const stars = Array.from({ length: 50 }, () => new Star());
     const petals = Array.from({ length: 35 }, () => new Petal());
     const smokes = [];
@@ -1063,7 +1037,6 @@
     let windTime = 0;
     let cardOpened = false;
 
-    // RESTORED WARM FESTIVE GRADIENT BACKGROUND (PURPLE TO WARM SUNSET ORANGE)
     function drawBackground() {
       const grad = ctx.createLinearGradient(0, 0, 0, height);
       grad.addColorStop(0, "#1a002c");
@@ -1108,7 +1081,6 @@
       for (let i = 0; i < 40; i++) fireworks.push(new FireworkParticle(e.clientX, e.clientY));
     });
 
-    // STEP 2 -> STEP 3: ENVELOPE 3D FLIP & OPENING SEQUENCE
     function triggerEnvelopeOpening() {
       if (cardOpened) return;
       cardOpened = true;
@@ -1132,14 +1104,11 @@
       const shlokaInfo = SHLOKA_DATA[shlokaKey] || SHLOKA_DATA["1"];
       document.getElementById('shlokaDisplay').innerHTML = `${shlokaInfo.text}<span class="shloka-hint">💡 (Click Shloka for Meaning)</span>`;
 
-      // 1. 3D Side Flip
       envelope.classList.add('flipping');
 
-      // 2. Unseal Flap
       setTimeout(() => {
         envelope.classList.add('unsealing');
 
-        // 3. Slide down envelope and smoothly fade in natural canvas text
         setTimeout(() => {
           envelope.classList.add('open');
           
@@ -1161,14 +1130,13 @@
       }, 700);
     }
 
-    // TYPEWRITER EFFECT
     let typeIdx = 0;
     let fullMessage = "";
 
     function startTypewriter(teacherName, salutation, designation, studentPosition, studentName, customMsg, occasionKey, catKey) {
       const params = new URLSearchParams(window.location.search);
-      const teacherBlessing = params.get('blessing');
-      const replyBy = params.get('replyBy');
+      const teacherBlessing = params.get('b');
+      const replyBy = params.get('rb');
 
       if (teacherBlessing && teacherBlessing.trim() !== '') {
         document.getElementById('cardHeading').textContent = "✨ BLESSING & RESPONSE ✨";
@@ -1179,7 +1147,7 @@
         document.getElementById('replyBtn').style.display = 'none';
 
       } else {
-        let recipientTitle = teacherName ? `${teacherName} ${salutation}` : salutation;
+        let recipientTitle = teacherName ? `${teacherName}${salutation ? ' ' + salutation : ''}` : salutation;
         if (catKey === 'mom' || catKey === 'dad' || catKey === 'parents' || catKey === 'friend' || catKey === 'sibling') {
           recipientTitle = teacherName || (catKey === 'mom' ? 'Mom' : catKey === 'dad' ? 'Dad' : catKey === 'parents' ? 'Mom & Dad' : catKey === 'sibling' ? 'Dear Sibling' : 'Dear Friend');
         }
@@ -1215,7 +1183,6 @@
       }
     }
 
-    // MAIN 60 FPS CANVAS ANIMATION LOOP
     function animate() {
       drawBackground();
 
