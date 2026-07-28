@@ -232,6 +232,17 @@
 
     .card-action-bar.visible { opacity: 1; pointer-events: auto; }
 
+    /* PERMANENT COPYRIGHT WATERMARK FOOTER */
+    .app-footer-watermark {
+      position: fixed; bottom: 8px; left: 0; width: 100%;
+      text-align: center; font-size: 0.75rem; color: rgba(255, 255, 255, 0.65);
+      z-index: 15; pointer-events: none; font-family: 'Consolas', monospace;
+      letter-spacing: 0.5px; text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+    }
+    .form-screen-footer {
+      margin-top: 12px; color: #4338ca; opacity: 0.8; font-size: 0.75rem; text-align: center;
+    }
+
     /* MODAL POPUPS */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -253,7 +264,7 @@
     .modal-box p { font-size: 0.95rem; line-height: 1.6; color: #fce181; font-style: italic; }
 
     .toast {
-      position: fixed; bottom: 20px; background: #ffd700; color: #000;
+      position: fixed; bottom: 35px; background: #ffd700; color: #000;
       padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;
       opacity: 0; transition: opacity 0.4s ease; pointer-events: none; z-index: 100;
     }
@@ -331,35 +342,38 @@
       <label style="margin-top: 2px;">Choose Message Preset:</label>
       <select id="presetSelect" onchange="applyPresetMessage()">
         <optgroup label="Parents & Family (My First Gurus)">
-          <option value="p_parents_first">1. Parents: My First Gurus & Lifelong Guides</option>
-          <option value="p_mom_love">2. Mom: Unconditional Love & Guiding Wisdom</option>
-          <option value="p_dad_pillar">3. Dad: Pillar of Strength & Moral Compass</option>
+          <option value="p_parents_first">Parents: My First Gurus & Lifelong Guides</option>
+          <option value="p_mom_love">Mom: Unconditional Love & Guiding Wisdom</option>
+          <option value="p_dad_pillar">Dad: Pillar of Strength & Moral Compass</option>
         </optgroup>
 
         <optgroup label="Friends & Siblings">
-          <option value="f_friend_guide">4. Best Friend: Constant Guide, Critic & Companion</option>
+          <option value="f_friend_guide">Best Friend: Constant Guide, Critic & Companion</option>
         </optgroup>
 
         <optgroup label="Guru Purnima & General Wisdom">
-          <option value="gp_evergreen">5. Evergreen Lessons & Youth Guidance</option>
-          <option value="gp_guiding">6. Thank you for guiding, inspiring & helping me grow</option>
-          <option value="gp_torchlight">7. Torchlight of Knowledge & Moral Compass</option>
-          <option value="gp_potential">8. Seeing potential when I couldn't see it</option>
-          <option value="gp_textbooks">9. Lessons beyond textbooks & character</option>
-          <option value="gp_eternal">10. Eternal wisdom that enriches mind & soul</option>
-          <option value="gp_original">11. Traditional Blessing & Eternal Wisdom</option>
+          <option value="gp_evergreen">Evergreen Lessons & Youth Guidance</option>
+          <option value="gp_guiding">Thank you for guiding, inspiring & helping me grow</option>
+          <option value="gp_torchlight">Torchlight of Knowledge & Moral Compass</option>
+          <option value="gp_potential">Seeing potential when I couldn't see it</option>
+          <option value="gp_textbooks">Lessons beyond textbooks & character</option>
+          <option value="gp_eternal">Eternal wisdom that enriches mind & soul</option>
+          <option value="gp_original">Traditional Blessing & Eternal Wisdom</option>
+          <option value="gp_youth_impact">Youth Guidance & Deep Gratitude</option>
+          <option value="gp_lifelong_lessons">Lifelong Principles & Mentorship</option>
+          <option value="gp_deep_gratitude">Clarity and Confidence in Youth</option>
         </optgroup>
 
         <optgroup label="Teacher's Day Special">
-          <option value="td_lifelong">12. Inspiring a lifelong passion for learning</option>
-          <option value="td_classroom">13. Untiring patience, kindness & dedication</option>
-          <option value="td_confidence">14. Igniting curiosity & building confidence</option>
+          <option value="td_lifelong">Inspiring a lifelong passion for learning</option>
+          <option value="td_classroom">Untiring patience, kindness & dedication</option>
+          <option value="td_confidence">Igniting curiosity & building confidence</option>
         </optgroup>
 
         <optgroup label="Diwali & New Year">
-          <option value="dw_light">15. Light of Wisdom dispelling darkness (Diwali)</option>
-          <option value="dw_festive">16. Festive Greetings & Continuous Guidance</option>
-          <option value="ny_wishes">17. New Year Gratitude & Mentorship</option>
+          <option value="dw_light">Light of Wisdom dispelling darkness (Diwali)</option>
+          <option value="dw_festive">Festive Greetings & Continuous Guidance</option>
+          <option value="ny_wishes">New Year Gratitude & Mentorship</option>
         </optgroup>
 
         <option value="custom">-- Write Custom Message --</option>
@@ -371,6 +385,7 @@
         <button class="btn-whatsapp" onclick="shareWhatsApp()">📱 Share via WhatsApp</button>
         <button class="btn-share" style="color: #4338ca; border-color: #cbd5e1;" onclick="copyShareableLink()">🔗 Copy Link</button>
       </div>
+      <div class="form-screen-footer">© 2026 Interactive Greeting Card | Created by Chahat Modi</div>
     </div>
   </div>
 
@@ -404,6 +419,9 @@
       <button class="btn-share" style="background: linear-gradient(45deg, #d62828, #f72585); color: #fff; border: none;" onclick="resetToCreateNewCard()">✨ Create Your Own Card</button>
     </div>
   </div>
+
+  <!-- PERMANENT COPYRIGHT WATERMARK FOOTER -->
+  <div class="app-footer-watermark">© 2026 Interactive Greeting Card • Created by Chahat Modi</div>
 
   <!-- SHLOKA MEANING POPUP MODAL -->
   <div id="shlokaModal" class="modal-overlay">
@@ -446,28 +464,43 @@
       height = canvas.height = window.innerHeight;
     });
 
-    // COMPREHENSIVE SHLOKA DATABASE MAPPED BY RECIPIENTS & FESTIVALS
+    // COMPREHENSIVE MAPPED SHLOKA DATABASE WITH DETAILED CONTEXTS & YOUTH/EVERGREEN FOCUS
     const SHLOKA_DATA = {
-      // TEACHER / GURU / MENTOR
-      "guru_1": {
-        category: ["teacher", "mentor"],
-        label: "Gurur Brahma Gurur Vishnu (Supreme Trinity)",
-        text: "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ।<br>गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
-        meaning: "“The Guru is Brahma (the Creator), the Guru is Vishnu (the Preserver), and the Guru is Shiva (the Destroyer). The Guru is the supreme divinity in human form. Salutations to that revered Guru.”"
-      },
-      "guru_2": {
-        category: ["teacher", "mentor"],
-        label: "Ajnana Timirandhasya (Torch of Wisdom)",
-        text: "अज्ञानतिमिरान्धस्य ज्ञानाञ्जनशलाकया ।<br>चक्षुरुन्मीलितं येन तस्मै श्रीगुरवे नमः ॥",
-        meaning: "“Salutations to the revered Guru who opens the eyes of a seeker blinded by the darkness of ignorance, using the illumination stick of wisdom.”"
-      },
-      "guru_3": {
-        category: ["teacher", "mentor"],
-        label: "Gurorapi Vachah Pathyam (Evergreen Words)",
+      // 1. Evergreen Lessons & Youth Guidance (Option 3)
+      "1": {
+        category: ["teacher", "mentor", "gurupurnima", "teachersday", "custom"],
+        label: "1. Gurorapi Vachah Pathyam (Evergreen Words)",
         text: "गुरोरपि वचः पथ्यं न तु वाक्यं विचारतः ।<br>गुरुवाक्यामृतं पीत्वा न पुनर्जायते तमः ॥",
         meaning: "“The teachings of a Guru are ever-beneficial and require no doubt. Drinking the nectar of a teacher's words ensures that darkness never enters one's life again.”"
       },
-
+      // 2. Torch of Wisdom for Youth (Option 1)
+      "2": {
+        category: ["teacher", "mentor", "gurupurnima", "teachersday", "custom"],
+        label: "2. Ajnana Timirandhasya (Torch of Wisdom)",
+        text: "अज्ञानतिमिरान्धस्य ज्ञानाञ्जनशलाकया ।<br>चक्षुरुन्मीलितं येन तस्मै श्रीगुरवे नमः ॥",
+        meaning: "“To the Guru who opens the eyes of a youth blinded by the darkness of ignorance, with the healing light-stick of wisdom — to that revered Guru, I bow with utmost respect.”"
+      },
+      // 3. The Evergreen Tree of Virtue (Option 2)
+      "3": {
+        category: ["teacher", "mentor", "gurupurnima", "teachersday", "custom"],
+        label: "3. Vidya Dadati Vinayam (Virtue & Character)",
+        text: "विद्या ददाति विनयं विनयाद्याति पात्रताम् ।<br>पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम् ॥",
+        meaning: "“True knowledge bestowed by a teacher brings humility; from humility comes worthy character; from character comes nobility, purpose, and true happiness.”"
+      },
+      // 4. The Destroyer of All Doubts (Option 4)
+      "4": {
+        category: ["teacher", "mentor", "gurupurnima", "teachersday", "custom"],
+        label: "4. Ajnana Hrid-Granthi (Destroyer of Doubts)",
+        text: "अज्ञानहृद्ग्रन्थिभिदो ज्ञानभास्करमूर्तये ।<br>सर्वसंशयसंहर्त्रे तस्मै श्रीगुरवे नमः ॥",
+        meaning: "“Salutations to the Guru, who is like the blazing Sun of knowledge, untying the knots of ignorance in the heart and destroying all doubts.”"
+      },
+      // 5. Gurur Brahma Gurur Vishnu
+      "5": {
+        category: ["teacher", "mentor", "gurupurnima", "teachersday"],
+        label: "5. Gurur Brahma Gurur Vishnu (Supreme Trinity)",
+        text: "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ।<br>गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
+        meaning: "“The Guru is Brahma (the Creator), the Guru is Vishnu (the Preserver), and the Guru is Shiva (the Destroyer). The Guru is the supreme divinity in human form. Salutations to that revered Guru.”"
+      },
       // MOTHER (MOM)
       "mom_1": {
         category: ["mom"],
@@ -475,13 +508,6 @@
         text: "नास्ति मातृसमा छाया नास्ति मातृसमा गतिः ।<br>नास्ति मातृसमं त्राणं नास्ति मातृसमा प्रपा ॥",
         meaning: "“There is no shade equal to a mother, no shelter like a mother, no protection like a mother, and no giver of life like a mother.”"
       },
-      "mom_2": {
-        category: ["mom"],
-        label: "Mata Bhumih Putro Aham (Mother Earth & Love)",
-        text: "माता भूमिः पुत्रो अहम् पृथिव्याः ।<br>उपासते जननीं सर्वसत्त्वाः ॥",
-        meaning: "“The Mother is as sacred and nourishing as Earth itself, and I am her child. Salutations to the unconditional love of a mother.”"
-      },
-
       // FATHER (DAD)
       "dad_1": {
         category: ["dad"],
@@ -489,57 +515,33 @@
         text: "पिता स्वर्गः पिता धर्मः पिता हि परमं तपः ।<br>पितरि प्रीतिमापन्ने प्रीयन्ते सर्वदेवताः ॥",
         meaning: "“Father is Heaven, Father is Righteousness, Father is the ultimate austerity. When the Father is pleased, all divine forces are pleased.”"
       },
-
-      // PARENTS (MOM & DAD)
+      // PARENTS
       "parents_1": {
         category: ["parents"],
         label: "Matru Devo Bhava, Pitru Devo Bhava (Divine Parents)",
         text: "मातृदेवो भव । पितृदेवो भव ।<br>आचार्यदेवो भव । अतिथिदेवो भव ॥",
         meaning: "“Honor your Mother as Divine, honor your Father as Divine, honor your Teacher as Divine, and honor your Guest as Divine.”"
       },
-
       // FRIENDS & SIBLINGS
       "friend_1": {
         category: ["friend", "sibling"],
         label: "Amritam Bandhutvam (True Friendship Nectar)",
-        text: "परोक्षे कार्यहन्तारं प्रत्यक्षे प्रियवादिनम् ।<br>वर्जयेत्तादृशं मित्रं विषकुम्भं पयोमुखम् ॥",
-        meaning: "“Cherish a true friend whose guidance keeps you grounded, whose loyalty is steadfast, and whose friendship is like pure nectar.”"
-      },
-      "friend_2": {
-        category: ["friend", "sibling"],
-        label: "Dhane Tyage Cha Mitram (True Companionship)",
         text: "उत्सवे व्यसने चैव दुर्भिक्षे राष्ट्रविप्लवे ।<br>राजद्वारे श्मशाने च यस्तिष्ठति स बान्धवः ॥",
         meaning: "“He who stands by you in times of joy, in sorrow, in adversity, and in every phase of life is a true friend and sibling.”"
       },
-
-      // DIWALI FESTIVAL
+      // DIWALI
       "diwali_1": {
         category: ["diwali"],
         label: "Tamaso Ma Jyotirgamaya (Darkness to Light)",
         text: "ॐ असतो मा सद्गमय ।<br>तमसो मा ज्योतिर्गमय । मृत्युोर्मा अमृतं गमय ॥",
         meaning: "“Lead us from falsehood to truth, lead us from darkness to light, lead us from mortality to immortality.”"
       },
-      "diwali_2": {
-        category: ["diwali"],
-        label: "Shubham Karoti Kalyanam (Auspicious Light)",
-        text: "शुभं करोति कल्याणमारोग्यं धनसम्पदा ।<br>शत्रुबुद्धिविनाशाय दीपज्योतिर्नमोऽस्तु ते ॥",
-        meaning: "“Salutations to the light of the lamp that brings auspiciousness, health, prosperity, and destroys all negative thoughts.”"
-      },
-
-      // NEW YEAR FESTIVAL
+      // NEW YEAR
       "newyear_1": {
         category: ["newyear"],
         label: "Sarve Bhavantu Sukhinah (Universal Peace & Joy)",
         text: "सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ।<br>सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥",
         meaning: "“May all beings be happy, may all beings be healthy and free from illness, may all see good in everything, and may no one suffer.”"
-      },
-
-      // GENERAL / CUSTOM
-      "custom_1": {
-        category: ["custom"],
-        label: "Vidya Dadati Vinayam (Virtue & Humility)",
-        text: "विद्या ददाति विनयं विनयाद्याति पात्रताम् ।<br>पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम् ॥",
-        meaning: "“True knowledge bestowed brings humility; from humility comes worthy character, purpose, and lasting happiness.”"
       }
     };
 
@@ -555,19 +557,29 @@
       "p_mom_love": "Your love is my greatest strength and your wisdom is my brightest light.\nThank you for being my mother, my mentor, and my first Guru.",
       "p_dad_pillar": "Thank you for showing me how to walk with integrity, resilience, and courage.\nYou are my pillar of strength and my eternal guide.",
       "f_friend_guide": "True friends guide us through darkness and keep us grounded in light.\nThank you for being my guide, my sharpest critic, and my dearest friend.",
+      
+      // GURU PURNIMA & GENERAL WISDOM PRESETS
       "gp_evergreen": "Your words are evergreen lessons that stay with me every day.\nThank you for illuminating my youth, guiding my path, and shaping my future.",
       "gp_guiding": "Thank you for guiding me, inspiring me, and helping me grow.\nYour wisdom and light have made a lasting impact on my journey.",
-      "gp_torchlight": "In a world full of noise, your guidance has been my steady torchlight.\nThank you for shaping my character and giving me a moral compass.",
-      "gp_potential": "Thank you for seeing potential in me when I couldn't see it in myself.\nYour faith, patience, and encouragement laid the foundation for who I am today.",
-      "gp_textbooks": "The greatest lessons you taught me were beyond textbooks—lessons of empathy, resilience, and integrity.\nThank you for being my true mentor.",
+      "gp_torchlight": "In a world full of noise, your guidance has been my steady torchlight and moral compass.",
+      "gp_potential": "Thank you for seeing potential in me when I couldn't see it in myself and encouraging me forward.",
+      "gp_textbooks": "The greatest lessons you taught me were beyond textbooks—lessons of empathy, resilience, and integrity.",
       "gp_eternal": "Knowledge fades, but the wisdom imparted by a true Guru is eternal.\nThank you for constantly enriching my mind and inspiring my soul.",
       "gp_original": "On this sacred day, may your grace illuminate our intellect and guide us toward eternal wisdom and joy.",
+      "gp_youth_impact": "Your guidance shaped my formative years and gave me the courage to pursue my dreams.\nThank you for being a profound light during my youth.",
+      "gp_lifelong_lessons": "Long after classes end, your life lessons remain my guiding principles.\nThank you for instilling values that will last a lifetime.",
+      "gp_deep_gratitude": "Your words carry depth that transforms confusion into clarity and hesitation into confidence.\nI am forever grateful for your mentorship.",
+
+      // TEACHER'S DAY SPECIAL PRESETS
       "td_lifelong": "A great teacher doesn't just teach lessons; they inspire a lifelong passion for learning.\nThank you for shaping who I am today. Happy Teacher's Day!",
       "td_classroom": "Thank you for your untiring patience, kindness, and dedication in the classroom.\nYour teachings extend far beyond textbooks. Happy Teacher's Day!",
-      "td_confidence": "Thank you for igniting my curiosity, building my confidence, and believing in me.\nWishing you a joyous and blessed Teacher's Day!",
+      "td_confidence": "Thank you for igniting my curiosity, building my confidence, and always believing in me.",
+
+      // DIWALI & NEW YEAR PRESETS
       "dw_light": "Just as Diwali lights dispel darkness, your wisdom dispels ignorance.\nMay the divine lights of Diwali fill your life with peace, health, and joy!",
       "dw_festive": "Wishing you and your family a joyous and prosperous Diwali.\nThank you for continuously illuminating my life with your guidance.",
       "ny_wishes": "Wishing you a healthy, peaceful, and glorious New Year!\nThank you for your steadfast guidance and mentorship throughout the year.",
+
       "custom": ""
     };
 
@@ -588,12 +600,12 @@
 
       let matchingKeys = [];
 
-      // Check occasion-specific shlokas first (e.g. Diwali / New Year)
-      if (occasion === 'diwali' || occasion === 'newyear') {
+      // Check occasion-specific shlokas first (e.g. Diwali / New Year / Guru Purnima / Teacher's Day)
+      if (occasion === 'diwali' || occasion === 'newyear' || occasion === 'gurupurnima' || occasion === 'teachersday') {
         matchingKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].category.includes(occasion));
       }
 
-      // If no occasion-specific ones or for Guru Purnima/Teacher's Day, match recipient category
+      // If no occasion-specific ones, match recipient category
       if (matchingKeys.length === 0) {
         matchingKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].category.includes(cat));
       }
@@ -685,7 +697,7 @@
 
     function toggleShlokaMeaning(show) {
       const shlokaKey = document.getElementById('shlokaSelect').value;
-      const shlokaInfo = SHLOKA_DATA[shlokaKey] || SHLOKA_DATA["guru_1"];
+      const shlokaInfo = SHLOKA_DATA[shlokaKey] || SHLOKA_DATA["1"];
       document.getElementById('shlokaMeaningText').textContent = shlokaInfo.meaning;
       document.getElementById('shlokaModal').classList.toggle('active', show);
     }
@@ -858,7 +870,8 @@
                             `*From:* ${sender}\n\n` +
                             `I have created a special interactive greeting envelope for you with floating petals, diyas, and traditional Sanskrit blessings.\n\n` +
                             `👉 *Tap link to open your card:* \n${url}\n\n` +
-                            `_With deepest love, respect & gratitude_ 🙏`;
+                            `_With deepest love, respect & gratitude_ 🙏\n\n` +
+                            `© 2026 Interactive Greeting Card • Created by Chahat Modi`;
 
       launchWhatsAppMessage(formattedText);
     }
@@ -913,7 +926,8 @@
                              `*Dear ${studentName},*\n\n` +
                              `"${replyText}"\n\n` +
                              `— *With blessings & warm wishes,*\n` +
-                             `*${teacherName}* 🙏`;
+                             `*${teacherName}* 🙏\n\n` +
+                             `© 2026 Interactive Greeting Card • Created by Chahat Modi`;
 
       launchWhatsAppMessage(formattedReply);
     }
@@ -1115,7 +1129,7 @@
 
       document.getElementById('cardHeading').textContent = OCCASION_HEADINGS[occasionKey] || OCCASION_HEADINGS["gurupurnima"];
 
-      const shlokaInfo = SHLOKA_DATA[shlokaKey] || SHLOKA_DATA["guru_1"];
+      const shlokaInfo = SHLOKA_DATA[shlokaKey] || SHLOKA_DATA["1"];
       document.getElementById('shlokaDisplay').innerHTML = `${shlokaInfo.text}<span class="shloka-hint">💡 (Click Shloka for Meaning)</span>`;
 
       // 1. 3D Side Flip
