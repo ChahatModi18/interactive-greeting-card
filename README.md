@@ -127,7 +127,7 @@ Simply open `index.html` in any modern web browser (Google Chrome, Safari, Firef
 
 You can access the live application hosted on GitHub Pages here:
 
-👉 **[Interactive Greeting Card App](https://www.google.com/search?q=https://ChahatModi18.github.io/interactive-greeting-card/)**
+👉 **[https://chahatmodi18.github.io/interactive-greeting-card/}**
 
 ---
 
