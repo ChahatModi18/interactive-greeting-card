@@ -2,271 +2,271 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interactive Festival & Greeting Card</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sarathi Universal Festive & Cultural Greeting Card Platform</title>
 
-  <!-- OPENGRAPH & TWITTER META TAGS FOR WHATSAPP PREVIEWS -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="✨ You Have Received an Interactive Greeting Card! ✨">
-  <meta property="og:description" content="Tap to open your personalized card with glowing diyas, animated flower petals, fireworks, and traditional Sanskrit blessings.">
-  <meta property="og:site_name" content="Interactive Festival Greeting Card">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1605647540924-852290f6b0d5?q=80&w=1200&auto=format&fit=crop">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="✨ You Have Received an Interactive Greeting Card! ✨">
-  <meta name="twitter:description" content="Tap to open your personalized card with glowing diyas, animated flower petals, fireworks, and traditional Sanskrit blessings.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1605647540924-852290f6b0d5?q=80&w=1200&auto=format&fit=crop">
+  <meta property="og:title" content="✨ Personalized Vedic, Festive & Business Greeting ✨">
+  <meta property="og:description" content="Open your customized interactive greeting card with traditional animations, hymns, company branding, and custom wishes.">
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+
+  <!-- CLIENT-SIDE QR GENERATOR -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body, html { width: 100%; height: 100%; overflow: hidden; background: #0c0018; font-family: 'Georgia', serif; }
-    
-    /* GEMINI-INSPIRED BRIGHT MESH BACKGROUND FOR FORM FILLING (STEP 1 ONLY) */
+    :root {
+      --gold-primary: #ffd700;
+      --gold-secondary: #fce181;
+      --bg-dark-1: #10001f;
+      --bg-dark-2: #240038;
+      --primary-accent: #6366f1;
+      --text-dark: #1e1b4b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body, html {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg-dark-1);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #fff;
+    }
+
     .form-bg-container {
       position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      background: radial-gradient(circle at 10% 10%, #e0e7ff 0%, #f3e8ff 35%, #ffe4e6 70%, #ffffff 100%);
-      z-index: 2; opacity: 1; transition: opacity 1.2s ease-in-out;
-    }
-    .form-bg-container::before {
-      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(244, 63, 94, 0.08) 40%, transparent 70%);
-      animation: ambientRotate 22s linear infinite;
-    }
-    @keyframes ambientRotate {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+      background: radial-gradient(circle at 10% 10%, #e0e7ff 0%, #f3e8ff 40%, #ffe4e6 75%, #ffffff 100%);
+      z-index: 2; opacity: 1; transition: opacity 0.8s ease-in-out;
     }
     .form-bg-container.hidden { opacity: 0; pointer-events: none; }
 
-    /* CANVAS VISUAL BACKGROUND LAYER (STEPS 2 & 3) */
-    canvas { display: block; width: 100vw; height: 100vh; cursor: pointer; position: absolute; top: 0; left: 0; z-index: 1; }
+    canvas { display: block; width: 100vw; height: 100vh; position: absolute; top: 0; left: 0; z-index: 1; }
     
-    /* OVERLAY SCREENS STYLING */
     .overlay-screen {
       position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      z-index: 10; transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-      overflow-y: auto; padding: 20px 0;
+      display: flex; flex-direction: column; justify-content: flex-start; align-items: center;
+      z-index: 10; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto; padding: 20px 14px;
     }
+    .overlay-screen.hidden { opacity: 0; pointer-events: none; transform: scale(1.03); }
 
-    .overlay-screen.hidden { opacity: 0; pointer-events: none; transform: scale(1.05); }
-
-    /* STEP 1: BRIGHT FROSTED GLASS FORM CARD */
     .input-card {
-      background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(20px);
-      padding: 24px 26px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.9);
-      display: flex; flex-direction: column; align-items: center; gap: 8px; width: 390px;
-      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.12), 0 10px 20px rgba(0, 0, 0, 0.05); z-index: 3;
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      padding: 20px 22px; border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      width: 100%; max-width: 550px;
+      box-shadow: 0 20px 45px rgba(99, 102, 241, 0.18);
+      z-index: 3; margin-bottom: 30px;
     }
 
     .input-card h2 {
+      font-family: 'Cinzel', serif;
       background: linear-gradient(135deg, #4f46e5, #d97706, #e11d48);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      font-size: 1.35rem; margin-bottom: 4px; letter-spacing: 1px; font-weight: 800;
+      font-size: 1.25rem; font-weight: 800; text-align: center;
     }
 
-    .input-card label { color: #312e81; font-size: 0.82rem; font-weight: 600; align-self: flex-start; }
+    .mode-tab-group {
+      display: flex; width: 100%; background: #e0e7ff; border-radius: 12px; padding: 3px; gap: 4px; margin-bottom: 4px;
+    }
+    .mode-tab {
+      flex: 1; padding: 6px 10px; border: none; border-radius: 9px; font-weight: 700; font-size: 0.76rem;
+      color: #4338ca; background: transparent; cursor: pointer; transition: all 0.2s;
+    }
+    .mode-tab.active { background: #4f46e5; color: #ffffff; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3); }
 
-    .input-row { display: flex; gap: 8px; width: 100%; }
+    .business-section {
+      width: 100%; background: #f0fdf4; border: 1.5px solid #86efac;
+      border-radius: 14px; padding: 10px 12px; display: none; flex-direction: column; gap: 6px;
+      margin: 4px 0;
+    }
+    .business-section.visible { display: flex; }
+    .business-section span { font-size: 0.72rem; font-weight: 800; color: #166534; text-transform: uppercase; }
 
-    .input-card input, .input-card select, .reply-box textarea, .input-card textarea {
-      padding: 8px 12px; border-radius: 12px; border: 1px solid #cbd5e1;
-      background: rgba(255, 255, 255, 0.9); color: #1e1b4b; font-family: inherit;
-      font-size: 0.88rem; outline: none; width: 100%; transition: border-color 0.2s, box-shadow 0.2s;
+    .input-card label { color: #312e81; font-size: 0.72rem; font-weight: 700; align-self: flex-start; text-transform: uppercase; margin-top: 3px; }
+    .input-row { display: flex; gap: 6px; width: 100%; }
+
+    .input-card input, .input-card select, .reply-box textarea, .input-card textarea, .reply-box select {
+      padding: 7px 11px; border-radius: 9px; border: 1.5px solid #cbd5e1;
+      background: #ffffff; color: var(--text-dark);
+      font-family: inherit; font-size: 0.83rem; outline: none; width: 100%;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .input-card input:focus, .input-card select:focus, .input-card textarea:focus {
-      border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      border-color: var(--primary-accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
     }
 
-    .input-card select { cursor: pointer; }
-    .input-card optgroup { background: #f8fafc; color: #4338ca; font-weight: bold; }
-    .input-card option { background: #ffffff; color: #1e1b4b; }
+    .shloka-group-box {
+      width: 100%; background: #fefce8; border: 1.5px solid #fde047;
+      border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px;
+      margin: 3px 0;
+    }
+    .shloka-group-box span { font-size: 0.7rem; font-weight: 800; color: #854d0e; text-transform: uppercase; }
 
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; margin-top: 6px; }
+    .custom-shloka-box {
+      width: 100%; background: #fff7ed; border: 1.5px dashed #f97316;
+      border-radius: 12px; padding: 8px 10px; display: none; flex-direction: column; gap: 5px;
+      margin: 3px 0;
+    }
+    .custom-shloka-box.visible { display: flex; }
+    .custom-shloka-box span { font-size: 0.7rem; font-weight: 800; color: #c2410c; text-transform: uppercase; }
 
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-top: 6px; }
     .btn-main {
-      flex: 1 1 100%; padding: 11px 16px;
+      flex: 1 1 100%; padding: 10px 14px;
       background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      border: none; border-radius: 20px; color: white; font-weight: bold;
-      cursor: pointer; font-size: 0.95rem; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.35);
-      transition: transform 0.2s, box-shadow 0.2s;
+      border: none; border-radius: 12px; color: white; font-weight: 700;
+      cursor: pointer; font-size: 0.88rem; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.35);
+    }
+    .btn-whatsapp { flex: 1; padding: 8px 10px; background: #25D366; border: none; border-radius: 10px; color: white; font-weight: 700; cursor: pointer; font-size: 0.78rem; }
+    .btn-telegram { flex: 1; padding: 8px 10px; background: #229ED9; border: none; border-radius: 10px; color: white; font-weight: 700; cursor: pointer; font-size: 0.78rem; }
+    .btn-share { flex: 1; padding: 8px 10px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; color: #4338ca; font-weight: 700; cursor: pointer; font-size: 0.78rem; }
+
+    /* FLOATING TOP CONTROLS */
+    .top-controls {
+      position: fixed; top: 14px; right: 14px; z-index: 25;
+      display: flex; gap: 8px;
+    }
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 215, 0, 0.4);
+      color: var(--gold-primary); border-radius: 50%; width: 38px; height: 38px;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+      cursor: pointer; backdrop-filter: blur(10px);
     }
 
-    .btn-whatsapp {
-      flex: 1; padding: 9px 12px; background: #25D366;
-      border: none; border-radius: 20px; color: white; font-weight: bold;
-      cursor: pointer; font-size: 0.82rem; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
-      transition: transform 0.2s;
-    }
-
-    .btn-share {
-      flex: 1; padding: 9px 12px; background: rgba(255, 215, 0, 0.2);
-      border: 1px solid #ffd700; border-radius: 20px; color: #ffd700;
-      font-weight: bold; cursor: pointer; font-size: 0.82rem;
-      transition: background 0.2s, transform 0.2s, border-color 0.2s;
-    }
-
-    .btn-main:hover, .btn-whatsapp:hover, .btn-share:hover { transform: translateY(-2px); }
-
-    /* STEP 2: STANDALONE 3D ENVELOPE SCREEN */
-    .envelope-screen {
-      perspective: 1000px;
-      background: transparent;
-    }
-
+    /* 3D ENVELOPE */
+    .envelope-screen { perspective: 1200px; justify-content: center; background: transparent; }
     .envelope-prompt {
-      color: #ffd700; font-size: 1.1rem; font-weight: bold;
-      margin-top: 20px; text-shadow: 0 0 10px rgba(255,215,0,0.8);
+      color: var(--gold-primary); font-size: 1rem; font-weight: 700;
+      margin-top: 25px; text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
       animation: pulse 1.5s infinite alternate;
     }
-
-    @keyframes pulse {
-      from { opacity: 0.6; transform: scale(0.98); }
-      to { opacity: 1; transform: scale(1.02); }
-    }
+    @keyframes pulse { from { opacity: 0.7; transform: scale(0.98); } to { opacity: 1; transform: scale(1.02); } }
 
     .envelope-wrapper {
-      position: relative; width: 280px; height: 175px;
+      position: relative; width: 300px; height: 185px;
       cursor: pointer; transform-style: preserve-3d;
-      transition: transform 0.8s ease-in-out;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
     }
-
     .envelope-wrapper.flipping { transform: rotateY(180deg); }
-
     .envelope-wrapper.open {
-      transform: rotateY(180deg) translateY(140px) scale(0.5);
-      opacity: 0; transition: transform 1s ease-in-out, opacity 0.8s ease-in-out 0.2s;
+      transform: rotateY(180deg) translateY(180px) scale(0.3);
+      opacity: 0; transition: transform 0.9s ease, opacity 0.6s ease 0.2s;
     }
 
     .envelope-front, .envelope-back {
       position: absolute; width: 100%; height: 100%;
-      border-radius: 10px; backface-visibility: hidden;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.7), 0 0 25px rgba(255, 215, 0, 0.4);
+      border-radius: 12px; backface-visibility: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 30px rgba(255, 215, 0, 0.35);
     }
-
     .envelope-front {
       background: linear-gradient(135deg, #e0ac24 0%, #b8860b 100%);
-      border: 2px solid #ffd700; display: flex; flex-direction: column;
+      border: 2px solid var(--gold-primary); display: flex; flex-direction: column;
       justify-content: center; align-items: center; color: #1a002c;
-      font-weight: bold; font-family: 'Georgia', serif; text-align: center; padding: 15px;
+      font-family: 'Cinzel', serif; padding: 15px; text-align: center;
     }
-
     .envelope-front .stamp {
-      position: absolute; top: 12px; right: 12px; width: 34px; height: 40px;
-      border: 2px dashed #a81c1c; background: #fff; display: flex;
-      justify-content: center; align-items: center; font-size: 18px;
+      position: absolute; top: 10px; right: 10px; width: 36px; height: 42px;
+      border: 2px dashed #a81c1c; background: #fff; border-radius: 4px; display: flex;
+      justify-content: center; align-items: center; font-size: 20px;
     }
-
-    .envelope-front .to-text {
-      font-size: 1rem; color: #3a0007; text-transform: uppercase; letter-spacing: 1px;
-    }
-
-    .envelope-back { background: #c58f17; transform: rotateY(180deg); }
-
+    .envelope-back { background: #c58f17; transform: rotateY(180deg); border-radius: 12px; }
     .envelope-flap {
       position: absolute; top: 0; left: 0; width: 0; height: 0;
-      border-left: 140px solid transparent; border-right: 140px solid transparent;
-      border-top: 100px solid #fce181; transform-origin: top;
-      transition: transform 0.6s ease; z-index: 3;
+      border-left: 150px solid transparent; border-right: 150px solid transparent;
+      border-top: 110px solid #fce181; transform-origin: top;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 3;
     }
-
     .envelope-wrapper.unsealing .envelope-flap { transform: rotateX(180deg); z-index: 1; }
-
     .seal {
-      width: 44px; height: 44px; background: #a81c1c; border-radius: 50%;
-      position: absolute; top: 72px; left: 118px; z-index: 4; border: 2px solid #ffd700;
-      display: flex; justify-content: center; align-items: center; color: #ffd700;
-      font-size: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.4); transition: opacity 0.3s;
+      width: 48px; height: 48px; background: #a81c1c; border-radius: 50%;
+      position: absolute; top: 74px; left: 126px; z-index: 4; border: 2px solid var(--gold-primary);
+      display: flex; justify-content: center; align-items: center; color: var(--gold-primary);
+      font-size: 22px; transition: opacity 0.3s;
     }
-
     .envelope-wrapper.unsealing .seal { opacity: 0; }
 
-    /* STEP 3 & 4: RESTORED ATMOSPHERIC WARM GREETING OVERLAY */
+    /* GREETING DISPLAY OVERLAY */
     .card-overlay {
       position: absolute; top: 0; left: 0; width: 100%; height: 100%;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       pointer-events: none; text-align: center; color: #fff; padding: 20px;
-      opacity: 0; transition: opacity 1.5s ease-in-out; z-index: 5;
+      opacity: 0; transition: opacity 1.2s ease-in-out; z-index: 5;
     }
-
     .card-overlay.visible { opacity: 1; pointer-events: auto; }
 
-    h1 {
-      font-size: 2.2rem; color: #ffd700; text-shadow: 0 0 15px rgba(255, 215, 0, 0.9);
-      margin-bottom: 20px; letter-spacing: 2px; font-weight: bold;
+    .brand-banner {
+      background: rgba(255, 215, 0, 0.15); border: 1px solid var(--gold-primary);
+      padding: 6px 16px; border-radius: 30px; margin-bottom: 10px; font-size: 0.85rem;
+      color: var(--gold-primary); font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      display: none;
+    }
+    .brand-banner.visible { display: inline-block; }
+
+    h1.festival-title {
+      font-family: 'Cinzel', serif; font-size: 1.8rem; color: var(--gold-primary);
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 2px 4px rgba(0,0,0,0.9);
+      margin-bottom: 10px; font-weight: 800;
     }
 
     .shloka {
-      font-size: 1.25rem; color: #ffd700; opacity: 0; transition: opacity 2s ease-in;
-      font-weight: bold; line-height: 1.8; text-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
-      cursor: pointer; pointer-events: auto; padding: 10px 18px; border-radius: 12px;
-      transition: background 0.3s, transform 0.2s, opacity 2s ease-in;
+      font-family: 'Yatra One', cursive; font-size: 1.1rem; color: var(--gold-secondary); opacity: 0;
+      line-height: 1.75; text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+      cursor: pointer; pointer-events: auto; padding: 10px 18px; border-radius: 14px;
+      background: rgba(255, 215, 0, 0.08); border: 1px dashed rgba(255, 215, 0, 0.3);
+      transition: background 0.3s, transform 0.2s, opacity 1.5s ease-in; max-width: 660px;
     }
-
-    .shloka:hover {
-      background: rgba(255, 215, 0, 0.15); transform: scale(1.02);
-      text-shadow: 0 0 20px rgba(255, 215, 0, 1);
-    }
-
     .shloka.visible { opacity: 1; }
-
-    .shloka-hint {
-      font-size: 0.8rem; color: #fce181; opacity: 0.85; font-weight: normal;
-      margin-top: 5px; display: block; font-style: italic;
-    }
+    .shloka-hint { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; color: #fff; opacity: 0.85; margin-top: 4px; display: block; }
+    .shloka-translit { font-family: 'Georgia', serif; font-style: italic; font-size: 0.82rem; color: #ffffff; opacity: 0.9; margin-top: 4px; display: block; font-weight: normal; }
 
     .greeting {
-      font-family: 'Consolas', monospace; font-size: 1.05rem; color: #ffffff;
-      margin-top: 20px; min-height: 180px; white-space: pre-line; line-height: 1.6;
-      max-width: 650px; width: 100%; pointer-events: none;
-      text-shadow: 0 0 8px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,0.9);
+      font-size: 0.95rem; color: #ffffff; margin-top: 12px; min-height: 120px;
+      white-space: pre-line; line-height: 1.6; max-width: 600px; width: 100%; pointer-events: none;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9); font-weight: 500;
     }
 
-    .card-action-bar {
-      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
-      margin-top: 20px; opacity: 0; pointer-events: none; transition: opacity 1s ease;
+    .business-footer-cta {
+      margin-top: 8px; font-size: 0.8rem; color: #a5f3fc; font-weight: bold;
+      letter-spacing: 0.5px; display: none;
     }
+    .business-footer-cta.visible { display: block; }
 
+    .card-action-bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px; opacity: 0; transition: opacity 0.8s ease; }
     .card-action-bar.visible { opacity: 1; pointer-events: auto; }
 
-    /* PERMANENT COPYRIGHT WATERMARK FOOTER */
     .app-footer-watermark {
       position: fixed; bottom: 8px; left: 0; width: 100%;
-      text-align: center; font-size: 0.75rem; color: rgba(255, 255, 255, 0.65);
-      z-index: 15; pointer-events: none; font-family: 'Consolas', monospace;
-      letter-spacing: 0.5px; text-shadow: 0 1px 3px rgba(0,0,0,0.9);
-    }
-    .form-screen-footer {
-      margin-top: 12px; color: #4338ca; opacity: 0.8; font-size: 0.75rem; text-align: center;
+      text-align: center; font-size: 0.7rem; color: rgba(255, 255, 255, 0.6);
+      z-index: 15; pointer-events: none;
     }
 
-    /* MODAL POPUPS */
+    /* MODALS */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
       display: flex; justify-content: center; align-items: center;
-      z-index: 20; opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+      z-index: 30; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 20px;
     }
-
     .modal-overlay.active { opacity: 1; pointer-events: auto; }
-
     .modal-box {
-      background: #1a002c; border: 1px solid #ffd700; border-radius: 15px;
-      padding: 22px; width: 360px; text-align: center; color: #fff;
-      display: flex; flex-direction: column; gap: 12px;
-      box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+      background: var(--bg-dark-2); border: 1.5px solid var(--gold-primary); border-radius: 18px;
+      padding: 22px; width: 100%; max-width: 440px; text-align: center; color: #fff;
+      display: flex; flex-direction: column; gap: 10px;
     }
-
-    .modal-box h3 { color: #ffd700; font-size: 1.1rem; }
-    .modal-box p { font-size: 0.95rem; line-height: 1.6; color: #fce181; font-style: italic; }
+    #qrcodeContainer { display: flex; justify-content: center; margin: 10px 0; background:#fff; padding:10px; border-radius:10px; width: fit-content; margin:auto; }
 
     .toast {
-      position: fixed; bottom: 35px; background: #ffd700; color: #000;
-      padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;
-      opacity: 0; transition: opacity 0.4s ease; pointer-events: none; z-index: 100;
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+      background: var(--gold-primary); color: #10001f;
+      padding: 8px 18px; border-radius: 25px; font-weight: 700; font-size: 0.82rem;
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 100;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -275,458 +275,1072 @@
 
   <div id="toast" class="toast">Link copied to clipboard!</div>
 
-  <!-- GEMINI-INSPIRED BRIGHT MESH BACKGROUND (STEP 1 ONLY) -->
+  <div class="top-controls">
+    <button class="icon-btn" id="audioBtn" title="Toggle Sound Ambient" onclick="toggleAudioDrone()">🔔</button>
+    <button class="icon-btn" title="Show QR Code" onclick="toggleQRModal(true)">📱</button>
+  </div>
+
   <div id="formBg" class="form-bg-container"></div>
 
-  <!-- STEP 1: FORM SETUP SCREEN -->
+  <!-- STEP 1: CONFIGURATION FORM -->
   <div id="formScreen" class="overlay-screen">
     <div class="input-card">
-      <h2>✨ Create Your Card</h2>
+      <h2>✨ Cultural & Brand Greeting Studio</h2>
 
-      <label>Occasion / Festival:</label>
-      <select id="occasionSelect" onchange="onOccasionChange()">
-        <option value="gurupurnima">✨ Guru Purnima</option>
-        <option value="teachersday">📚 Teacher's Day</option>
-        <option value="diwali">🪔 Happy Diwali</option>
-        <option value="newyear">🎆 Happy New Year</option>
-      </select>
-
-      <label style="margin-top: 2px;">Wishing To (Recipient Category):</label>
-      <select id="recipientCategory" onchange="onRecipientCategoryChange()">
-        <option value="teacher">👨‍🏫 Teacher / Guru</option>
-        <option value="mom">👩 Mother (Mom)</option>
-        <option value="dad">👨 Father (Dad)</option>
-        <option value="parents">👨‍👩‍👧 Parents (Mom & Dad)</option>
-        <option value="friend">🤝 Best Friend</option>
-        <option value="sibling">👫 Sibling / Brother / Sister</option>
-        <option value="mentor">💡 Mentor / Guide</option>
-        <option value="custom">✨ Custom Recipient</option>
-      </select>
-
-      <label id="recipientLabel" style="margin-top: 2px;">Recipient's Name & Title:</label>
-      <div class="input-row">
-        <input type="text" id="teacherName" placeholder="e.g. Sharma" />
-        <select id="salutation" style="width: 110px;" onchange="onSalutationChange()">
-          <option value="Sir">Sir</option>
-          <option value="Ma'am">Ma'am</option>
-          <option value="Guruji">Guruji</option>
-          <option value="Friend">Friend</option>
-          <option value="">-- None --</option>
-        </select>
-        <!-- Custom Salutation Input Field for Custom Recipient -->
-        <input type="text" id="customSalutation" placeholder="Title/Role" style="display:none; width: 120px;" />
+      <!-- MODE TOGGLE -->
+      <div class="mode-tab-group">
+        <button class="mode-tab active" id="tabPersonal" onclick="setGreetingMode('personal')">👤 Personal Greeting</button>
+        <button class="mode-tab" id="tabBusiness" onclick="setGreetingMode('business')">🏢 Corporate / Brand Greeting</button>
       </div>
 
-      <label style="margin-top: 2px;">Select Sanskrit Shloka:</label>
-      <select id="shlokaSelect">
-        <!-- Dynamically populated based on Recipient & Occasion -->
+      <!-- BUSINESS REGISTRATION SECTION -->
+      <div id="businessSection" class="business-section">
+        <span>🏢 Business & Brand Registration:</span>
+        <input type="text" id="businessName" placeholder="Business / Brand Name (e.g. Acme Tech Solutions)" />
+        <input type="text" id="businessSlogan" placeholder="Company Slogan / Tagline (e.g. Innovating for Tomorrow)" />
+        <input type="text" id="businessLink" placeholder="Website / Contact Link (e.g. www.acmetech.com)" />
+      </div>
+
+      <label>1. Select Festival / Occasion:</label>
+      <select id="occasionSelect" onchange="onOccasionChange()">
+        <optgroup label="Spiritual & Wisdom Days">
+          <option value="gurupurnima">✨ Guru Purnima</option>
+          <option value="teachersday">📚 Teacher's Day</option>
+          <option value="mahashivratri">🔱 Maha Shivratri</option>
+          <option value="ganeshchaturthi">🐘 Ganesh Chaturthi</option>
+          <option value="navratri">🌺 Navratri / Durga Puja</option>
+          <option value="janmashtami">🪈 Shri Krishna Janmashtami</option>
+          <option value="ramnavami">🏹 Shri Ram Navami</option>
+          <option value="hanumanjayanti">🚩 Hanuman Jayanti</option>
+        </optgroup>
+        <optgroup label="Traditional Pan-Indian Celebrations">
+          <option value="diwali">🪔 Deepawali (Diwali)</option>
+          <option value="dhanteras">🪙 Dhanteras & Kuber Puja</option>
+          <option value="chhathpuja">🌅 Chhath Puja</option>
+          <option value="holi">🎨 Holi (Festival of Colors)</option>
+          <option value="rakshabandhan">🧵 Raksha Bandhan</option>
+          <option value="makarsankranti">🪁 Makar Sankranti / Pongal / Lohri</option>
+          <option value="gudipadwa">🌿 Ugadi / Gudi Padwa / Baisakhi</option>
+          <option value="onam">🌼 Onam (Harvest of Kerala)</option>
+          <option value="karwachauth">🌙 Karwa Chauth</option>
+          <option value="basantpanchami">🪕 Basant Panchami / Saraswati Puja</option>
+          <option value="rathyatra">🚩 Jagannath Rath Yatra</option>
+          <option value="vishwakarma">⚙️ Vishwakarma Puja</option>
+          <option value="tulsivivah">🪴 Tulsi Vivah</option>
+          <option value="buddhapurnima">☸️ Buddha Purnima</option>
+          <option value="mahavirjayanti">🕊️ Mahavir Jayanti</option>
+          <option value="gurunanak">🪯 Guru Nanak Jayanti</option>
+        </optgroup>
+        <optgroup label="Universal & Seasonal">
+          <option value="newyear">🎆 Happy New Year</option>
+          <option value="eid">🌙 Eid Mubarak</option>
+          <option value="christmas">🎄 Merry Christmas</option>
+        </optgroup>
       </select>
 
-      <label style="margin-top: 2px;">Your Role / Relationship:</label>
+      <label id="lbl-recipient">2. Recipient Category:</label>
+      <select id="recipientCategory" onchange="onRecipientCategoryChange()">
+        <optgroup label="Business / Professional">
+          <option value="clients">🤝 Valued Clients & Customers</option>
+          <option value="partners">💼 Business Partners & Vendors</option>
+          <option value="employees">👥 Esteemed Team & Employees</option>
+          <option value="colleague">💼 Colleague / Professional Network</option>
+        </optgroup>
+        <optgroup label="Family & Elders">
+          <option value="parents">👨‍👩‍👧 Parents (Mom & Dad)</option>
+          <option value="mom">👩 Mother (Maa / Mom)</option>
+          <option value="dad">👨 Father (Pitaji / Dad)</option>
+          <option value="grandparents">👵👴 Grandparents (Dada-Dadi / Nana-Nani)</option>
+        </optgroup>
+        <optgroup label="Mentors, Guides & Peers">
+          <option value="teacher">👨‍🏫 Teacher / Professor</option>
+          <option value="guru">🕉️ Spiritual Guru / Preceptor</option>
+          <option value="sibling">👫 Sibling / Friend</option>
+          <option value="custom">✨ Custom Recipient</option>
+        </optgroup>
+      </select>
+
+      <label id="recipientLabel">Recipient Name / Title:</label>
       <div class="input-row">
-        <select id="designation" style="width: 120px;">
+        <input type="text" id="teacherName" placeholder="e.g. Valued Patron / Sharma" />
+        <select id="salutation" style="width: 120px;">
+          <option value="Sir">Sir</option>
+          <option value="Ma'am">Ma'am</option>
+          <option value="Ji">Ji</option>
+          <option value="Team">Team</option>
+          <option value="Patron">Patron</option>
+          <option value="">-- None --</option>
+        </select>
+        <input type="text" id="customSalutation" placeholder="Custom Title" style="display:none; width: 120px;" />
+      </div>
+
+      <label id="lbl-sender">3. Sender / Brand Name:</label>
+      <div class="input-row">
+        <select id="designation" style="width: 140px;">
+          <option value="The Management">The Management</option>
+          <option value="Team">Team</option>
+          <option value="Founder">Founder</option>
           <option value="Student">Student</option>
           <option value="Son">Son</option>
           <option value="Daughter">Daughter</option>
-          <option value="Child">Child</option>
-          <option value="Mentee">Mentee</option>
-          <option value="Best Friend">Best Friend</option>
-          <option value="Friend">Friend</option>
-          <option value="Disciple">Disciple</option>
-          <option value="Alumnus">Alumnus</option>
           <option value="Well Wisher">Well Wisher</option>
         </select>
-        <input type="text" id="studentPosition" placeholder="Class / Org / Year" />
+        <input type="text" id="studentName" placeholder="e.g. Rahul / Acme Leadership" />
       </div>
 
-      <label style="margin-top: 2px;">Your Name:</label>
-      <input type="text" id="studentName" placeholder="e.g. Rahul" />
+      <!-- CATEGORIZED SHLOKA SELECTOR SECTION -->
+      <div class="shloka-group-box">
+        <span>📜 Select Shloka / Vedic Verse Category:</span>
+        <select id="shlokaCategorySelect" onchange="onShlokaCategoryChange()">
+          <option value="occasion">🎉 Current Festival / Occasion Specific</option>
+          <option value="general">✨ General, Universal Peace & Well-being (Sarve Bhavantu)</option>
+          <option value="wisdom">📚 Wisdom, Guru & Education (Vidya & Guru Gita)</option>
+          <option value="prosperity">🪙 Wealth, Success & Industry (Lakshmi & Rigveda)</option>
+          <option value="devotion">🙏 Devotional, Protection & Strength (Rama, Shiva, Durga, Hanuman)</option>
+          <option value="family">👨‍👩‍👧 Family, Parents & Harmony (Matru/Pitru Vandana)</option>
+          <option value="all">📖 View Complete Catalog (All Shlokas)</option>
+          <option value="custom_shloka">✍️ Write / Type Custom Shloka or Verse (Hindi/English)</option>
+        </select>
+      </div>
 
-      <label style="margin-top: 2px;">Choose Message Preset:</label>
-      <select id="presetSelect" onchange="applyPresetMessage()">
-        <optgroup label="Parents & Family (My First Gurus)">
-          <option value="p_parents_first">Parents: My First Gurus & Lifelong Guides</option>
-          <option value="p_mom_love">Mom: Unconditional Love & Guiding Wisdom</option>
-          <option value="p_dad_pillar">Dad: Pillar of Strength & Moral Compass</option>
-        </optgroup>
+      <label id="lblSelectShloka">Select Traditional Shloka / Blessing:</label>
+      <select id="shlokaSelect" onchange="onShlokaSelectChange()"></select>
 
-        <optgroup label="Friends & Siblings">
-          <option value="f_friend_guide">Best Friend: Constant Guide, Critic & Companion</option>
-        </optgroup>
+      <!-- CUSTOM SHLOKA INPUT BOX (HINDI / ENGLISH TYPING) -->
+      <div id="customShlokaBox" class="custom-shloka-box">
+        <span>✍️ Custom Shloka / Verse Editor (Hindi / Sanskrit / English):</span>
+        <textarea id="customShlokaText" style="height: 55px; resize: none;" placeholder="Type or paste your verse in Devanagari Hindi or English... (e.g. शुभं करोति कल्याणमारोग्यं धनसंपदा)"></textarea>
+        <input type="text" id="customShlokaTranslit" placeholder="Optional Transliteration (e.g. Shubham Karoti Kalyanam...)" />
+        <input type="text" id="customShlokaMeaning" placeholder="Optional English / Hindi Meaning (for popup)..." />
+      </div>
 
-        <optgroup label="Guru Purnima & General Wisdom">
-          <option value="gp_evergreen">Evergreen Lessons & Youth Guidance</option>
-          <option value="gp_guiding">Thank you for guiding, inspiring & helping me grow</option>
-          <option value="gp_torchlight">Torchlight of Knowledge & Moral Compass</option>
-          <option value="gp_potential">Seeing potential when I couldn't see it</option>
-          <option value="gp_textbooks">Lessons beyond textbooks & character</option>
-          <option value="gp_eternal">Eternal wisdom that enriches mind & soul</option>
-          <option value="gp_original">Traditional Blessing & Eternal Wisdom</option>
-          <option value="gp_youth_impact">Youth Guidance & Deep Gratitude</option>
-          <option value="gp_lifelong_lessons">Lifelong Principles & Mentorship</option>
-          <option value="gp_deep_gratitude">Clarity and Confidence in Youth</option>
-        </optgroup>
+      <label>Message Content:</label>
+      <select id="presetSelect" onchange="applyPresetMessage()"></select>
+      <textarea id="customMessage" style="height: 65px; resize: none;" placeholder="Write your personalized greeting..."></textarea>
 
-        <optgroup label="Teacher's Day Special">
-          <option value="td_lifelong">Inspiring a lifelong passion for learning</option>
-          <option value="td_classroom">Untiring patience, kindness & dedication</option>
-          <option value="td_confidence">Igniting curiosity & building confidence</option>
-        </optgroup>
-
-        <optgroup label="Diwali & New Year">
-          <option value="dw_light">Light of Wisdom dispelling darkness (Diwali)</option>
-          <option value="dw_festive">Festive Greetings & Continuous Guidance</option>
-          <option value="ny_wishes">New Year Gratitude & Mentorship</option>
-        </optgroup>
-
-        <option value="custom">-- Write Custom Message --</option>
-      </select>
-      <textarea id="customMessage" style="height: 55px; resize: none;" placeholder="Write or edit your message here..."></textarea>
-
+      <!-- SHARE ACTIONS -->
       <div class="btn-group">
-        <button class="btn-main" onclick="generateAndShowEnvelope()">✨ Generate & View Card</button>
-        <button class="btn-whatsapp" onclick="shareWhatsApp()">📱 Share via WhatsApp</button>
-        <button class="btn-share" style="color: #4338ca; border-color: #cbd5e1;" onclick="copyShareableLink()">🔗 Copy Link</button>
+        <button class="btn-main" onclick="generateAndShowEnvelope()">✨ Preview & Open Card</button>
+        <button class="btn-whatsapp" onclick="shareWhatsApp()">📱 WhatsApp</button>
+        <button class="btn-telegram" onclick="shareTelegram()">✈️ Telegram</button>
+        <button class="btn-share" onclick="shareEmail()">✉️ Email</button>
+        <button class="btn-share" style="flex: 1 1 100%; text-align: center;" onclick="shareNativeOrCopy()">🔗 Share Card Link</button>
       </div>
-      <div class="form-screen-footer">© 2026 Interactive Greeting Card | Created by Chahat Modi</div>
+      <div style="font-size:0.72rem; color:#4338ca; margin-top:4px;">© 2026 SarathiApp Cultural Ecosystem</div>
     </div>
   </div>
 
-  <!-- STEP 2: STANDALONE ENVELOPE SCREEN -->
+  <!-- STEP 2: 3D ENVELOPE -->
   <div id="envelopeScreen" class="overlay-screen envelope-screen hidden">
     <div id="envelope" class="envelope-wrapper" onclick="triggerEnvelopeOpening()">
-      <!-- Front side of 3D Envelope -->
       <div class="envelope-front">
-        <div class="stamp">🕉️</div>
-        <div id="envelopeFrontToText" class="to-text">✨ Personal Greeting ✨</div>
+        <div id="envelopeStamp" class="stamp">🕉️</div>
+        <div id="envelopeFrontToText" class="to-text">✨ Personal Blessing ✨</div>
       </div>
-      <!-- Back side of 3D Envelope -->
       <div class="envelope-back">
         <div class="envelope-flap"></div>
         <div class="seal">🕉️</div>
       </div>
     </div>
-    <div class="envelope-prompt">✉️ Tap Envelope to Open ✉️</div>
+    <div class="envelope-prompt">✉️ Tap Envelope to Unseal ✉️</div>
   </div>
 
-  <!-- CANVAS LAYER & NATURAL WARM BACKGROUND GREETING OVERLAY -->
+  <!-- STEP 3: CARD VIEW -->
   <canvas id="cardCanvas"></canvas>
   <div id="cardOverlay" class="card-overlay">
-    <h1 id="cardHeading">✨ HAPPY GURU PURNIMA ✨</h1>
+    <div id="brandBanner" class="brand-banner">✨ Brand Greeting ✨</div>
+    <h1 id="cardHeading" class="festival-title">✨ FESTIVE BLESSINGS ✨</h1>
     <div id="shlokaDisplay" class="shloka" onclick="toggleShlokaMeaning(true)"></div>
     <div id="greeting" class="greeting"></div>
+    <div id="businessCTA" class="business-footer-cta">🌐 Visit Us: www.example.com</div>
 
-    <!-- STEP 4: ACTION OPTIONS -->
     <div id="cardActionBar" class="card-action-bar">
-      <button id="replyBtn" class="btn-share" style="background: rgba(255,215,0,0.25);" onclick="toggleReplyModal(true)">💌 Reply Back</button>
-      <button class="btn-share" style="background: linear-gradient(45deg, #d62828, #f72585); color: #fff; border: none;" onclick="resetToCreateNewCard()">✨ Create Your Own Card</button>
+      <button id="replyBtn" class="btn-share" style="background: rgba(255,215,0,0.2); color: var(--gold-primary); border-color: var(--gold-primary);" onclick="toggleReplyModal(true)">💌 Send Reply / Blessing</button>
+      <button class="btn-share" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none;" onclick="downloadPosterImage()">🖼️ Save Poster (PNG)</button>
+      <button class="btn-share" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; border: none;" onclick="shareNativeOrCopy()">📤 Share</button>
+      <button class="btn-share" style="background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.4);" onclick="resetToCreateNewCard()">✨ Create New</button>
     </div>
   </div>
 
-  <!-- PERMANENT COPYRIGHT WATERMARK FOOTER -->
-  <div class="app-footer-watermark">© 2026 Interactive Greeting Card • Created by Chahat Modi</div>
+  <div class="app-footer-watermark">© 2026 Interactive Greeting Platform • Vedic & Corporate Editions</div>
 
-  <!-- SHLOKA MEANING POPUP MODAL -->
+  <!-- SHLOKA MEANING MODAL -->
   <div id="shlokaModal" class="modal-overlay">
     <div class="modal-box">
-      <h3>✨ Shloka Meaning ✨</h3>
+      <h3>✨ Verse & Meaning ✨</h3>
       <p id="shlokaMeaningText"></p>
-      <button class="btn-share" style="width: 100%;" onclick="toggleShlokaMeaning(false)">Close</button>
+      <button class="btn-share" style="width: 100%; border-color: var(--gold-primary); color: var(--gold-primary);" onclick="toggleShlokaMeaning(false)">Close</button>
     </div>
   </div>
 
-  <!-- TEACHER REPLY MODAL -->
+  <!-- QR CODE MODAL -->
+  <div id="qrModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3>✨ Scan to Open Card ✨</h3>
+      <div id="qrcodeContainer"></div>
+      <button class="btn-share" style="width: 100%; border-color: var(--gold-primary); color: var(--gold-primary);" onclick="toggleQRModal(false)">Close</button>
+    </div>
+  </div>
+
+  <!-- REPLY MODAL -->
   <div id="replyModal" class="modal-overlay">
     <div class="modal-box reply-box">
-      <h3>✨ Send a Blessing / Response</h3>
-      
-      <div class="input-row">
-        <input type="text" id="respondingTeacherName" placeholder="Your Name / Title" />
-      </div>
-
-      <textarea id="teacherReplyText" placeholder="Write a response..."></textarea>
-      
+      <h3>✨ Send a Reply / Blessing</h3>
+      <input type="text" id="respondingTeacherName" placeholder="Your Name / Title" />
+      <textarea id="teacherReplyText" style="height: 70px;" placeholder="Write your response..."></textarea>
       <div class="btn-group">
-        <button class="btn-main" style="background: linear-gradient(45deg, #ffd700, #ff8c00); color: #000;" onclick="speakBlessing()">🗣️ Voice Message</button>
-        <button class="btn-whatsapp" onclick="sendReplyWhatsApp()">📱 Reply via WhatsApp</button>
-        <button class="btn-share" style="flex: 1 1 100%; text-align: center;" onclick="copyReplyCardLink()">🔗 Share Card Link Back</button>
+        <button class="btn-whatsapp" style="flex:1 1 100%;" onclick="sendReplyWhatsApp()">📱 Reply on WhatsApp</button>
+        <button class="btn-share" style="flex:1 1 100%;" onclick="copyReplyCardLink()">🔗 Generate Reply Card Link</button>
       </div>
-      <button class="btn-share" style="width: 100%; margin-top: 4px;" onclick="toggleReplyModal(false)">Close</button>
+      <button class="btn-share" style="width: 100%; margin-top: 4px; border-color: rgba(255,255,255,0.3); color: #fff;" onclick="toggleReplyModal(false)">Close</button>
     </div>
   </div>
 
   <script>
-    const canvas = document.getElementById('cardCanvas');
-    const ctx = canvas.getContext('2d');
+    // =========================================================================
+    // 🎼 WEB AUDIO PROCEDURAL ENGINE
+    // =========================================================================
+    let audioCtx = null;
+    let isAudioPlaying = false;
+    let droneOscs = [];
 
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
+    function initAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
 
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
+    function playBellChime() {
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.8);
+    }
 
-    // COMPREHENSIVE MAPPED SHLOKA DATABASE WITH DETAILED CONTEXTS & YOUTH/EVERGREEN FOCUS
-    const SHLOKA_DATA = {
-      "1": {
-        category: ["teacher", "mentor", "gurupurnima", "teachersday", "custom"],
-        label: "1. Gurorapi Vachah Pathyam (Evergreen Words)",
-        text: "गुरोरपि वचः पथ्यं न तु वाक्यं विचारतः ।<br>गुरुवाक्यामृतं पीत्वा न पुनर्जायते तमः ॥",
-        meaning: "“The teachings of a Guru are ever-beneficial and require no doubt. Drinking the nectar of a teacher's words ensures that darkness never enters one's life again.”"
-      },
-      "2": {
-        category: ["teacher", "mentor", "gurupurnima", "teachersday", "custom"],
-        label: "2. Ajnana Timirandhasya (Torch of Wisdom)",
-        text: "अज्ञानतिमिरान्धस्य ज्ञानाञ्जनशलाकया ।<br>चक्षुरुन्मीलितं येन तस्मै श्रीगुरवे नमः ॥",
-        meaning: "“To the Guru who opens the eyes of a youth blinded by the darkness of ignorance, with the healing light-stick of wisdom — to that revered Guru, I bow with utmost respect.”"
-      },
-      "3": {
-        category: ["teacher", "mentor", "gurupurnima", "teachersday", "custom"],
-        label: "3. Vidya Dadati Vinayam (Virtue & Character)",
-        text: "विद्या ददाति विनयं विनयाद्याति पात्रताम् ।<br>पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम् ॥",
-        meaning: "“True knowledge bestowed by a teacher brings humility; from humility comes worthy character; from character comes nobility, purpose, and true happiness.”"
-      },
-      "4": {
-        category: ["teacher", "mentor", "gurupurnima", "teachersday", "custom"],
-        label: "4. Ajnana Hrid-Granthi (Destroyer of Doubts)",
-        text: "अज्ञानहृद्ग्रन्थिभिदो ज्ञानभास्करमूर्तये ।<br>सर्वसंशयसंहर्त्रे तस्मै श्रीगुरवे नमः ॥",
-        meaning: "“Salutations to the Guru, who is like the blazing Sun of knowledge, untying the knots of ignorance in the heart and destroying all doubts.”"
-      },
-      "5": {
-        category: ["teacher", "mentor", "gurupurnima", "teachersday"],
-        label: "5. Gurur Brahma Gurur Vishnu (Supreme Trinity)",
-        text: "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ।<br>गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
-        meaning: "“The Guru is Brahma (the Creator), the Guru is Vishnu (the Preserver), and the Guru is Shiva (the Destroyer). The Guru is the supreme divinity in human form. Salutations to that revered Guru.”"
-      },
-      "mom_1": {
-        category: ["mom"],
-        label: "Mata Gurunam Gurutasi (Highest Guru)",
-        text: "नास्ति मातृसमा छाया नास्ति मातृसमा गतिः ।<br>नास्ति मातृसमं त्राणं नास्ति मातृसमा प्रपा ॥",
-        meaning: "“There is no shade equal to a mother, no shelter like a mother, no protection like a mother, and no giver of life like a mother.”"
-      },
-      "dad_1": {
-        category: ["dad"],
-        label: "Pita Swargah Pita Dharmah (Pillar & Heaven)",
-        text: "पिता स्वर्गः पिता धर्मः पिता हि परमं तपः ।<br>पितरि प्रीतिमापन्ने प्रीयन्ते सर्वदेवताः ॥",
-        meaning: "“Father is Heaven, Father is Righteousness, Father is the ultimate austerity. When the Father is pleased, all divine forces are pleased.”"
-      },
-      "parents_1": {
-        category: ["parents"],
-        label: "Matru Devo Bhava, Pitru Devo Bhava (Divine Parents)",
-        text: "मातृदेवो भव । पितृदेवो भव ।<br>आचार्यदेवो भव । अतिथिदेवो भव ॥",
-        meaning: "“Honor your Mother as Divine, honor your Father as Divine, honor your Teacher as Divine, and honor your Guest as Divine.”"
-      },
-      "friend_1": {
-        category: ["friend", "sibling"],
-        label: "Amritam Bandhutvam (True Friendship Nectar)",
-        text: "उत्सवे व्यसने चैव दुर्भिक्षे राष्ट्रविप्लवे ।<br>राजद्वारे श्मशाने च यस्तिष्ठति स बान्धवः ॥",
-        meaning: "“He who stands by you in times of joy, in sorrow, in adversity, and in every phase of life is a true friend and sibling.”"
-      },
-      "diwali_1": {
-        category: ["diwali"],
-        label: "Tamaso Ma Jyotirgamaya (Darkness to Light)",
-        text: "ॐ असतो मा सद्गमय ।<br>तमसो मा ज्योतिर्गमय । मृत्युोर्मा अमृतं गमय ॥",
-        meaning: "“Lead us from falsehood to truth, lead us from darkness to light, lead us from mortality to immortality.”"
-      },
-      "newyear_1": {
-        category: ["newyear"],
-        label: "Sarve Bhavantu Sukhinah (Universal Peace & Joy)",
-        text: "सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ।<br>सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥",
-        meaning: "“May all beings be happy, may all beings be healthy and free from illness, may all see good in everything, and may no one suffer.”"
-      }
-    };
-
-    const OCCASION_HEADINGS = {
-      "gurupurnima": "✨ HAPPY GURU PURNIMA ✨",
-      "teachersday": "📚 HAPPY TEACHER'S DAY 📚",
-      "diwali": "🪔 HAPPY DIWALI 🪔",
-      "newyear": "🎆 HAPPY NEW YEAR 🎆"
-    };
-
-    const ALL_MESSAGE_PRESETS = {
-      "p_parents_first": "You were my very first teachers, my primary protectors, and my lifelong guides.\nThank you for filling my life with values, wisdom, and endless support. Happy Guru Purnima!",
-      "p_mom_love": "Your love is my greatest strength and your wisdom is my brightest light.\nThank you for being my mother, my mentor, and my first Guru.",
-      "p_dad_pillar": "Thank you for showing me how to walk with integrity, resilience, and courage.\nYou are my pillar of strength and my eternal guide.",
-      "f_friend_guide": "True friends guide us through darkness and keep us grounded in light.\nThank you for being my guide, my sharpest critic, and my dearest friend.",
-      "gp_evergreen": "Your words are evergreen lessons that stay with me every day.\nThank you for illuminating my youth, guiding my path, and shaping my future.",
-      "gp_guiding": "Thank you for guiding me, inspiring me, and helping me grow.\nYour wisdom and light have made a lasting impact on my journey.",
-      "gp_torchlight": "In a world full of noise, your guidance has been my steady torchlight and moral compass.",
-      "gp_potential": "Thank you for seeing potential in me when I couldn't see it in myself and encouraging me forward.",
-      "gp_textbooks": "The greatest lessons you taught me were beyond textbooks—lessons of empathy, resilience, and integrity.",
-      "gp_eternal": "Knowledge fades, but the wisdom imparted by a true Guru is eternal.\nThank you for constantly enriching my mind and inspiring my soul.",
-      "gp_original": "On this sacred day, may your grace illuminate our intellect and guide us toward eternal wisdom and joy.",
-      "gp_youth_impact": "Your guidance shaped my formative years and gave me the courage to pursue my dreams.\nThank you for being a profound light during my youth.",
-      "gp_lifelong_lessons": "Long after classes end, your life lessons remain my guiding principles.\nThank you for instilling values that will last a lifetime.",
-      "gp_deep_gratitude": "Your words carry depth that transforms confusion into clarity and hesitation into confidence.\nI am forever grateful for your mentorship.",
-      "td_lifelong": "A great teacher doesn't just teach lessons; they inspire a lifelong passion for learning.\nThank you for shaping who I am today. Happy Teacher's Day!",
-      "td_classroom": "Thank you for your untiring patience, kindness, and dedication in the classroom.\nYour teachings extend far beyond textbooks. Happy Teacher's Day!",
-      "td_confidence": "Thank you for igniting my curiosity, building my confidence, and always believing in me.",
-      "dw_light": "Just as Diwali lights dispel darkness, your wisdom dispels ignorance.\nMay the divine lights of Diwali fill your life with peace, health, and joy!",
-      "dw_festive": "Wishing you and your family a joyous and prosperous Diwali.\nThank you for continuously illuminating my life with your guidance.",
-      "ny_wishes": "Wishing you a healthy, peaceful, and glorious New Year!\nThank you for your steadfast guidance and mentorship throughout the year.",
-      "custom": ""
-    };
-
-    const OCCASION_DEFAULT_PRESETS = {
-      "gurupurnima": "gp_evergreen",
-      "teachersday": "td_lifelong",
-      "diwali": "dw_light",
-      "newyear": "ny_wishes"
-    };
-
-    function updateShlokaDropdown() {
-      const cat = document.getElementById('recipientCategory').value;
-      const occasion = document.getElementById('occasionSelect').value;
-      const shlokaSelect = document.getElementById('shlokaSelect');
-
-      shlokaSelect.innerHTML = '';
-
-      let matchingKeys = [];
-
-      if (occasion === 'diwali' || occasion === 'newyear' || occasion === 'gurupurnima' || occasion === 'teachersday') {
-        matchingKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].category.includes(occasion));
-      }
-
-      if (matchingKeys.length === 0) {
-        matchingKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].category.includes(cat));
-      }
-
-      if (matchingKeys.length === 0) {
-        matchingKeys = Object.keys(SHLOKA_DATA);
-      }
-
-      matchingKeys.forEach(key => {
-        const opt = document.createElement('option');
-        opt.value = key;
-        opt.textContent = SHLOKA_DATA[key].label;
-        shlokaSelect.appendChild(opt);
+    function playSitarStrum() {
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      [293.66, 369.99, 440.00, 587.33].forEach((freq, idx) => {
+        setTimeout(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 1.2);
+        }, idx * 120);
       });
     }
 
-    function onSalutationChange() {
-      // Helper function if needed when salutation dropdown changes
+    function toggleAudioDrone() {
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (isAudioPlaying) {
+        droneOscs.forEach(o => { try { o.stop(); } catch(e){} });
+        droneOscs = [];
+        isAudioPlaying = false;
+        document.getElementById('audioBtn').textContent = '🔕';
+        showToast("Audio muted");
+      } else {
+        [146.83, 220.00, 293.66].forEach(f => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.015, audioCtx.currentTime);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          droneOscs.push(osc);
+        });
+        isAudioPlaying = true;
+        document.getElementById('audioBtn').textContent = '🔔';
+        showToast("Tanpura drone activated");
+      }
+    }
+
+    // =========================================================================
+    // 🏢 BUSINESS & PERSONAL MODE CONTROLLER
+    // =========================================================================
+    let currentGreetingMode = "personal";
+
+    function setGreetingMode(mode) {
+      currentGreetingMode = mode;
+      document.getElementById('tabPersonal').classList.toggle('active', mode === 'personal');
+      document.getElementById('tabBusiness').classList.toggle('active', mode === 'business');
+      document.getElementById('businessSection').classList.toggle('visible', mode === 'business');
+
+      if (mode === 'business') {
+        document.getElementById('recipientCategory').value = "clients";
+        document.getElementById('designation').value = "The Management";
+        document.getElementById('teacherName').placeholder = "e.g. Valued Clients & Patrons";
+        document.getElementById('salutation').value = "Patron";
+      } else {
+        document.getElementById('recipientCategory').value = "parents";
+        document.getElementById('designation').value = "Son";
+        document.getElementById('teacherName').placeholder = "e.g. Mom & Dad";
+        document.getElementById('salutation').value = "Ji";
+      }
+      onOccasionChange();
+    }
+
+    // =========================================================================
+    // 📚 STRUCTURED & CATEGORIZED SCRIPTURAL REGISTRY
+    // =========================================================================
+    const SHLOKA_DATA = {
+      // ----------------- GENERAL & UNIVERSAL SECTION -----------------
+      "gen_sarve_bhavantu": {
+        section: "general",
+        festivals: ["newyear", "makarsankranti", "holi", "buddhapurnima", "mahavirjayanti", "onam", "gudipadwa"],
+        label: "Universal Peace: Sarve Bhavantu Sukhinah",
+        text: "सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ।<br>सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥",
+        translit: "Sarve bhavantu sukhinaḥ sarve santu nirāmayāḥ | Sarve bhadrāṇi paśyantu mā kaścid duḥkha-bhāg bhavet ||",
+        meaning: "“May all beings everywhere be happy, healthy, and free from afflictions. May everyone perceive auspiciousness in all things.”"
+      },
+      "gen_tamaso_ma": {
+        section: "general",
+        festivals: ["diwali", "makarsankranti", "newyear", "dhanteras"],
+        label: "Upanishad: Tamaso Ma Jyotirgamaya (Darkness to Light)",
+        text: "ॐ असतो मा सद्गमय ।<br>तमसो मा ज्योतिर्गमय । मृत्योर्मा अमृतं गमय ॥",
+        translit: "Oṁ Asato mā sad-gamaya | Tamaso mā jyotir-gamaya | Mṛtyor mā amṛtaṁ gamaya ||",
+        meaning: "“Lead us from untruth to truth, guide us from darkness to radiant light, and steer us from mortality into timeless immortality.”"
+      },
+      "gen_vasudhaiva": {
+        section: "general",
+        festivals: ["newyear", "holi", "buddhapurnima"],
+        label: "Maha Upanishad: Vasudhaiva Kutumbakam (One Universal Family)",
+        text: "अयं निजः परो वेत्ति गणना लघुचेतसाम् ।<br>उदारचरितानां तु वसुधैव कुटुम्बकम् ॥",
+        translit: "Ayaṁ nijaḥ paro vetti gaṇanā laghu-cetasām | Udāra-caritānāṁ tu vasudhaiva kuṭumbakam ||",
+        meaning: "“'This is mine and that belongs to another' is the calculation of narrow minds. For the noble-hearted, the entire Earth is one single family.”"
+      },
+      "gen_lokah_samastah": {
+        section: "general",
+        festivals: ["newyear", "mahavirjayanti", "buddhapurnima"],
+        label: "Shanti Mantra: Lokah Samastah Sukhino Bhavantu",
+        text: "ॐ लोकाः समस्ताः सुखिनो भवन्तु ।<br>ॐ शान्तिः शान्तिः शान्तिः ॥",
+        translit: "Oṁ lokāḥ samastāḥ sukhino bhavantu | Oṁ śāntiḥ śāntiḥ śāntiḥ ||",
+        meaning: "“May all beings in all worlds be blessed with freedom, peace, and perpetual happiness.”"
+      },
+
+      // ----------------- PROSPERITY, INDUSTRY & ETHICAL WEALTH -----------------
+      "prosp_sam_no_mitra": {
+        section: "prosperity",
+        festivals: ["diwali", "dhanteras", "newyear", "gudipadwa", "makarsankranti", "vishwakarma"],
+        label: "Rigveda: Universal Prosperity (Sam No Mitra)",
+        text: "ॐ शं नो मित्रः शं वरुणः । शं नो भवत्वर्यमा ।<br>शं न इन्द्रो बृहस्पतिः । शं नो विष्णुरुरुक्रमः ॥",
+        translit: "Oṁ Śaṁ no Mitraḥ Śaṁ Varuṇaḥ | Śaṁ no Bhavatv Aryamā | Śaṁ na Indro Bṛhaspatiḥ | Śaṁ no Viṣṇur Urukramaḥ ||",
+        meaning: "“May the divine forces bestow auspiciousness, peace, and mutual prosperity upon all our partnerships and endeavors.”"
+      },
+      "prosp_sangachhadhvam": {
+        section: "prosperity",
+        festivals: ["newyear", "vishwakarma", "diwali", "makarsankranti"],
+        label: "Rigveda: Unity & Collaboration (Sangachhadhvam)",
+        text: "सङ्गच्छध्वं संवदध्वं सं वो मनांसि जानताम् ।<br>देवा भागं यथा पूर्वे सञ्जानाना उपासते ॥",
+        translit: "Saṅgacchadhvaṁ saṁvadadhvaṁ saṁ vo manāṁsi jānatām | Devā bhāgaṁ yathā pūrve sañjānānā upāsate ||",
+        meaning: "“May we walk together, deliberate with one vision, and collaborate harmoniously toward noble success and common good.”"
+      },
+      "prosp_lakshmi_suktam": {
+        section: "prosperity",
+        festivals: ["dhanteras", "diwali"],
+        label: "Lakshmi Suktam: Abundance & Good Fortune",
+        text: "ॐ श्रीं ह्रीं क्लीं त्रिभुवनमहाtargetलक्ष्म्यै नमः ।<br>सर्वसौभाग्यं देहि मे स्वाहा ॥",
+        translit: "Oṁ Śrīṁ Hrīṁ Klīṁ Tribhuvana Mahālakṣmyai Namaḥ | Sarva-saubhāgyaṁ Dehi Me Svāhā ||",
+        meaning: "“Salutations to Goddess Mahalakshmi, bestower of abundance, ethical fortune, and enduring well-being unto all.”"
+      },
+      "prosp_karmanye": {
+        section: "prosperity",
+        festivals: ["janmashtami", "newyear", "vishwakarma"],
+        label: "Gita 2.47: Karmanye Vadhikaraste (Righteous Action)",
+        text: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+        translit: "Karmaṇy-evādhikāras te mā phaleṣu kadācana | Mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi ||",
+        meaning: "“Your right is to righteous action alone, never to the fruits thereof. Perform duty with dedication and equanimity.”"
+      },
+
+      // ----------------- WISDOM, GURU & EDUCATION -----------------
+      "wis_gurur_brahma": {
+        section: "wisdom",
+        festivals: ["gurupurnima", "teachersday", "gurunanak"],
+        label: "Guru Gita: Gurur Brahma Gurur Vishnu",
+        text: "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ।<br>गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
+        translit: "Gurur Brahmā Gurur Viṣṇur Gurur Devo Maheśvaraḥ | Guruḥ Sākṣāt Paraṁ Brahma Tasmai Śrī-Gurave Namaḥ ||",
+        meaning: "“The Guru is Brahma (Creator of vision), Vishnu (Preserver of wisdom), and Shiva (Dispeller of doubt). Salutations to that revered guide.”"
+      },
+      "wis_ajnana_timira": {
+        section: "wisdom",
+        festivals: ["gurupurnima", "teachersday"],
+        label: "Advaya Taraka: Ajnana Timira (Torch of Knowledge)",
+        text: "अज्ञानतिमिरान्धस्य ज्ञानाञ्जनशलाकया ।<br>चक्षुरुन्मीलितं येन तस्मै श्रीगुरवे नमः ॥",
+        translit: "Ajñāna-timirāndhasya Jñānāñjana-śalākayā | Cakṣur-unmīlitaṁ Yena Tasmai Śrī-Gurave Namaḥ ||",
+        meaning: "“To the teacher who opens eyes veiled by ignorance with the light-stick of knowledge—salutations to that guiding master.”"
+      },
+      "wis_saraswati": {
+        section: "wisdom",
+        festivals: ["basantpanchami", "teachersday"],
+        label: "Saraswati Vandana: Ya Kundendu Tushara",
+        text: "या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता ।<br>सा मां पातु सरस्वती भगवती निःशेषजाड्यापहा ॥",
+        translit: "Yā kundendu-tuṣāra-hāra-dhavalā yā śubhra-vastrāvṛtā | Sā māṁ pātu sarasvatī bhagavatī niḥśeṣa-jāḍyāpahā ||",
+        meaning: "“May Goddess Saraswati, who removes all ignorance and dullness, bless our intellect and creative faculties with pristine clarity.”"
+      },
+      "wis_vidya_dadati": {
+        section: "wisdom",
+        festivals: ["teachersday", "gurupurnima"],
+        label: "Hitopadesha: Vidya Dadati Vinayam (Humility in Learning)",
+        text: "विद्या ददाति विनयं विनयाद्याति पात्रताम् ।<br>पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम् ॥",
+        translit: "Vidyā dadāti vinayaṁ vinayād yāti pātratām | Pātratvād dhanam āpnoti dhanād dharmaṁ tataḥ sukham ||",
+        meaning: "“True knowledge bestows humility; from humility comes capability; from capability comes righteous living, and thence true happiness.”"
+      },
+
+      // ----------------- DEVOTION, STRENGTH & FESTIVAL DEITIES -----------------
+      "dev_ganesha": {
+        section: "devotion",
+        festivals: ["ganeshchaturthi", "diwali"],
+        label: "Ganesh Atharvashirsha: Vakratunda Mahakaya",
+        text: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+        translit: "Vakratuṇḍa mahākāya sūryakoṭi-samaprabha | Nirvighnaṁ kuru me deva sarva-kāryeṣu sarvadā ||",
+        meaning: "“O Lord of majestic curved trunk and supreme brilliance, please make all our noble undertakings free of obstacles always.”"
+      },
+      "dev_shiva": {
+        section: "devotion",
+        festivals: ["mahashivratri"],
+        label: "Rigveda: Maha Mrityunjaya Mantra",
+        text: "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।<br>उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥",
+        translit: "Oṁ Tryambakaṁ yajāmahe sugandhiṁ puṣṭi-vardhanam | Urvārukam iva bandhanān mṛtyor mukṣīya māmṛtāt ||",
+        meaning: "“We meditate on the three-eyed Lord Shiva who nourishes all beings. May He liberate us from bondages and grant inner tranquility.”"
+      },
+      "dev_durga": {
+        section: "devotion",
+        festivals: ["navratri"],
+        label: "Durga Saptashati: Sarva Mangala Mangalye",
+        text: "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके ।<br>शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
+        translit: "Sarva-maṅgala-māṅgalye śive sarvārtha-sādhike | Śaraṇye tryambake gauri nārāyaṇi namo 'stu te ||",
+        meaning: "“Salutations to Divine Mother Narayani, the auspiciousness behind all blessings, who fulfills every noble purpose and shelters all.”"
+      },
+      "dev_rama": {
+        section: "devotion",
+        festivals: ["ramnavami"],
+        label: "Ramcharitmanas: Bhaye Pragat Kripala",
+        text: "भए प्रगट कृपाला दीनदयाला कौसल्या हितकारी ।<br>हरषित महतारी मुनि मन हारी अद्भुत रूप बिचारी ॥",
+        translit: "Bhae pragaṭa kṛpālā dīnadayālā kausalyā hitakārī | Haraṣita mahatārī muni mana hārī adbhuta rūpa bicārī ||",
+        meaning: "“The compassionate Lord Rama has manifested for the welfare of all beings. May His ideals of righteous duty guide our lives.”"
+      },
+      "dev_hanuman": {
+        section: "devotion",
+        festivals: ["hanumanjayanti"],
+        label: "Hanuman Chalisa: Buddhiheena Tanu Janike",
+        text: "बुद्धिहीन तनु जानिके सुमिरौं पवन-कुमार ।<br>बल बुद्धि विद्या देहु मोहिं हरहु कलेस बिकार ॥",
+        translit: "Buddhihīna tanu jānike sumirauṁ pavana-kumāra | Bala buddhi vidyā dehu mohiṁ harahu kalesa bikāra ||",
+        meaning: "“Remembering Lord Hanuman, we pray for courage, intellect, wisdom, and the dispelling of all negative afflictions.”"
+      },
+      "dev_surya_chhath": {
+        section: "devotion",
+        festivals: ["chhathpuja", "makarsankranti"],
+        label: "Surya Ashtakam: Adideva Namastubhyam (Chhath Mahaparv)",
+        text: "आदिदेव नमस्तुभ्यं प्रसीद मम भास्कर ।<br>दिवाकर नमस्तुभ्यं प्रभाकर नमोऽस्तु ते ॥",
+        translit: "Ādideva namastubhyaṁ prasīda mama bhāskara | Divākara namastubhyaṁ prabhākara namo 'stu te ||",
+        meaning: "“Salutations to the Sun God, the eternal dispeller of darkness and creator of life. May Your divine rays bring vitality and longevity.”"
+      },
+
+      // ----------------- FAMILY & PARENTAL REVERENCE -----------------
+      "fam_matru_pitru": {
+        section: "family",
+        festivals: ["diwali", "newyear", "gurupurnima"],
+        label: "Taittiriya: Matru Devo Bhava, Pitru Devo Bhava",
+        text: "मातृदेवो भव । पितृदेवो भव ।<br>आचार्यदेवो भव । अतिथिदेवो भव ॥",
+        translit: "Mātṛ-devo bhava | Pitṛ-devo bhava | Ācārya-devo bhava | Atithi-devo bhava ||",
+        meaning: "“Honor your Mother as Divine, your Father as Divine, your Teacher as Divine, and your Guest as Divine.”"
+      },
+      "fam_janani_mother": {
+        section: "family",
+        festivals: ["navratri", "diwali"],
+        label: "Ramayana: Janani Janmabhumishcha (Mother & Motherland)",
+        text: "अपि स्वर्णमयी लङ्का न मे लक्ष्मण रोचते ।<br>जननी जन्मभूमिश्च स्वर्गादपि गरीयसी ॥",
+        translit: "Api svarṇamayī laṅkā na me lakṣmaṇa rocate | Jananī janmabhūmiś ca svargād api garīyasī ||",
+        meaning: "“Even a kingdom of pure gold cannot entice me; for the Mother and the Motherland are vastly superior even to Heaven.”"
+      },
+      "fam_pita_swargah": {
+        section: "family",
+        festivals: ["gurupurnima", "diwali"],
+        label: "Mahabharata: Pita Swargah (Father - The Pillar)",
+        text: "पिता स्वर्गः पिता धर्मः पिता हि परमं तपः ।<br>पितरि प्रीतिमापन्ने प्रीयन्ते सर्वदेवताः ॥",
+        translit: "Pitā svargaḥ pitā dharmaḥ pitā hi paramaṁ tapaḥ | Pitari prītim āpanne prīyante sarva-devatāḥ ||",
+        meaning: "“Father is heaven, father is righteousness, and the ultimate refuge. When the father is pleased, all divine forces are pleased.”"
+      },
+      "fam_rakhi_bali": {
+        section: "family",
+        festivals: ["rakshabandhan"],
+        label: "Raksha Sutra: Yena Baddho Bali Raja",
+        text: "येन बद्धो बली राजा दानवेन्द्रो महाबलः ।<br>तेन त्वां प्रतिबद्ध्नामि रक्षे मा चल मा चल ॥",
+        translit: "Yena baddho balī rājā dānavendro mahābalaḥ | Tena tvāṁ pratibadhnāmi rakṣe mā cala mā cala ||",
+        meaning: "“With the sacred bond of protection, I tie this thread of love and security upon you. May our bond remain unbreakable.”"
+      }
+    };
+
+    const FESTIVAL_CONFIG = {
+      "diwali": { title: "🪔 HAPPY DEEPAWALI 🪔", stamp: "🪔", particleType: "spark", bg1: "#1a001a", bg2: "#c2410c" },
+      "dhanteras": { title: "🪙 SHUBH DHANTERAS 🪙", stamp: "🪙", particleType: "spark", bg1: "#261502", bg2: "#d97706" },
+      "chhathpuja": { title: "🌅 JAI CHHATHI MAIYA 🌅", stamp: "☀️", particleType: "spark", bg1: "#450a0a", bg2: "#ea580c" },
+      "gurupurnima": { title: "✨ HAPPY GURU PURNIMA ✨", stamp: "🕉️", particleType: "petal", bg1: "#10001f", bg2: "#d97706" },
+      "teachersday": { title: "📚 HAPPY TEACHER'S DAY 📚", stamp: "📖", particleType: "petal", bg1: "#0f172a", bg2: "#4338ca" },
+      "holi": { title: "🎨 HAPPY HOLI 🎨", stamp: "🌈", particleType: "color_powder", bg1: "#2e1065", bg2: "#ec4899" },
+      "makarsankranti": { title: "🪁 HAPPY MAKAR SANKRANTI / PONGAL 🪁", stamp: "🪁", particleType: "spark", bg1: "#0c4a6e", bg2: "#f59e0b" },
+      "gudipadwa": { title: "🌿 HAPPY UGADI & GUDI PADWA 🌿", stamp: "🌿", particleType: "petal", bg1: "#064e3b", bg2: "#eab308" },
+      "onam": { title: "🌼 HAPPY ONAM 🌼", stamp: "🌺", particleType: "petal", bg1: "#14532d", bg2: "#ca8a04" },
+      "ramnavami": { title: "🏹 JAI SHREE RAM - RAM NAVAMI 🏹", stamp: "🏹", particleType: "spark", bg1: "#431407", bg2: "#ea580c" },
+      "hanumanjayanti": { title: "🚩 JAI BAJRANGBALI 🚩", stamp: "🚩", particleType: "spark", bg1: "#7c2d12", bg2: "#f97316" },
+      "basantpanchami": { title: "🪕 BASANT PANCHAMI 🪕", stamp: "🪕", particleType: "petal", bg1: "#713f12", bg2: "#eab308" },
+      "rathyatra": { title: "🚩 JAI JAGANNATH RATH YATRA 🚩", stamp: "🚩", particleType: "petal", bg1: "#3b0764", bg2: "#c2410c" },
+      "vishwakarma": { title: "⚙️ SHUBH VISHWAKARMA PUJA ⚙️", stamp: "⚙️", particleType: "spark", bg1: "#1e293b", bg2: "#0284c7" },
+      "tulsivivah": { title: "🪴 SHUBH TULSI VIVAH 🪴", stamp: "🪴", particleType: "petal", bg1: "#14532d", bg2: "#db2777" },
+      "buddhapurnima": { title: "☸️ BUDDHA PURNIMA ☸️", stamp: "☸️", particleType: "petal", bg1: "#312e81", bg2: "#f59e0b" },
+      "mahavirjayanti": { title: "🕊️ MAHAVIR JAYANTI 🕊️", stamp: "🕊️", particleType: "petal", bg1: "#064e3b", bg2: "#10b981" },
+      "gurunanak": { title: "🪯 GURU NANAK JAYANTI 🪯", stamp: "🪯", particleType: "spark", bg1: "#1e1b4b", bg2: "#f59e0b" },
+      "ganeshchaturthi": { title: "🐘 GANPATI BAPPA MORYA 🐘", stamp: "🌺", particleType: "petal", bg1: "#3b0764", bg2: "#ea580c" },
+      "navratri": { title: "🌺 JAI MATA DI - NAVRATRI 🌺", stamp: "🔱", particleType: "petal", bg1: "#4a044e", bg2: "#e11d48" },
+      "janmashtami": { title: "🪈 SHRI KRISHNA JANMASHTAMI 🪈", stamp: "🪶", particleType: "petal", bg1: "#0a192f", bg2: "#0284c7" },
+      "mahashivratri": { title: "🔱 HAR HAR MAHADEV 🔱", stamp: "🕉️", particleType: "spark", bg1: "#050505", bg2: "#1e1b4b" },
+      "rakshabandhan": { title: "🧵 HAPPY RAKSHA BANDHAN 🧵", stamp: "🧵", particleType: "petal", bg1: "#2e0854", bg2: "#db2777" },
+      "karwachauth": { title: "🌙 HAPPY KARWA CHAUTH 🌙", stamp: "🌙", particleType: "spark", bg1: "#4a044e", bg2: "#e11d48" },
+      "newyear": { title: "🎆 HAPPY NEW YEAR 🎆", stamp: "✨", particleType: "firework", bg1: "#020617", bg2: "#1e3a8a" },
+      "eid": { title: "🌙 EID MUBARAK 🌙", stamp: "🌙", particleType: "spark", bg1: "#022c22", bg2: "#059669" },
+      "christmas": { title: "🎄 MERRY CHRISTMAS 🎄", stamp: "⭐", particleType: "snow", bg1: "#052e16", bg2: "#991b1b" }
+    };
+
+    // =========================================================================
+    // ⚙️ SHLOKA DYNAMIC CATEGORY FILTERING ENGINE & CUSTOM INPUT
+    // =========================================================================
+    function onShlokaCategoryChange() {
+      const catMode = document.getElementById('shlokaCategorySelect').value;
+      const customBox = document.getElementById('customShlokaBox');
+      const shlokaSelect = document.getElementById('shlokaSelect');
+      const lblSelectShloka = document.getElementById('lblSelectShloka');
+
+      if (catMode === 'custom_shloka') {
+        customBox.classList.add('visible');
+        shlokaSelect.style.display = 'none';
+        lblSelectShloka.style.display = 'none';
+      } else {
+        customBox.classList.remove('visible');
+        shlokaSelect.style.display = 'block';
+        lblSelectShloka.style.display = 'block';
+        renderShlokaList();
+      }
+    }
+
+    function renderShlokaList() {
+      const catMode = document.getElementById('shlokaCategorySelect').value;
+      if (catMode === 'custom_shloka') return;
+
+      const occKey = document.getElementById('occasionSelect').value;
+      const shlokaSelect = document.getElementById('shlokaSelect');
+
+      shlokaSelect.innerHTML = '';
+      let filteredKeys = [];
+
+      if (catMode === 'occasion') {
+        filteredKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].festivals && SHLOKA_DATA[k].festivals.includes(occKey));
+        if (filteredKeys.length === 0) {
+          filteredKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].section === 'general');
+        }
+      } else if (catMode === 'all') {
+        filteredKeys = Object.keys(SHLOKA_DATA);
+      } else {
+        filteredKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].section === catMode);
+      }
+
+      // Add a custom option inside the dropdown list as well
+      const customOpt = document.createElement('option');
+      customOpt.value = "custom_option";
+      customOpt.textContent = "✍️ [Custom Verse - Type Below]";
+      shlokaSelect.appendChild(customOpt);
+
+      filteredKeys.forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = SHLOKA_DATA[k].label;
+        shlokaSelect.appendChild(opt);
+      });
+
+      if (filteredKeys.length > 0) {
+        shlokaSelect.value = filteredKeys[0];
+      }
+      onShlokaSelectChange();
+    }
+
+    function onShlokaSelectChange() {
+      const shlokaSelect = document.getElementById('shlokaSelect');
+      const customBox = document.getElementById('customShlokaBox');
+      if (shlokaSelect.value === 'custom_option') {
+        customBox.classList.add('visible');
+      } else if (document.getElementById('shlokaCategorySelect').value !== 'custom_shloka') {
+        customBox.classList.remove('visible');
+      }
+    }
+
+    function onOccasionChange() {
+      const occKey = document.getElementById('occasionSelect').value;
+      const cfg = FESTIVAL_CONFIG[occKey];
+      if (cfg) document.getElementById('envelopeStamp').textContent = cfg.stamp;
+      renderShlokaList();
+      renderPresetMessages();
     }
 
     function onRecipientCategoryChange() {
       const cat = document.getElementById('recipientCategory').value;
-      const salutationSelect = document.getElementById('salutation');
-      const customSalutationInput = document.getElementById('customSalutation');
-      const designationSelect = document.getElementById('designation');
-      const label = document.getElementById('recipientLabel');
+      const nameInput = document.getElementById('teacherName');
+      const sal = document.getElementById('salutation');
 
-      if (cat === 'custom') {
-        salutationSelect.style.display = 'none';
-        customSalutationInput.style.display = 'inline-block';
-        label.textContent = "Custom Recipient's Name & Title:";
-        document.getElementById('teacherName').placeholder = "e.g. Mentor / Name";
-        designationSelect.value = "Well Wisher";
-        document.getElementById('presetSelect').value = "gp_evergreen";
-      } else {
-        salutationSelect.style.display = 'inline-block';
-        customSalutationInput.style.display = 'none';
+      if (cat === 'clients') { nameInput.placeholder = "Valued Clients & Customers"; sal.value = "Patron"; }
+      else if (cat === 'partners') { nameInput.placeholder = "Esteemed Partners & Vendors"; sal.value = "Team"; }
+      else if (cat === 'employees') { nameInput.placeholder = "All Team Members"; sal.value = "Team"; }
+      else if (cat === 'parents') { nameInput.placeholder = "Mom & Dad"; sal.value = "Ji"; }
+      else if (cat === 'teacher') { nameInput.placeholder = "Prof. Sharma"; sal.value = "Sir"; }
 
-        if (cat === 'mom') {
-          label.textContent = "Mother's Name / Title:";
-          document.getElementById('teacherName').placeholder = "e.g. Mom / Mummy";
-          designationSelect.value = "Child";
-          salutationSelect.value = "";
-          document.getElementById('presetSelect').value = "p_mom_love";
-        } else if (cat === 'dad') {
-          label.textContent = "Father's Name / Title:";
-          document.getElementById('teacherName').placeholder = "e.g. Dad / Papa";
-          designationSelect.value = "Child";
-          salutationSelect.value = "";
-          document.getElementById('presetSelect').value = "p_dad_pillar";
-        } else if (cat === 'parents') {
-          label.textContent = "Parents' Names / Title:";
-          document.getElementById('teacherName').placeholder = "e.g. Mom & Dad";
-          designationSelect.value = "Child";
-          salutationSelect.value = "";
-          document.getElementById('presetSelect').value = "p_parents_first";
-        } else if (cat === 'friend' || cat === 'sibling') {
-          label.textContent = `${cat === 'friend' ? "Best Friend's" : "Sibling's"} Name:`;
-          document.getElementById('teacherName').placeholder = "e.g. Alex / Priya";
-          designationSelect.value = cat === 'friend' ? "Best Friend" : "Child";
-          salutationSelect.value = "Friend";
-          document.getElementById('presetSelect').value = "f_friend_guide";
-        } else {
-          label.textContent = "Recipient's Name & Title:";
-          document.getElementById('teacherName').placeholder = "e.g. Sharma";
-          designationSelect.value = "Student";
-          salutationSelect.value = "Sir";
-          document.getElementById('presetSelect').value = "gp_evergreen";
-        }
-      }
-
-      applyPresetMessage();
-      updateShlokaDropdown();
+      renderPresetMessages();
     }
 
-    function onOccasionChange() {
-      const occasionKey = document.getElementById('occasionSelect').value;
-      const defaultPresetKey = OCCASION_DEFAULT_PRESETS[occasionKey] || "gp_evergreen";
+    function renderPresetMessages() {
+      const presetSelect = document.getElementById('presetSelect');
+      presetSelect.innerHTML = '';
 
-      document.getElementById('presetSelect').value = defaultPresetKey;
-      applyPresetMessage();
-      updateShlokaDropdown();
+      let presets = {};
+      if (currentGreetingMode === 'business') {
+        presets = {
+          "b1": "On this auspicious festive occasion, we extend our heartfelt gratitude for your continued trust and partnership.\nMay this celebration bring exponential growth, success, and prosperity to you and your family.",
+          "b2": "Wishing our valued patrons and partners a blessed celebration!\nThank you for being an integral part of our journey. Looking forward to soaring to new heights together.",
+          "b3": "May the divine lights and joy of this festive season illuminate your home and business with peace, health, and limitless opportunities."
+        };
+      } else {
+        presets = {
+          "p1": "May the divine grace and joy of this sacred celebration fill your home with peace, robust health, and boundless abundance.",
+          "p2": "Your guidance and love are the bedrock of our lives. Wishing you endless happiness and longevity on this auspicious day!"
+        };
+      }
+
+      Object.keys(presets).forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = presets[k].substring(0, 48) + "...";
+        presetSelect.appendChild(opt);
+      });
+
+      const customOpt = document.createElement('option');
+      customOpt.value = "custom";
+      customOpt.textContent = "-- Custom Message --";
+      presetSelect.appendChild(customOpt);
+
+      presetSelect.value = Object.keys(presets)[0];
+      document.getElementById('customMessage').value = presets[presetSelect.value];
     }
 
     function applyPresetMessage() {
-      const presetKey = document.getElementById('presetSelect').value;
-      if (presetKey !== "custom" && ALL_MESSAGE_PRESETS[presetKey]) {
-        document.getElementById('customMessage').value = ALL_MESSAGE_PRESETS[presetKey];
+      const val = document.getElementById('presetSelect').value;
+      if (val !== 'custom') {
+        const opt = document.getElementById('presetSelect').selectedOptions[0];
+        if (opt) document.getElementById('customMessage').value = opt.textContent;
       }
     }
 
-    function toggleShlokaMeaning(show) {
+    // Helper to get active shloka data (predefined or custom typed)
+    function getActiveShlokaData() {
+      const catMode = document.getElementById('shlokaCategorySelect').value;
       const shlokaKey = document.getElementById('shlokaSelect').value;
-      const shlokaInfo = SHLOKA_DATA[shlokaKey] || SHLOKA_DATA["1"];
-      document.getElementById('shlokaMeaningText').textContent = shlokaInfo.meaning;
+      const customText = document.getElementById('customShlokaText').value.trim();
+
+      if (catMode === 'custom_shloka' || shlokaKey === 'custom_option' || (customText && customText.length > 0 && (catMode === 'custom_shloka' || shlokaKey === 'custom_option'))) {
+        return {
+          isCustom: true,
+          text: customText ? customText.replace(/\n/g, '<br>') : "शुभं करोति कल्याणमारोग्यं धनसंपदा ।",
+          translit: document.getElementById('customShlokaTranslit').value.trim(),
+          meaning: document.getElementById('customShlokaMeaning').value.trim() || "Custom Shloka & Spiritual Blessing"
+        };
+      }
+      return SHLOKA_DATA[shlokaKey] || SHLOKA_DATA["gen_sarve_bhavantu"];
+    }
+
+    function toggleShlokaMeaning(show) {
+      const activeShloka = getActiveShlokaData();
+      document.getElementById('shlokaMeaningText').innerHTML = `<strong>Transliteration:</strong><br><em>${activeShloka.translit || 'N/A'}</em><br><br><strong>Meaning / Context:</strong><br>${activeShloka.meaning || activeShloka.text}`;
       document.getElementById('shlokaModal').classList.toggle('active', show);
     }
 
-    // HYDRATE STATE FROM URL (SHORTER & NORMAL PARAMETERS)
+    function toggleQRModal(show) {
+      const modal = document.getElementById('qrModal');
+      const container = document.getElementById('qrcodeContainer');
+      if (show) {
+        container.innerHTML = '';
+        new QRCode(container, { text: getGeneratedURL(), width: 160, height: 160 });
+      }
+      modal.classList.toggle('active', show);
+    }
+
+    function generateAndShowEnvelope() {
+      playBellChime();
+      const bName = document.getElementById('businessName').value.trim();
+      const name = document.getElementById('teacherName').value.trim();
+      const sal = document.getElementById('salutation').value;
+
+      let toDisplay = name ? `To: ${name} ${sal}`.trim() : "✨ Special Festive Greeting ✨";
+      if (currentGreetingMode === 'business' && bName) {
+        toDisplay = `${bName}\nWishes: ${name || 'You'}`;
+      }
+
+      document.getElementById('envelopeFrontToText').textContent = toDisplay;
+      document.getElementById('formBg').classList.add('hidden');
+      document.getElementById('formScreen').classList.add('hidden');
+      document.getElementById('envelopeScreen').classList.remove('hidden');
+    }
+
+    function resetToCreateNewCard() { window.location.href = window.location.pathname; }
+
+    function getGeneratedURL() {
+      const activeShloka = getActiveShlokaData();
+      const params = new URLSearchParams({
+        mode: currentGreetingMode,
+        bn: document.getElementById('businessName').value.trim(),
+        bs: document.getElementById('businessSlogan').value.trim(),
+        bl: document.getElementById('businessLink').value.trim(),
+        o: document.getElementById('occasionSelect').value,
+        c: document.getElementById('recipientCategory').value,
+        t: document.getElementById('teacherName').value.trim(),
+        ti: document.getElementById('salutation').value,
+        sc: document.getElementById('shlokaCategorySelect').value,
+        sk: document.getElementById('shlokaSelect').value,
+        d: document.getElementById('designation').value,
+        s: document.getElementById('studentName').value.trim(),
+        m: document.getElementById('customMessage').value.trim()
+      });
+
+      if (activeShloka.isCustom) {
+        params.set('c_st', document.getElementById('customShlokaText').value.trim());
+        params.set('c_str', document.getElementById('customShlokaTranslit').value.trim());
+        params.set('c_sm', document.getElementById('customShlokaMeaning').value.trim());
+      }
+
+      return `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+    }
+
+    function shareWhatsApp() {
+      const url = getGeneratedURL();
+      const bName = document.getElementById('businessName').value.trim();
+      const sender = bName ? bName : (document.getElementById('studentName').value.trim() || 'Us');
+      const text = `🌸 *Festive Greeting from ${sender}* 🌸\n\nI have crafted an interactive greeting card for you with traditional animations and blessings.\n\n👉 *Tap to open your card:* \n${url}`;
+      window.location.href = `whatsapp://send?text=${encodeURIComponent(text)}`;
+    }
+
+    function shareTelegram() {
+      const url = getGeneratedURL();
+      const text = `🌸 Festive Greeting! Tap to open: ${url}`;
+      window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function shareEmail() {
+      const url = getGeneratedURL();
+      window.location.href = `mailto:?subject=Festive Greeting Card&body=Open your interactive greeting card: ${url}`;
+    }
+
+    function shareNativeOrCopy() {
+      const url = getGeneratedURL();
+      if (navigator.share) {
+        navigator.share({ title: 'Festive Greeting', text: 'Open your personalized greeting card!', url: url })
+          .catch(() => navigator.clipboard.writeText(url).then(() => showToast("Link copied!")));
+      } else {
+        navigator.clipboard.writeText(url).then(() => showToast("Link copied to clipboard!"));
+      }
+    }
+
+    function toggleReplyModal(show) { document.getElementById('replyModal').classList.toggle('active', show); }
+    function sendReplyWhatsApp() {
+      const reply = document.getElementById('teacherReplyText').value;
+      const name = document.getElementById('respondingTeacherName').value.trim() || "Sender";
+      const text = `✨ *FESTIVE REPLY & BLESSING* ✨\n\n"${reply}"\n\n— *With regards,*\n*${name}* 🙏`;
+      window.location.href = `whatsapp://send?text=${encodeURIComponent(text)}`;
+    }
+
+    function copyReplyCardLink() {
+      const replyText = encodeURIComponent(document.getElementById('teacherReplyText').value.trim());
+      const respondingName = encodeURIComponent(document.getElementById('respondingTeacherName').value.trim());
+      const baseUrl = getGeneratedURL().replace(/&m=[^&]*/, '');
+      const fullUrl = `${baseUrl}&b=${replyText}&rb=${respondingName}`;
+      navigator.clipboard.writeText(fullUrl).then(() => showToast("✨ Reply Card link copied!"));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // =========================================================================
+    // 🖼️ INSTANT HIGH-RES POSTER GENERATOR (PNG)
+    // =========================================================================
+    function downloadPosterImage() {
+      showToast("Generating High-Res Poster...");
+      const posterCanvas = document.createElement('canvas');
+      posterCanvas.width = 1080;
+      posterCanvas.height = 1920;
+      const pctx = posterCanvas.getContext('2d');
+
+      const occKey = document.getElementById('occasionSelect').value;
+      const cfg = FESTIVAL_CONFIG[occKey] || FESTIVAL_CONFIG["diwali"];
+      const activeShloka = getActiveShlokaData();
+      const bName = document.getElementById('businessName').value.trim();
+      const bSlogan = document.getElementById('businessSlogan').value.trim();
+
+      // Gradient Background
+      const grad = pctx.createLinearGradient(0, 0, 0, 1920);
+      grad.addColorStop(0, cfg.bg1);
+      grad.addColorStop(1, cfg.bg2);
+      pctx.fillStyle = grad;
+      pctx.fillRect(0, 0, 1080, 1920);
+
+      // Gold Frame Border
+      pctx.strokeStyle = "#ffd700";
+      pctx.lineWidth = 14;
+      pctx.strokeRect(40, 40, 1000, 1840);
+
+      // Business Header
+      if (currentGreetingMode === 'business' && bName) {
+        pctx.font = "bold 45px 'Cinzel', Georgia, serif";
+        pctx.fillStyle = "#ffd700";
+        pctx.textAlign = "center";
+        pctx.fillText(bName.toUpperCase(), 540, 180);
+        if (bSlogan) {
+          pctx.font = "italic 28px 'Plus Jakarta Sans', sans-serif";
+          pctx.fillStyle = "#fce181";
+          pctx.fillText(`“${bSlogan}”`, 540, 230);
+        }
+      }
+
+      // Stamp & Title
+      pctx.font = "75px serif";
+      pctx.textAlign = "center";
+      pctx.fillText(cfg.stamp, 540, 360);
+
+      pctx.font = "bold 52px 'Cinzel', Georgia, serif";
+      pctx.fillStyle = "#ffd700";
+      pctx.fillText(cfg.title.replace(/✨|📚|🪔|🎆|🧵|🐘|🌺|🪁|🪈|🔱|🎨|🌙|🎄|🪙|🌅|🏹|🚩|⚙️|🪴|☸️|🕊️|🪯|🌿|🌼|🪕/g, '').trim(), 540, 480);
+
+      // Shloka
+      pctx.font = "36px 'Yatra One', serif";
+      pctx.fillStyle = "#fce181";
+      const cleanShloka = activeShloka.text.replace(/<br>/g, '\n').split('\n');
+      cleanShloka.forEach((line, idx) => {
+        pctx.fillText(line, 540, 660 + (idx * 55));
+      });
+
+      // Greeting Message
+      pctx.font = "32px 'Plus Jakarta Sans', sans-serif";
+      pctx.fillStyle = "#ffffff";
+      const msgLines = document.getElementById('greeting').innerText.split('\n');
+      msgLines.forEach((line, idx) => {
+        pctx.fillText(line, 540, 960 + (idx * 46));
+      });
+
+      // Business Website Link Footer
+      const bLink = document.getElementById('businessLink').value.trim();
+      if (bLink) {
+        pctx.font = "bold 30px monospace";
+        pctx.fillStyle = "#a5f3fc";
+        pctx.fillText(`🌐 ${bLink}`, 540, 1780);
+      }
+
+      const link = document.createElement('a');
+      link.download = `Greeting_Poster_${Date.now()}.png`;
+      link.href = posterCanvas.toDataURL('image/png');
+      link.click();
+      showToast("🖼️ Poster Saved!");
+    }
+
+    // =========================================================================
+    // 🎨 CANVAS ANIMATION & DIYAS
+    // =========================================================================
+    const canvas = document.getElementById('cardCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
+
+    class DynamicParticle {
+      constructor(type) { this.type = type; this.reset(false); }
+      reset(topSpawn = true) {
+        this.x = Math.random() * width;
+        this.y = topSpawn ? -20 : Math.random() * height;
+        this.speed = Math.random() * 1.5 + 0.8;
+        this.phase = Math.random() * Math.PI * 2;
+        if (this.type === 'snow') { this.size = Math.random() * 3 + 2; this.color = "rgba(255, 255, 255, 0.85)"; }
+        else if (this.type === 'color_powder') { this.size = Math.random() * 7 + 4; this.color = ["#F72585", "#7209B7", "#3A0CA3", "#4CC9F0", "#FFD166"][Math.floor(Math.random() * 5)]; }
+        else if (this.type === 'spark') { this.size = Math.random() * 3 + 1; this.color = ["#FFD700", "#FF8C00", "#FFF9C4"][Math.floor(Math.random() * 3)]; }
+        else { this.size = Math.random() * 6 + 5; this.color = ["#E63946", "#F72585", "#FFD700", "#FFAAA6"][Math.floor(Math.random() * 4)]; }
+      }
+      update() {
+        this.phase += 0.03;
+        this.y += this.speed;
+        this.x += Math.sin(this.phase) * 1.2;
+        if (this.y > height + 20) this.reset(true);
+      }
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    let particles = [];
+    let cardOpened = false;
+
+    function initParticles(type) {
+      particles = Array.from({ length: 35 }, () => new DynamicParticle(type));
+    }
+
+    function drawDiya(x, y) {
+      ctx.fillStyle = "#7c2d12"; ctx.strokeStyle = "#ffd700"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x - 26, y); ctx.lineTo(x + 26, y); ctx.lineTo(x + 16, y + 16); ctx.lineTo(x - 16, y + 16); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      const fl = Math.sin(Date.now() * 0.012) * 3;
+      ctx.fillStyle = "#FF5722"; ctx.beginPath(); ctx.ellipse(x, y - 10, 7 + fl * 0.2, 14 + fl, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#FFF9C4"; ctx.beginPath(); ctx.ellipse(x, y - 6, 3.5, 7, 0, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function triggerEnvelopeOpening() {
+      if (cardOpened) return;
+      cardOpened = true;
+      playSitarStrum();
+
+      const envelope = document.getElementById('envelope');
+      const occKey = document.getElementById('occasionSelect').value;
+      const cfg = FESTIVAL_CONFIG[occKey] || FESTIVAL_CONFIG["diwali"];
+      const activeShloka = getActiveShlokaData();
+
+      initParticles(cfg.particleType);
+
+      // Corporate Banner Setup
+      const bName = document.getElementById('businessName').value.trim();
+      const bSlogan = document.getElementById('businessSlogan').value.trim();
+      const bLink = document.getElementById('businessLink').value.trim();
+
+      if (currentGreetingMode === 'business' && bName) {
+        document.getElementById('brandBanner').textContent = `${bName} ${bSlogan ? '• ' + bSlogan : ''}`;
+        document.getElementById('brandBanner').classList.add('visible');
+      }
+
+      if (bLink) {
+        document.getElementById('businessCTA').textContent = `🌐 ${bLink}`;
+        document.getElementById('businessCTA').classList.add('visible');
+      }
+
+      document.getElementById('cardHeading').textContent = cfg.title;
+      document.getElementById('shlokaDisplay').innerHTML = `
+        ${activeShloka.text}
+        ${activeShloka.translit ? `<span class="shloka-translit">${activeShloka.translit}</span>` : ''}
+        <span class="shloka-hint">💡 Tap Verse for Meaning</span>
+      `;
+
+      envelope.classList.add('flipping');
+      setTimeout(() => {
+        envelope.classList.add('unsealing');
+        setTimeout(() => {
+          envelope.classList.add('open');
+          setTimeout(() => {
+            document.getElementById('envelopeScreen').classList.add('hidden');
+            document.getElementById('cardOverlay').classList.add('visible');
+            document.getElementById('shlokaDisplay').classList.add('visible');
+            startTypewriter();
+          }, 450);
+        }, 500);
+      }, 600);
+    }
+
+    let typeIdx = 0;
+    let fullMsg = "";
+    function startTypewriter() {
+      const name = document.getElementById('teacherName').value.trim() || "Valued One";
+      const sal = document.getElementById('salutation').value;
+      const des = document.getElementById('designation').value;
+      const sName = document.getElementById('studentName').value.trim();
+      const bName = document.getElementById('businessName').value.trim();
+      const custom = document.getElementById('customMessage').value.trim();
+
+      let signOff = `${des} ${sName ? '— ' + sName : ''}`;
+      if (currentGreetingMode === 'business' && bName) {
+        signOff = `Warm Regards,\n${bName} (${des} ${sName ? '— ' + sName : ''})`;
+      }
+
+      fullMsg = `Dear ${name} ${sal},\n\n${custom}\n\n${signOff}`;
+      typeWriter();
+    }
+
+    function typeWriter() {
+      if (typeIdx < fullMsg.length) {
+        document.getElementById('greeting').textContent += fullMsg.charAt(typeIdx);
+        typeIdx++;
+        setTimeout(typeWriter, 26);
+      } else {
+        document.getElementById('cardActionBar').classList.add('visible');
+      }
+    }
+
+    function animate() {
+      const occ = document.getElementById('occasionSelect').value;
+      const cfg = FESTIVAL_CONFIG[occ] || FESTIVAL_CONFIG["diwali"];
+
+      const grad = ctx.createLinearGradient(0, 0, 0, height);
+      grad.addColorStop(0, cfg.bg1);
+      grad.addColorStop(1, cfg.bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      particles.forEach(p => { p.update(); p.draw(); });
+      drawDiya(60, height - 60);
+      drawDiya(width - 60, height - 60);
+
+      requestAnimationFrame(animate);
+    }
+
+    // =========================================================================
+    // 🚀 INITIALIZATION & URL HYDRATION
+    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('customMessage').value = ALL_MESSAGE_PRESETS["gp_evergreen"];
-      updateShlokaDropdown();
+      onOccasionChange();
+      initParticles('spark');
 
       const params = new URLSearchParams(window.location.search);
-      
-      if (params.has('t') || params.has('s') || params.has('b')) {
+      if (params.has('mode')) {
+        setGreetingMode(params.get('mode'));
+        if (params.has('bn')) document.getElementById('businessName').value = params.get('bn');
+        if (params.has('bs')) document.getElementById('businessSlogan').value = params.get('bs');
+        if (params.has('bl')) document.getElementById('businessLink').value = params.get('bl');
         if (params.has('o')) document.getElementById('occasionSelect').value = params.get('o');
-        if (params.has('c')) {
-          document.getElementById('recipientCategory').value = params.get('c');
-          onRecipientCategoryChange();
-        }
-        if (params.has('t') && params.get('t')) {
-          document.getElementById('teacherName').value = params.get('t');
-          document.getElementById('respondingTeacherName').value = `${params.get('t')} ${params.get('ti') || ''}`.trim();
-        }
-        if (params.has('ti')) {
-          if (document.getElementById('recipientCategory').value === 'custom') {
-            document.getElementById('customSalutation').value = params.get('ti');
-          } else {
-            document.getElementById('salutation').value = params.get('ti');
-          }
+        if (params.has('c')) document.getElementById('recipientCategory').value = params.get('c');
+        if (params.has('t')) document.getElementById('teacherName').value = params.get('t');
+        if (params.has('ti')) document.getElementById('salutation').value = params.get('ti');
+        if (params.has('sc')) {
+          document.getElementById('shlokaCategorySelect').value = params.get('sc');
+          onShlokaCategoryChange();
         }
         if (params.has('sk')) document.getElementById('shlokaSelect').value = params.get('sk');
+        if (params.has('c_st')) {
+          document.getElementById('customShlokaText').value = params.get('c_st');
+          document.getElementById('customShlokaBox').classList.add('visible');
+        }
+        if (params.has('c_str')) document.getElementById('customShlokaTranslit').value = params.get('c_str');
+        if (params.has('c_sm')) document.getElementById('customShlokaMeaning').value = params.get('c_sm');
         if (params.has('d')) document.getElementById('designation').value = params.get('d');
-        if (params.has('cl')) document.getElementById('studentPosition').value = params.get('cl');
         if (params.has('s')) document.getElementById('studentName').value = params.get('s');
-        if (params.has('m') && params.get('m')) {
+        if (params.has('m')) {
           document.getElementById('customMessage').value = decodeURIComponent(params.get('m'));
           document.getElementById('presetSelect').value = "custom";
-        }
-
-        const studentName = document.getElementById('studentName').value || "Dear One";
-        const occKey = document.getElementById('occasionSelect').value;
-        const occTitle = OCCASION_HEADINGS[occKey] || "Greetings";
-        
-        if (params.has('b') && params.get('b')) {
-          document.getElementById('teacherReplyText').value = decodeURIComponent(params.get('b'));
-        } else {
-          document.getElementById('teacherReplyText').value = `God bless you, ${studentName}! May wisdom, discipline, and success illuminate your journey always. Happy ${occTitle.replace(/✨|📚|🪔|🎆/g, '').trim()}! 🙏`;
         }
 
         document.getElementById('formBg').classList.add('hidden');
@@ -734,477 +1348,8 @@
         document.getElementById('envelopeScreen').classList.remove('hidden');
       }
 
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.getVoices();
-      }
+      animate();
     });
-
-    function generateAndShowEnvelope() {
-      const teacherName = document.getElementById('teacherName').value.trim();
-      const catKey = document.getElementById('recipientCategory').value;
-      const salutation = catKey === 'custom' ? document.getElementById('customSalutation').value.trim() : document.getElementById('salutation').value;
-
-      let frontText = "✨ Personal Greeting ✨";
-      if (teacherName) {
-        frontText = `To: ${teacherName}${salutation ? ' ' + salutation : ''}`;
-      }
-      document.getElementById('envelopeFrontToText').textContent = frontText;
-
-      document.getElementById('formBg').classList.add('hidden');
-      document.getElementById('formScreen').classList.add('hidden');
-      document.getElementById('envelopeScreen').classList.remove('hidden');
-    }
-
-    function resetToCreateNewCard() {
-      window.location.href = window.location.pathname;
-    }
-
-    // SHORTER & NORMAL URL SERIALIZATION PARAMETERS
-    function getGeneratedURL() {
-      const o = encodeURIComponent(document.getElementById('occasionSelect').value);
-      const c = encodeURIComponent(document.getElementById('recipientCategory').value);
-      const t = encodeURIComponent(document.getElementById('teacherName').value.trim());
-      const ti = encodeURIComponent(document.getElementById('recipientCategory').value === 'custom' ? document.getElementById('customSalutation').value.trim() : document.getElementById('salutation').value);
-      const sk = encodeURIComponent(document.getElementById('shlokaSelect').value);
-      const d = encodeURIComponent(document.getElementById('designation').value);
-      const cl = encodeURIComponent(document.getElementById('studentPosition').value.trim());
-      const s = encodeURIComponent(document.getElementById('studentName').value.trim());
-      const m = encodeURIComponent(document.getElementById('customMessage').value.trim());
-
-      return `${window.location.origin}${window.location.pathname}?o=${o}&c=${c}&t=${t}&ti=${ti}&sk=${sk}&d=${d}&cl=${cl}&s=${s}&m=${m}`;
-    }
-
-    function safeCopyToClipboard(textToCopy, successMessage) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(textToCopy)
-          .then(() => showToast(successMessage))
-          .catch(() => fallbackCopy(textToCopy, successMessage));
-      } else {
-        fallbackCopy(textToCopy, successMessage);
-      }
-    }
-
-    function fallbackCopy(textToCopy, successMessage) {
-      try {
-        const textArea = document.createElement("textarea");
-        textArea.value = textToCopy;
-        textArea.style.position = "fixed";
-        textArea.style.top = "0";
-        textArea.style.left = "0";
-        textArea.style.width = "2em";
-        textArea.style.height = "2em";
-        textArea.style.padding = "0";
-        textArea.style.border = "none";
-        textArea.style.outline = "none";
-        textArea.style.background = "transparent";
-        
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-
-        const successful = document.execCommand('copy');
-        document.body.removeChild(textArea);
-
-        if (successful) {
-          showToast(successMessage);
-        } else {
-          showToast("Copy restricted by browser");
-        }
-      } catch (err) {
-        showToast("Copy restricted by browser");
-      }
-    }
-
-    function launchWhatsAppMessage(text) {
-      const encodedText = encodeURIComponent(text);
-      const nativeScheme = `whatsapp://send?text=${encodedText}`;
-      
-      const start = Date.now();
-      window.location.href = nativeScheme;
-      
-      setTimeout(() => {
-        if (Date.now() - start < 2000) {
-          safeCopyToClipboard(text, "Message copied to clipboard!");
-        }
-      }, 1500);
-    }
-
-    function shareWhatsApp() {
-      const teacher = document.getElementById('teacherName').value.trim();
-      const cat = document.getElementById('recipientCategory').value;
-      const title = cat === 'custom' ? document.getElementById('customSalutation').value.trim() : document.getElementById('salutation').value;
-      const student = document.getElementById('studentName').value.trim();
-      const studentClass = document.getElementById('studentPosition').value.trim();
-      const designation = document.getElementById('designation').value;
-      const occKey = document.getElementById('occasionSelect').value;
-      const occTitle = OCCASION_HEADINGS[occKey] || "Greeting Card";
-      const url = getGeneratedURL();
-
-      // RECIPIENT FORMATTING FOR WHATSAPP (INCLUDES NAME + TITLE OR JUST NAME IF NONE CHOSEN)
-      let recipientDisplay = teacher ? `${teacher}${title ? ' ' + title : ''}` : (title || "Respected One");
-
-      const sender = student ? `${student}${studentClass ? ' (' + studentClass + ')' : ''}` : `Your ${designation}`;
-      const cleanOccasion = occTitle.replace(/✨|📚|🪔|🎆/g, '').trim();
-
-      const formattedText = `🌸 *${cleanOccasion.toUpperCase()} GREETING* 🌸\n\n` +
-                            `*To:* ${recipientDisplay}\n` +
-                            `*From:* ${sender}\n\n` +
-                            `I have created a special interactive greeting card for you, ${recipientDisplay}, featuring floating petals, diyas, and traditional Sanskrit blessings.\n\n` +
-                            `👉 *Tap link to open your card:* \n${url}\n\n` +
-                            `_With deepest love, respect & gratitude_ 🙏\n\n` +
-                            `© 2026 Interactive Greeting Card • Created by Chahat Modi`;
-
-      launchWhatsAppMessage(formattedText);
-    }
-
-    function copyShareableLink() {
-      safeCopyToClipboard(getGeneratedURL(), "Link copied to clipboard!");
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2500);
-    }
-
-    function toggleReplyModal(show) {
-      document.getElementById('replyModal').classList.toggle('active', show);
-    }
-
-    function speakBlessing() {
-      const text = document.getElementById('teacherReplyText').value.trim();
-      const teacherName = document.getElementById('respondingTeacherName').value.trim() || "Sender";
-
-      if (!text) return;
-
-      if (!('speechSynthesis' in window)) {
-        alert("Audio speech synthesis is not supported on this browser.");
-        return;
-      }
-
-      window.speechSynthesis.cancel();
-
-      const fullSpeechText = `${text}. Warm blessings from ${teacherName}.`;
-      const utterance = new SpeechSynthesisUtterance(fullSpeechText);
-      utterance.rate = 0.9;
-      utterance.pitch = 1.0;
-
-      const voices = window.speechSynthesis.getVoices();
-      const englishVoice = voices.find(v => v.lang.includes('en'));
-      if (englishVoice) utterance.voice = englishVoice;
-
-      window.speechSynthesis.speak(utterance);
-      showToast("🗣️ Playing Voice Message...");
-    }
-
-    function sendReplyWhatsApp() {
-      const replyText = document.getElementById('teacherReplyText').value;
-      const studentName = document.getElementById('studentName').value || "Dear One";
-      const teacherName = document.getElementById('respondingTeacherName').value.trim() || "Sender";
-      
-      const formattedReply = `✨ *BLESSING & RESPONSE* ✨\n\n` +
-                             `*Dear ${studentName},*\n\n` +
-                             `"${replyText}"\n\n` +
-                             `— *With blessings & warm wishes,*\n` +
-                             `*${teacherName}* 🙏\n\n` +
-                             `© 2026 Interactive Greeting Card • Created by Chahat Modi`;
-
-      launchWhatsAppMessage(formattedReply);
-    }
-
-    function copyReplyCardLink() {
-      const replyText = encodeURIComponent(document.getElementById('teacherReplyText').value.trim());
-      const respondingTeacher = encodeURIComponent(document.getElementById('respondingTeacherName').value.trim());
-      
-      const baseUrl = getGeneratedURL().replace(/&m=[^&]*/, '');
-      const fullUrl = `${baseUrl}&b=${replyText}&rb=${respondingTeacher}`;
-
-      safeCopyToClipboard(fullUrl, "Reply card link copied!");
-    }
-
-    // =========================================================================
-    // 🎨 RESTORED WARM ATMOSPHERIC CANVAS ANIMATION ENGINE
-    // =========================================================================
-
-    class Star {
-      constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * (height * 0.45);
-        this.baseSize = Math.random() * 1.5 + 1;
-        this.phase = Math.random() * Math.PI * 2;
-        this.speed = Math.random() * 0.05 + 0.02;
-      }
-      update() { this.phase += this.speed; }
-      draw() {
-        const size = Math.max(0.5, this.baseSize + Math.sin(this.phase) * 1.2);
-        ctx.fillStyle = "#FFFFFF";
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    class Petal {
-      constructor() { this.reset(false); }
-      reset(topSpawn = true) {
-        this.x = Math.random() * width;
-        this.y = topSpawn ? -20 : Math.random() * height;
-        this.sizeX = Math.random() * 6 + 6;
-        this.sizeY = Math.random() * 6 + 10;
-        this.fallSpeed = Math.random() * 1.5 + 1.2;
-        this.swaySpeed = Math.random() * 0.03 + 0.02;
-        this.swayAmp = Math.random() * 2 + 1.5;
-        this.phase = Math.random() * Math.PI * 2;
-        this.rotPhase = Math.random() * Math.PI * 2;
-        this.color = ["#E63946", "#D62828", "#F72585", "#FF4D6D"][Math.floor(Math.random() * 4)];
-      }
-      update(windForce) {
-        this.phase += this.swaySpeed;
-        this.rotPhase += 0.04;
-        this.x += Math.sin(this.phase) * this.swayAmp + windForce;
-        this.y += this.fallSpeed;
-        if (this.y > height + 20 || this.x < -20 || this.x > width + 20) this.reset(true);
-      }
-      draw() {
-        ctx.save();
-        ctx.translate(this.x, this.y);
-        ctx.scale(Math.abs(Math.cos(this.rotPhase)), 1);
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, this.sizeX, this.sizeY, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    class Smoke {
-      constructor(x, y) { this.originX = x; this.originY = y; this.reset(); }
-      reset() {
-        this.x = this.originX + (Math.random() - 0.5) * 6;
-        this.y = this.originY;
-        this.radius = Math.random() * 2 + 2;
-        this.riseSpeed = Math.random() * 1 + 0.8;
-        this.life = 1.0;
-        this.decay = Math.random() * 0.01 + 0.008;
-        this.phase = Math.random() * Math.PI * 2;
-      }
-      update() {
-        this.life -= this.decay;
-        if (this.life <= 0) this.reset();
-        this.phase += 0.05;
-        this.y -= this.riseSpeed;
-        this.x += Math.sin(this.phase) * 0.8;
-        this.radius += 0.1;
-      }
-      draw() {
-        ctx.fillStyle = `rgba(200, 200, 200, ${this.life * 0.3})`;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    class FireworkParticle {
-      constructor(x, y) {
-        this.x = x; this.y = y;
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 5 + 2;
-        this.vx = Math.cos(angle) * speed;
-        this.vy = Math.sin(angle) * speed;
-        this.life = 1.0;
-        this.decay = Math.random() * 0.02 + 0.015;
-        this.color = ["#FFD700", "#FFFFFF", "#FF4500", "#00FFFF", "#FF00FF"][Math.floor(Math.random() * 5)];
-      }
-      update() {
-        this.life -= this.decay;
-        this.vx *= 0.96; this.vy *= 0.96; this.vy += 0.12;
-        this.x += this.vx; this.y += this.vy;
-        return this.life > 0;
-      }
-      draw() {
-        ctx.fillStyle = this.color;
-        ctx.globalAlpha = Math.max(0, this.life);
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, 2.5 * this.life, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1.0;
-      }
-    }
-
-    const stars = Array.from({ length: 50 }, () => new Star());
-    const petals = Array.from({ length: 35 }, () => new Petal());
-    const smokes = [];
-    let fireworks = [];
-    let windTime = 0;
-    let cardOpened = false;
-
-    function drawBackground() {
-      const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, "#1a002c");
-      grad.addColorStop(1, "#ff6f3c");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-    }
-
-    function drawDiya(x, y) {
-      ctx.fillStyle = "#8B4513";
-      ctx.strokeStyle = "#FFD700";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(x - 30, y);
-      ctx.lineTo(x + 30, y);
-      ctx.lineTo(x + 20, y + 20);
-      ctx.lineTo(x - 20, y + 20);
-      ctx.closePath();
-      ctx.fill(); ctx.stroke();
-
-      const flicker = Math.sin(Date.now() * 0.01) * 3;
-      ctx.fillStyle = "#FF4500";
-      ctx.beginPath();
-      ctx.ellipse(x, y - 12, 8 + flicker * 0.3, 16 + flicker, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#FFFFFF";
-      ctx.beginPath();
-      ctx.ellipse(x, y - 8, 4, 8, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    setInterval(() => {
-      if (smokes.length < 40) {
-        smokes.push(new Smoke(100, height - 80));
-        smokes.push(new Smoke(width - 100, height - 80));
-      }
-    }, 100);
-
-    window.addEventListener('click', (e) => {
-      if (!cardOpened || e.target.tagName === 'BUTTON' || e.target.closest('.modal-overlay')) return;
-      for (let i = 0; i < 40; i++) fireworks.push(new FireworkParticle(e.clientX, e.clientY));
-    });
-
-    function triggerEnvelopeOpening() {
-      if (cardOpened) return;
-      cardOpened = true;
-
-      const envelope = document.getElementById('envelope');
-      const envelopeScreen = document.getElementById('envelopeScreen');
-      const cardOverlay = document.getElementById('cardOverlay');
-      
-      const occasionKey = document.getElementById('occasionSelect').value;
-      const catKey = document.getElementById('recipientCategory').value;
-      const teacherInput = document.getElementById('teacherName').value.trim();
-      const salutation = catKey === 'custom' ? document.getElementById('customSalutation').value.trim() : document.getElementById('salutation').value;
-      const shlokaKey = document.getElementById('shlokaSelect').value;
-      const designation = document.getElementById('designation').value;
-      const positionInput = document.getElementById('studentPosition').value.trim();
-      const studentInput = document.getElementById('studentName').value.trim();
-      const customMsg = document.getElementById('customMessage').value.trim();
-
-      document.getElementById('cardHeading').textContent = OCCASION_HEADINGS[occasionKey] || OCCASION_HEADINGS["gurupurnima"];
-
-      const shlokaInfo = SHLOKA_DATA[shlokaKey] || SHLOKA_DATA["1"];
-      document.getElementById('shlokaDisplay').innerHTML = `${shlokaInfo.text}<span class="shloka-hint">💡 (Click Shloka for Meaning)</span>`;
-
-      envelope.classList.add('flipping');
-
-      setTimeout(() => {
-        envelope.classList.add('unsealing');
-
-        setTimeout(() => {
-          envelope.classList.add('open');
-          
-          setTimeout(() => {
-            envelopeScreen.classList.add('hidden');
-            cardOverlay.classList.add('visible');
-
-            for (let i = 0; i < 60; i++) {
-              fireworks.push(new FireworkParticle(width / 2, height / 3));
-            }
-
-            setTimeout(() => {
-              document.getElementById('shlokaDisplay').classList.add('visible');
-              setTimeout(() => startTypewriter(teacherInput, salutation, designation, positionInput, studentInput, customMsg, occasionKey, catKey), 1200);
-            }, 400);
-
-          }, 500);
-        }, 600);
-      }, 700);
-    }
-
-    let typeIdx = 0;
-    let fullMessage = "";
-
-    function startTypewriter(teacherName, salutation, designation, studentPosition, studentName, customMsg, occasionKey, catKey) {
-      const params = new URLSearchParams(window.location.search);
-      const teacherBlessing = params.get('b');
-      const replyBy = params.get('rb');
-
-      if (teacherBlessing && teacherBlessing.trim() !== '') {
-        document.getElementById('cardHeading').textContent = "✨ BLESSING & RESPONSE ✨";
-        const studentTitle = studentName ? `Dear ${studentName}` : "Dear One";
-        const teacherTitle = replyBy ? decodeURIComponent(replyBy) : (teacherName ? `${teacherName}` : "Your Mentor");
-
-        fullMessage = `${studentTitle},\n\n"${decodeURIComponent(teacherBlessing)}"\n\nWith blessings & warm wishes,\n— ${teacherTitle}`;
-        document.getElementById('replyBtn').style.display = 'none';
-
-      } else {
-        let recipientTitle = teacherName ? `${teacherName}${salutation ? ' ' + salutation : ''}` : salutation;
-        if (catKey === 'mom' || catKey === 'dad' || catKey === 'parents' || catKey === 'friend' || catKey === 'sibling') {
-          recipientTitle = teacherName || (catKey === 'mom' ? 'Mom' : catKey === 'dad' ? 'Dad' : catKey === 'parents' ? 'Mom & Dad' : catKey === 'sibling' ? 'Dear Sibling' : 'Dear Friend');
-        }
-
-        let studentSignOff = `\n\nWith utmost love & respect,\nYour ${designation}`;
-        
-        if (studentPosition) {
-          studentSignOff += ` (${studentPosition})`;
-        }
-
-        if (studentName) {
-          studentSignOff += `\n— ${studentName}`;
-        }
-
-        const occTitle = OCCASION_HEADINGS[occasionKey] || OCCASION_HEADINGS["gurupurnima"];
-        const cleanOccasion = occTitle.replace(/✨|📚|🪔|🎆/g, '').trim();
-
-        const coreMsg = customMsg ? `${customMsg}` : `Your words are evergreen lessons that stay with me every day.\nThank you for illuminating my youth, guiding my path, and shaping my future.`;
-
-        fullMessage = `Dearest ${recipientTitle},\n\n${coreMsg}\n\n${cleanOccasion}!${studentSignOff}`;
-      }
-      
-      typeWriter();
-    }
-
-    function typeWriter() {
-      if (typeIdx < fullMessage.length) {
-        document.getElementById('greeting').textContent += fullMessage.charAt(typeIdx);
-        typeIdx++;
-        setTimeout(typeWriter, 35);
-      } else {
-        document.getElementById('cardActionBar').classList.add('visible');
-      }
-    }
-
-    function animate() {
-      drawBackground();
-
-      windTime += 0.02;
-      const windForce = Math.sin(windTime) * 1.5 + Math.sin(windTime * 2.3) * 0.8;
-
-      stars.forEach(s => { s.update(); s.draw(); });
-      petals.forEach(p => { p.update(windForce); p.draw(); });
-      smokes.forEach(s => { s.update(); s.draw(); });
-
-      drawDiya(100, height - 80);
-      drawDiya(width - 100, height - 80);
-
-      fireworks = fireworks.filter(f => f.update());
-      fireworks.forEach(f => f.draw());
-
-      requestAnimationFrame(animate);
-    }
-
-    animate();
   </script>
 </body>
 </html>
