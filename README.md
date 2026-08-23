@@ -1,97 +1,106 @@
-# 🪔 Interactive Festival & Greeting Card Platform
-An interactive, serverless web application for creating and sending custom festival & greeting cards featuring 3D envelope unsealing, HTML5 Canvas particle physics, and native WhatsApp sharing.
+# 🪔 Universal Vedic & Corporate Festive Greeting Card Platform
+An interactive, serverless web application for creating, sharing, and receiving personalized festive cards and corporate brand greetings featuring 3D envelope unsealing, procedural Web Audio harmonics, HTML5 Canvas particle physics, high-resolution poster generation, and native omnichannel sharing.
 
 ---
 
 ## 🌟 Overview & Unique Selling Proposition (USP)
 
 ### **Description**
-A lightweight, zero-dependency web application designed to create personalized, interactive greeting experiences for cultural festivals and special occasions (Guru Purnima, Teacher's Day, Diwali, and New Year).
+A lightweight, zero-dependency, single-file web platform designed to create bespoke cultural and corporate greeting experiences across Pan-Indian festivals and universal celebrations (Diwali, Chhath Puja, Navratri, Makar Sankranti, Guru Purnima, Holi, Christmas, Eid, and more).
 
 ### **Unique Selling Proposition (USP)**
-* **Zero-Database Backend:** Completely stateless. All card configurations, sender details, custom messages, and recipient replies are serialized directly into URL parameters.
-* **Interactive Sanskrit Decoder:** Connects traditional culture with modern web design by offering interactive, category-mapped Sanskrit shlokas with instant English decoders.
-* **Dual Aesthetics:** Features a modern, Gemini-inspired bright mesh glassmorphism form for card creation, transitioning seamlessly into a warm, atmospheric 60 FPS HTML5 Canvas scene upon unsealing.
-* **Bidirectional Response System:** Allows recipients to respond back directly via pre-filled WhatsApp payloads or generate a dynamic response card link with text-to-speech voice blessings.
+* **100% Stateless & Serverless:** Zero backend databases or API costs. The entire card state—including corporate branding, custom bilingual verses, recipient configurations, and reciprocal reply threads—is serialized directly into URL query parameters.
+* **Corporate & Brand Greeting Suite:** Dedicated business branding module allowing organizations to register brand names, slogans, and website CTAs, dynamically embedded across the 3D envelope, card overlay, and exported media.
+* **Categorized Vedic Engine & Custom Bilingual Input:** Rich categorized database of authentic scriptures (Wisdom, Prosperity, Devotion, Family, General) alongside a custom bilingual editor supporting Devanagari Hindi and English typing.
+* **Procedural Web Audio Engine:** Synthesizes realistic Indian temple bells, sitar arpeggios, and meditative tanpura drones mathematically via browser oscillators—requiring zero external `.mp3` dependencies.
+* **Omnichannel Sharing & Export:** Integrated native system sharing (`navigator.share`), WhatsApp, Telegram, Email, client-side QR codes, and instant 1080x1920 high-res PNG poster export.
+* **Bidirectional Reciprocal Architecture:** Allows recipients to respond back via instant messaging or generate an embedded response card link with text-to-speech voice blessings.
 
 ---
 
 ## 🔄 Bidirectional Communication Loop
 
-The application supports a complete bidirectional interaction loop between the sender and the recipient:
-
 ```text
-[Sender Creates Card] ──► Generates Link ──► [Recipient Opens Envelope]
-                                                         │
-                                               Clicks "💌 Reply Back"
-                                                         │
-                        ┌────────────────────────────────┴────────────────────────────────┐
-                        ▼                                                                 ▼
-             📱 "Reply via WhatsApp"                                           🔗 "Share Card Link Back"
-     Opens WhatsApp with pre-filled text                                 Generates customized response link with 
-     sent back directly to the sender.                                  `&blessing=` parameter for the sender to open.
+[Sender / Brand Configures Card] ──► Generates Link ──► [Recipient Opens 3D Envelope]
+                                                                  │
+                                                       Clicks "💌 Send Reply"
+                                                                  │
+                           ┌──────────────────────────────────────┴──────────────────────────────────────┐
+                           ▼                                                                             ▼
+                📱 "Reply via WhatsApp/Telegram"                                         🔗 "Generate Reply Card Link"
+       Dispatches pre-filled message directly to sender.                       Compiles reciprocal response link with embedded
+                                                                              `&b=` and `&rb=` parameters for a two-way card view
+---
 
-```
+
 ---
 
 ## 🗺️ Implementation Plan & Architecture
 
-```text
-┌───────────────────────────────┐
-│     Step 1: Setup Screen      │  <-- Light Gemini Glassmorphism UI
-│  (Occasion, Recipient, Msg)   │      Dynamically populates category-mapped shlokas
-└───────────────┬───────────────┘
-                │ Click "Generate & View" / Hydrate URL
-                ▼
-┌───────────────────────────────┐
-│     Step 2: 3D Envelope       │  <-- Standalone 3D Envelope over
-│     (Interactive Trigger)     │      Warm Festive Canvas Scene
-└───────────────┬───────────────┘
-                │ Click Envelope
-                ▼
-┌───────────────────────────────┐
-│  Step 3: Unsealing Animation  │  <-- Y-Axis 3D Flip -> Wax Seal Fade ->
-│   & Canvas Text Typewriter    │      Flap Open -> Text Hydration & Typewriter
-└───────────────┬───────────────┘
-                │ Typewriter Complete
-                ▼
-┌───────────────────────────────┐
-│    Step 4: Action Options     │  <-- Reply Back (Voice/WhatsApp Link) OR
-│   (Reply or Create New Card)  │      Reset & Create New Card
-└───────────────────────────────┘
+## 🗺️ System Architecture & Workflow
 
+┌───────────────────────────────────────┐
+│       Step 1: Configuration Studio    │  <-- Dual-mode UI (Personal vs Corporate)
+│  (Brand, Occasion, Recipient, Verse)  │      Categorized Vedic engine & bilingual custom verse editor
+└───────────────────┬───────────────────┘
+                    │ Click "Preview & Open Card" / Hydrate URL
+                    ▼
+┌───────────────────────────────────────┐
+│       Step 2: 3D Envelope Screen      │  <-- Standalone 3D Envelope with dynamic stamps,
+│         (Interactive Trigger)         │      parallactic lighting & procedural chime
+└───────────────────┬───────────────────┘
+                    │ Click Envelope
+                    ▼
+┌───────────────────────────────────────┐
+│     Step 3: Unsealing & Card View     │  <-- Y-Axis Flip -> Wax Seal Fade -> Flap Open ->
+│      (VFX & Atmospheric Canvas)       │      Sitar strum -> Typewriter text hydration
+└───────────────────┬───────────────────┘
+                    │ Typewriter Complete
+                    ▼
+┌───────────────────────────────────────┐
+│       Step 4: Action & Sharing        │  <-- 🖼️ Save Poster (PNG) | 📤 Share | 📱 QR Code
+│         (Export & Reciprocal Reply)   │      💌 Send Reply Back (Voice / WhatsApp / Link)
+└───────────────────────────────────────┘
 ```
 
 ### **Execution Phases:**
 
-1. **State Hydration Phase:** On initial page load, `window.location.search` is parsed. If URL parameters exist, the app bypasses Step 1 and directly mounts Step 2 (Interactive Envelope).
-2. **Procedural Particle Render Engine:** Runs a continuous 60 FPS `requestAnimationFrame` loop calculating vector physics for floating rose petals, flickering Diya flames, rising incense smoke, twinkling star dust, and click-triggered fireworks:
+1. **State Hydration Phase:** On initial page load, `window.location.search` is parsed via `URLSearchParams`. If URL parameters exist (such as recipient tags, custom corporate branding, or reply payloads), the app bypasses Step 1 (Creation Form) and mounts Step 2 (Interactive 3D Envelope) directly with pre-loaded state.
+2. **Procedural Particle & Physics Render Engine:** Runs a continuous 60 FPS `requestAnimationFrame` loop calculating vector displacement, cursor repulsion, and gyroscopic device parallax for festival-specific particles (rose petals, glowing embers, gulal powder, snowflakes):
 
-$$\vec{r}(t+1) = \vec{r}(t) + \vec{v}(t)$$
+$$\vec{r}(t+1) = \vec{r}(t) + \vec{v}(t) + \vec{F}_{\text{repel}}(\vec{r}_{\text{cursor}})$$
 
-
-3. **Stateless Link Serialization Phase:** Card share links and reply links are compiled dynamically using `URLSearchParams` and copied via the native Clipboard API or dispatched to `whatsapp://` deep-links.
+3. **Procedural Web Audio Synthesis:** Intercepts user interaction events to mathematically synthesize authentic Indian temple bell chimes, D-major Sitar arpeggios, and continuous meditative Tanpura drones using native Web Audio API oscillators and gain envelopes without external asset requests.
+4. **Stateless Link Serialization Phase:** Card share links and reply links are compiled dynamically into clean URL query strings, copied via the Clipboard API, rendered into instant client-side QR codes via `QRCode.js`, or dispatched via deep-links (`whatsapp://`, Telegram, and `mailto:`).
 
 ---
+
 ## ✨ Core Features
 
-* **3D Interactive Unsealing:** Real-time CSS 3D Y-axis flip and wax-seal unsealing sequence revealing the card beneath.
-* **Procedural Canvas Particle Engine:** Custom Object-Oriented Canvas physics rendering floating rose petals, flickering Diya flames, rising incense smoke, twinkling star dust, and interactive click fireworks.
-* **Dynamic Recipient & Festival Shloka Library:** Contextual Sanskrit shlokas dynamically populated based on the chosen recipient category (Teacher, Mother, Father, Parents, Friend, Sibling, Mentor, Custom) and occasion (Guru Purnima, Teacher's Day, Diwali, New Year).
-* **Interactive Shloka Decoder:** Clickable Sanskrit shlokas that open a glassmorphic modal detailing English meanings and cultural significance.
-* **Custom Recipient Flexibility:** Supports a custom title/salutation input field for non-standard roles or personal titles.
-* **Web Speech Integration:** Allows recipients to listen to voice blessings powered by the native Web Speech API (`window.speechSynthesis`).
+* **3D Interactive Unsealing:** Real-time CSS 3D Y-axis flip and wax-seal unsealing sequence with procedural sitar arpeggio triggers.
+* **Corporate & Brand Mode:** Enables businesses to register their brand name, custom slogan, and website CTA, embedding corporate identity across the card, envelope, and exported media.
+* **Pan-Indian Traditional Festival Registry:** Full visual themes, stamps, and color palettes spanning Diwali, Chhath Puja, Navratri, Makar Sankranti, Guru Purnima, Holi, Onam, Ram Navami, Christmas, Eid, and more.
+* **Categorized Vedic Shloka Engine:** Categorized scriptural repository covering *Wisdom*, *Prosperity*, *Devotion*, *Family Reverence*, and *Universal Peace*.
+* **Custom Bilingual Verse Editor:** Allows users and corporate teams to input custom verses in Hindi (Devanagari) or English with optional transliteration and contextual meanings.
+* **Interactive Shloka Decoder:** Clickable Sanskrit shlokas that open a glassmorphic modal detailing English meanings, transliteration, and cultural significance.
+* **Procedural Sound Engine:** Web Audio API synthesis for temple bell chimes, unsealing sitar strums, and meditative tanpura drones.
+* **High-Res Poster Generation:** Pure client-side Canvas-to-PNG exporter rendering 1080x1920 high-fidelity posters formatted for Instagram Stories and WhatsApp Statuses.
+* **Client-Side QR Code Integration:** Instant QR generation for scanning cards directly across mobile devices.
+* **Bidirectional Response System:** Allows recipients to respond back via instant messaging or generate an embedded response card link with text-to-speech voice blessings.
+* **PWA & Offline Ready:** Inline Service Worker integration providing offline access.
+
 ---
 
 ## 🛠️ Technologies Used
 
 | Layer | Technology | Description |
 | --- | --- | --- |
-| **Structure & Logic** | HTML5 / JavaScript (ES6+) | Native DOM, URL state parsing (`URLSearchParams`), Event Listeners |
-| **Graphics & Physics** | HTML5 Canvas 2D API | Custom OOP Vector Particle Engine (`requestAnimationFrame`) |
-| **Styling & Motion** | CSS3 & Modern Glassmorphism | `backdrop-filter`, 3D Transforms (`preserve-3d`), CSS Keyframes |
-| **Audio / Speech** | Web Speech API | Client-Side Text-To-Speech synthesis for voice blessings |
-| **Sharing & Link Sync** | Clipboard API & URI Protocol | Native clipboard management & `whatsapp://` deep-linking |
+| **Structure & Logic** | HTML5 / Vanilla JavaScript (ES6+) | Stateless URL parameter parsing (`URLSearchParams`), DOM management, PWA Service Worker |
+| **Graphics & Physics** | HTML5 Canvas 2D API | Custom vector particle physics, cursor repulsion, procedural Diya rendering, PNG poster generator |
+| **Styling & 3D Motion** | CSS3 & Modern Glassmorphism | `backdrop-filter`, 3D Perspective Transforms (`preserve-3d`), Keyframes, Gyroscope Parallax |
+| **Procedural Audio** | Web Audio API | Client-side mathematical audio synthesis (Sitar strum, Tanpura drone, Bell chime) |
+| **Speech Synthesis** | Web Speech API (`speechSynthesis`) | Client-side Text-To-Speech voice blessings |
+| **Utilities & Export** | Canvas `toDataURL` & QRCode.js | High-resolution PNG poster downloads and QR code rendering |
 
 ---
 
@@ -105,6 +114,8 @@ This project was iteratively engineered using AI prompt refinement:
 4. **Shloka Meaning Integration:** *"Make Sanskrit shlokas interactive so clicking them displays a modal with English meanings."*
 5. **UI & Theme Separation:** *"Separate form filling from the card view. Give form filling a modern white/light Gemini-style mesh gradient background, while preserving the warm sunset background for the card animation."*
 6. **Dynamic Shloka & Custom Recipient Mapping:** *"Map shlokas dynamically to recipients and festivals, add custom recipient titles, and implement dynamic WhatsApp reply links."*
+7. **Omnichannel & Audio Immersion:** *"Add procedural Web Audio chimes/tanpura drone, gyroscope parallax, client-side QR codes, and 1080x1920 PNG poster downloads."*
+8. **Corporate Branding & Custom Shloka Engine:** *"Add a Corporate/Brand greeting mode with logo/slogan/CTA, expand festival registry across Pan-Indian celebrations, categorize shlokas, and allow custom bilingual verse typing (Hindi/English)."*
 
 ---
 
@@ -112,25 +123,4 @@ This project was iteratively engineered using AI prompt refinement:
 
 1. **Clone the repository:**
 ```bash
-git clone https://github.com/ChahatModi18/interactive-greeting-card.git
-```
-2. **Navigate into the directory:**
-```bash
-cd interactive-greeting-card
-```
-3. **Run locally:**
-Simply open `index.html` in any modern web browser (Google Chrome, Safari, Firefox, Edge). No build tools, Node modules, or local servers required!
-
----
-
-## 🌐 Live Application Link
-
-You can access the live application hosted on GitHub Pages here:
-
-👉 **[https://chahatmodi18.github.io/interactive-greeting-card/}**
-
----
-
-## 📜 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
+git clone [https://github.com/ChahatModi18/interactive-greeting-card.git](https://github.com/ChahatModi18/interactive-greeting-card.git)
