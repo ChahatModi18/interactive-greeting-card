@@ -9,12 +9,10 @@
   <meta property="og:title" content="✨ Personalized Vedic, Festive & Business Greeting ✨">
   <meta property="og:description" content="Open your customized interactive greeting card with traditional animations, hymns, company branding, and custom wishes.">
 
-  <!-- GOOGLE FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
 
-  <!-- CLIENT-SIDE QR GENERATOR -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <style>
@@ -86,6 +84,14 @@
     }
     .business-section.visible { display: flex; }
     .business-section span { font-size: 0.72rem; font-weight: 800; color: #166534; text-transform: uppercase; }
+
+    .custom-recipient-box {
+      width: 100%; background: #f0f9ff; border: 1.5px solid #bae6fd;
+      border-radius: 12px; padding: 8px 10px; display: none; flex-direction: column; gap: 5px;
+      margin: 3px 0;
+    }
+    .custom-recipient-box.visible { display: flex; }
+    .custom-recipient-box span { font-size: 0.7rem; font-weight: 800; color: #0369a1; text-transform: uppercase; }
 
     .input-card label { color: #312e81; font-size: 0.72rem; font-weight: 700; align-self: flex-start; text-transform: uppercase; margin-top: 3px; }
     .input-row { display: flex; gap: 6px; width: 100%; }
@@ -282,22 +288,19 @@
 
   <div id="formBg" class="form-bg-container"></div>
 
-  <!-- STEP 1: CONFIGURATION FORM -->
   <div id="formScreen" class="overlay-screen">
     <div class="input-card">
       <h2>✨ Cultural & Brand Greeting Studio</h2>
 
-      <!-- MODE TOGGLE -->
       <div class="mode-tab-group">
-        <button class="mode-tab active" id="tabPersonal" onclick="setGreetingMode('personal')">👤 Personal Greeting</button>
+        <button class="mode-tab active" id="tabPersonal" onclick="setGreetingMode('personal')">👤 Personal / Festive Greeting</button>
         <button class="mode-tab" id="tabBusiness" onclick="setGreetingMode('business')">🏢 Corporate / Brand Greeting</button>
       </div>
 
-      <!-- BUSINESS REGISTRATION SECTION -->
       <div id="businessSection" class="business-section">
         <span>🏢 Business & Brand Registration:</span>
         <input type="text" id="businessName" placeholder="Business / Brand Name (e.g. Acme Tech Solutions)" />
-        <input type="text" id="businessSlogan" placeholder="Company Slogan / Tagline (e.g. Innovating for Tomorrow)" />
+        <input type="text" id="businessSlogan" placeholder="Company Slogan / Tagline (e.g. Innovating with Values)" />
         <input type="text" id="businessLink" placeholder="Website / Contact Link (e.g. www.acmetech.com)" />
       </div>
 
@@ -340,85 +343,60 @@
 
       <label id="lbl-recipient">2. Recipient Category:</label>
       <select id="recipientCategory" onchange="onRecipientCategoryChange()">
-        <optgroup label="Business / Professional">
-          <option value="clients">🤝 Valued Clients & Customers</option>
-          <option value="partners">💼 Business Partners & Vendors</option>
-          <option value="employees">👥 Esteemed Team & Employees</option>
-          <option value="colleague">💼 Colleague / Professional Network</option>
-        </optgroup>
-        <optgroup label="Family & Elders">
-          <option value="parents">👨‍👩‍👧 Parents (Mom & Dad)</option>
-          <option value="mom">👩 Mother (Maa / Mom)</option>
-          <option value="dad">👨 Father (Pitaji / Dad)</option>
-          <option value="grandparents">👵👴 Grandparents (Dada-Dadi / Nana-Nani)</option>
-        </optgroup>
-        <optgroup label="Mentors, Guides & Peers">
-          <option value="teacher">👨‍🏫 Teacher / Professor</option>
-          <option value="guru">🕉️ Spiritual Guru / Preceptor</option>
-          <option value="sibling">👫 Sibling / Friend</option>
-          <option value="custom">✨ Custom Recipient</option>
-        </optgroup>
-      </select>
+        </select>
 
-      <label id="recipientLabel">Recipient Name / Title:</label>
+      <div id="customRecipientBox" class="custom-recipient-box">
+        <span>✨ Custom Recipient Specification:</span>
+        <div class="input-row">
+          <input type="text" id="customRoleTitle" placeholder="Custom Title/Role (e.g. Favorite Senior / Yoga Guru / Godparent)" />
+          <input type="text" id="customSalutationInput" placeholder="Salutation (e.g. Guruji, Sir, Didi, Captain)" style="width: 150px;" />
+        </div>
+      </div>
+
+      <label id="recipientLabel">Recipient Name & Honorific:</label>
       <div class="input-row">
-        <input type="text" id="teacherName" placeholder="e.g. Valued Patron / Sharma" />
+        <input type="text" id="teacherName" placeholder="e.g. Sharma / Valued Patron" />
         <select id="salutation" style="width: 120px;">
           <option value="Sir">Sir</option>
           <option value="Ma'am">Ma'am</option>
           <option value="Ji">Ji</option>
+          <option value="Bhaiya">Bhaiya</option>
+          <option value="Didi">Didi</option>
+          <option value="Uncle">Uncle</option>
+          <option value="Aunty">Aunty</option>
           <option value="Team">Team</option>
           <option value="Patron">Patron</option>
           <option value="">-- None --</option>
         </select>
-        <input type="text" id="customSalutation" placeholder="Custom Title" style="display:none; width: 120px;" />
       </div>
 
-      <label id="lbl-sender">3. Sender / Brand Name:</label>
+      <label id="lbl-sender">3. Sender Role & Name:</label>
       <div class="input-row">
-        <select id="designation" style="width: 140px;">
-          <option value="The Management">The Management</option>
-          <option value="Team">Team</option>
-          <option value="Founder">Founder</option>
-          <option value="Student">Student</option>
-          <option value="Son">Son</option>
-          <option value="Daughter">Daughter</option>
-          <option value="Well Wisher">Well Wisher</option>
-        </select>
-        <input type="text" id="studentName" placeholder="e.g. Rahul / Acme Leadership" />
+        <select id="designation" style="width: 175px;">
+          </select>
+        <input type="text" id="studentName" placeholder="e.g. Rahul / Leadership Team" />
       </div>
 
-      <!-- CATEGORIZED SHLOKA SELECTOR SECTION -->
       <div class="shloka-group-box">
-        <span>📜 Select Shloka / Vedic Verse Category:</span>
+        <span id="shlokaSectionHeading">📜 Select Shloka / Blessing Category:</span>
         <select id="shlokaCategorySelect" onchange="onShlokaCategoryChange()">
-          <option value="occasion">🎉 Current Festival / Occasion Specific</option>
-          <option value="general">✨ General, Universal Peace & Well-being (Sarve Bhavantu)</option>
-          <option value="wisdom">📚 Wisdom, Guru & Education (Vidya & Guru Gita)</option>
-          <option value="prosperity">🪙 Wealth, Success & Industry (Lakshmi & Rigveda)</option>
-          <option value="devotion">🙏 Devotional, Protection & Strength (Rama, Shiva, Durga, Hanuman)</option>
-          <option value="family">👨‍👩‍👧 Family, Parents & Harmony (Matru/Pitru Vandana)</option>
-          <option value="all">📖 View Complete Catalog (All Shlokas)</option>
-          <option value="custom_shloka">✍️ Write / Type Custom Shloka or Verse (Hindi/English)</option>
-        </select>
+          </select>
       </div>
 
-      <label id="lblSelectShloka">Select Traditional Shloka / Blessing:</label>
+      <label id="lblSelectShloka">Select Verse / Shloka:</label>
       <select id="shlokaSelect" onchange="onShlokaSelectChange()"></select>
 
-      <!-- CUSTOM SHLOKA INPUT BOX (HINDI / ENGLISH TYPING) -->
       <div id="customShlokaBox" class="custom-shloka-box">
-        <span>✍️ Custom Shloka / Verse Editor (Hindi / Sanskrit / English):</span>
-        <textarea id="customShlokaText" style="height: 55px; resize: none;" placeholder="Type or paste your verse in Devanagari Hindi or English... (e.g. शुभं करोति कल्याणमारोग्यं धनसंपदा)"></textarea>
-        <input type="text" id="customShlokaTranslit" placeholder="Optional Transliteration (e.g. Shubham Karoti Kalyanam...)" />
-        <input type="text" id="customShlokaMeaning" placeholder="Optional English / Hindi Meaning (for popup)..." />
+        <span>✍️ Custom Shloka Editor (Hindi / Sanskrit / English Typing):</span>
+        <textarea id="customShlokaText" style="height: 55px; resize: none;" placeholder="Type verse in Devanagari Hindi or English... (e.g. शुभं करोति कल्याणमारोग्यं धनसंपदा)"></textarea>
+        <input type="text" id="customShlokaTranslit" placeholder="Transliteration / Pronunciation (optional)" />
+        <input type="text" id="customShlokaMeaning" placeholder="English or Hindi meaning (for interactive modal popup)" />
       </div>
 
       <label>Message Content:</label>
       <select id="presetSelect" onchange="applyPresetMessage()"></select>
       <textarea id="customMessage" style="height: 65px; resize: none;" placeholder="Write your personalized greeting..."></textarea>
 
-      <!-- SHARE ACTIONS -->
       <div class="btn-group">
         <button class="btn-main" onclick="generateAndShowEnvelope()">✨ Preview & Open Card</button>
         <button class="btn-whatsapp" onclick="shareWhatsApp()">📱 WhatsApp</button>
@@ -430,7 +408,6 @@
     </div>
   </div>
 
-  <!-- STEP 2: 3D ENVELOPE -->
   <div id="envelopeScreen" class="overlay-screen envelope-screen hidden">
     <div id="envelope" class="envelope-wrapper" onclick="triggerEnvelopeOpening()">
       <div class="envelope-front">
@@ -445,7 +422,6 @@
     <div class="envelope-prompt">✉️ Tap Envelope to Unseal ✉️</div>
   </div>
 
-  <!-- STEP 3: CARD VIEW -->
   <canvas id="cardCanvas"></canvas>
   <div id="cardOverlay" class="card-overlay">
     <div id="brandBanner" class="brand-banner">✨ Brand Greeting ✨</div>
@@ -464,7 +440,6 @@
 
   <div class="app-footer-watermark">© 2026 Interactive Greeting Platform • Vedic & Corporate Editions</div>
 
-  <!-- SHLOKA MEANING MODAL -->
   <div id="shlokaModal" class="modal-overlay">
     <div class="modal-box">
       <h3>✨ Verse & Meaning ✨</h3>
@@ -473,7 +448,6 @@
     </div>
   </div>
 
-  <!-- QR CODE MODAL -->
   <div id="qrModal" class="modal-overlay">
     <div class="modal-box">
       <h3>✨ Scan to Open Card ✨</h3>
@@ -482,7 +456,6 @@
     </div>
   </div>
 
-  <!-- REPLY MODAL -->
   <div id="replyModal" class="modal-overlay">
     <div class="modal-box reply-box">
       <h3>✨ Send a Reply / Blessing</h3>
@@ -570,218 +543,187 @@
     }
 
     // =========================================================================
-    // 🏢 BUSINESS & PERSONAL MODE CONTROLLER
+    // 📚 SEPARATED SCRIPTURAL DATABASES: PERSONAL VS CORPORATE
     // =========================================================================
-    let currentGreetingMode = "personal";
-
-    function setGreetingMode(mode) {
-      currentGreetingMode = mode;
-      document.getElementById('tabPersonal').classList.toggle('active', mode === 'personal');
-      document.getElementById('tabBusiness').classList.toggle('active', mode === 'business');
-      document.getElementById('businessSection').classList.toggle('visible', mode === 'business');
-
-      if (mode === 'business') {
-        document.getElementById('recipientCategory').value = "clients";
-        document.getElementById('designation').value = "The Management";
-        document.getElementById('teacherName').placeholder = "e.g. Valued Clients & Patrons";
-        document.getElementById('salutation').value = "Patron";
-      } else {
-        document.getElementById('recipientCategory').value = "parents";
-        document.getElementById('designation').value = "Son";
-        document.getElementById('teacherName').placeholder = "e.g. Mom & Dad";
-        document.getElementById('salutation').value = "Ji";
-      }
-      onOccasionChange();
-    }
-
-    // =========================================================================
-    // 📚 STRUCTURED & CATEGORIZED SCRIPTURAL REGISTRY
-    // =========================================================================
-    const SHLOKA_DATA = {
-      // ----------------- GENERAL & UNIVERSAL SECTION -----------------
-      "gen_sarve_bhavantu": {
-        section: "general",
+    const PERSONAL_SHLOKAS = {
+      "p_sarve_bhavantu": {
+        category: "general",
         festivals: ["newyear", "makarsankranti", "holi", "buddhapurnima", "mahavirjayanti", "onam", "gudipadwa"],
         label: "Universal Peace: Sarve Bhavantu Sukhinah",
         text: "सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ।<br>सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥",
         translit: "Sarve bhavantu sukhinaḥ sarve santu nirāmayāḥ | Sarve bhadrāṇi paśyantu mā kaścid duḥkha-bhāg bhavet ||",
-        meaning: "“May all beings everywhere be happy, healthy, and free from afflictions. May everyone perceive auspiciousness in all things.”"
+        meaning: "“May all beings everywhere be happy, healthy, and free from sorrow. May everyone perceive auspiciousness in all things.”"
       },
-      "gen_tamaso_ma": {
-        section: "general",
+      "p_tamaso_ma": {
+        category: "general",
         festivals: ["diwali", "makarsankranti", "newyear", "dhanteras"],
         label: "Upanishad: Tamaso Ma Jyotirgamaya (Darkness to Light)",
         text: "ॐ असतो मा सद्गमय ।<br>तमसो मा ज्योतिर्गमय । मृत्योर्मा अमृतं गमय ॥",
         translit: "Oṁ Asato mā sad-gamaya | Tamaso mā jyotir-gamaya | Mṛtyor mā amṛtaṁ gamaya ||",
-        meaning: "“Lead us from untruth to truth, guide us from darkness to radiant light, and steer us from mortality into timeless immortality.”"
+        meaning: "“Lead us from untruth to truth, guide us from darkness to radiant light, and lead us from mortality to timeless peace.”"
       },
-      "gen_vasudhaiva": {
-        section: "general",
-        festivals: ["newyear", "holi", "buddhapurnima"],
-        label: "Maha Upanishad: Vasudhaiva Kutumbakam (One Universal Family)",
+      "p_vasudhaiva": {
+        category: "general",
+        festivals: ["newyear", "holi", "onam", "gudipadwa"],
+        label: "Maha Upanishad: Vasudhaiva Kutumbakam",
         text: "अयं निजः परो वेत्ति गणना लघुचेतसाम् ।<br>उदारचरितानां तु वसुधैव कुटुम्बकम् ॥",
         translit: "Ayaṁ nijaḥ paro vetti gaṇanā laghu-cetasām | Udāra-caritānāṁ tu vasudhaiva kuṭumbakam ||",
-        meaning: "“'This is mine and that belongs to another' is the calculation of narrow minds. For the noble-hearted, the entire Earth is one single family.”"
+        meaning: "“For the generous and noble-hearted, the whole world is one loving family.”"
       },
-      "gen_lokah_samastah": {
-        section: "general",
-        festivals: ["newyear", "mahavirjayanti", "buddhapurnima"],
-        label: "Shanti Mantra: Lokah Samastah Sukhino Bhavantu",
-        text: "ॐ लोकाः समस्ताः सुखिनो भवन्तु ।<br>ॐ शान्तिः शान्तिः शान्तिः ॥",
-        translit: "Oṁ lokāḥ samastāḥ sukhino bhavantu | Oṁ śāntiḥ śāntiḥ śāntiḥ ||",
-        meaning: "“May all beings in all worlds be blessed with freedom, peace, and perpetual happiness.”"
-      },
-
-      // ----------------- PROSPERITY, INDUSTRY & ETHICAL WEALTH -----------------
-      "prosp_sam_no_mitra": {
-        section: "prosperity",
-        festivals: ["diwali", "dhanteras", "newyear", "gudipadwa", "makarsankranti", "vishwakarma"],
-        label: "Rigveda: Universal Prosperity (Sam No Mitra)",
-        text: "ॐ शं नो मित्रः शं वरुणः । शं नो भवत्वर्यमा ।<br>शं न इन्द्रो बृहस्पतिः । शं नो विष्णुरुरुक्रमः ॥",
-        translit: "Oṁ Śaṁ no Mitraḥ Śaṁ Varuṇaḥ | Śaṁ no Bhavatv Aryamā | Śaṁ na Indro Bṛhaspatiḥ | Śaṁ no Viṣṇur Urukramaḥ ||",
-        meaning: "“May the divine forces bestow auspiciousness, peace, and mutual prosperity upon all our partnerships and endeavors.”"
-      },
-      "prosp_sangachhadhvam": {
-        section: "prosperity",
-        festivals: ["newyear", "vishwakarma", "diwali", "makarsankranti"],
-        label: "Rigveda: Unity & Collaboration (Sangachhadhvam)",
-        text: "सङ्गच्छध्वं संवदध्वं सं वो मनांसि जानताम् ।<br>देवा भागं यथा पूर्वे सञ्जानाना उपासते ॥",
-        translit: "Saṅgacchadhvaṁ saṁvadadhvaṁ saṁ vo manāṁsi jānatām | Devā bhāgaṁ yathā pūrve sañjānānā upāsate ||",
-        meaning: "“May we walk together, deliberate with one vision, and collaborate harmoniously toward noble success and common good.”"
-      },
-      "prosp_lakshmi_suktam": {
-        section: "prosperity",
-        festivals: ["dhanteras", "diwali"],
-        label: "Lakshmi Suktam: Abundance & Good Fortune",
-        text: "ॐ श्रीं ह्रीं क्लीं त्रिभुवनमहाtargetलक्ष्म्यै नमः ।<br>सर्वसौभाग्यं देहि मे स्वाहा ॥",
-        translit: "Oṁ Śrīṁ Hrīṁ Klīṁ Tribhuvana Mahālakṣmyai Namaḥ | Sarva-saubhāgyaṁ Dehi Me Svāhā ||",
-        meaning: "“Salutations to Goddess Mahalakshmi, bestower of abundance, ethical fortune, and enduring well-being unto all.”"
-      },
-      "prosp_karmanye": {
-        section: "prosperity",
-        festivals: ["janmashtami", "newyear", "vishwakarma"],
-        label: "Gita 2.47: Karmanye Vadhikaraste (Righteous Action)",
-        text: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
-        translit: "Karmaṇy-evādhikāras te mā phaleṣu kadācana | Mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi ||",
-        meaning: "“Your right is to righteous action alone, never to the fruits thereof. Perform duty with dedication and equanimity.”"
-      },
-
-      // ----------------- WISDOM, GURU & EDUCATION -----------------
-      "wis_gurur_brahma": {
-        section: "wisdom",
-        festivals: ["gurupurnima", "teachersday", "gurunanak"],
-        label: "Guru Gita: Gurur Brahma Gurur Vishnu",
-        text: "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ।<br>गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
-        translit: "Gurur Brahmā Gurur Viṣṇur Gurur Devo Maheśvaraḥ | Guruḥ Sākṣāt Paraṁ Brahma Tasmai Śrī-Gurave Namaḥ ||",
-        meaning: "“The Guru is Brahma (Creator of vision), Vishnu (Preserver of wisdom), and Shiva (Dispeller of doubt). Salutations to that revered guide.”"
-      },
-      "wis_ajnana_timira": {
-        section: "wisdom",
-        festivals: ["gurupurnima", "teachersday"],
-        label: "Advaya Taraka: Ajnana Timira (Torch of Knowledge)",
-        text: "अज्ञानतिमिरान्धस्य ज्ञानाञ्जनशलाकया ।<br>चक्षुरुन्मीलितं येन तस्मै श्रीगुरवे नमः ॥",
-        translit: "Ajñāna-timirāndhasya Jñānāñjana-śalākayā | Cakṣur-unmīlitaṁ Yena Tasmai Śrī-Gurave Namaḥ ||",
-        meaning: "“To the teacher who opens eyes veiled by ignorance with the light-stick of knowledge—salutations to that guiding master.”"
-      },
-      "wis_saraswati": {
-        section: "wisdom",
-        festivals: ["basantpanchami", "teachersday"],
-        label: "Saraswati Vandana: Ya Kundendu Tushara",
-        text: "या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता ।<br>सा मां पातु सरस्वती भगवती निःशेषजाड्यापहा ॥",
-        translit: "Yā kundendu-tuṣāra-hāra-dhavalā yā śubhra-vastrāvṛtā | Sā māṁ pātu sarasvatī bhagavatī niḥśeṣa-jāḍyāpahā ||",
-        meaning: "“May Goddess Saraswati, who removes all ignorance and dullness, bless our intellect and creative faculties with pristine clarity.”"
-      },
-      "wis_vidya_dadati": {
-        section: "wisdom",
-        festivals: ["teachersday", "gurupurnima"],
-        label: "Hitopadesha: Vidya Dadati Vinayam (Humility in Learning)",
-        text: "विद्या ददाति विनयं विनयाद्याति पात्रताम् ।<br>पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम् ॥",
-        translit: "Vidyā dadāti vinayaṁ vinayād yāti pātratām | Pātratvād dhanam āpnoti dhanād dharmaṁ tataḥ sukham ||",
-        meaning: "“True knowledge bestows humility; from humility comes capability; from capability comes righteous living, and thence true happiness.”"
-      },
-
-      // ----------------- DEVOTION, STRENGTH & FESTIVAL DEITIES -----------------
-      "dev_ganesha": {
-        section: "devotion",
-        festivals: ["ganeshchaturthi", "diwali"],
-        label: "Ganesh Atharvashirsha: Vakratunda Mahakaya",
-        text: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
-        translit: "Vakratuṇḍa mahākāya sūryakoṭi-samaprabha | Nirvighnaṁ kuru me deva sarva-kāryeṣu sarvadā ||",
-        meaning: "“O Lord of majestic curved trunk and supreme brilliance, please make all our noble undertakings free of obstacles always.”"
-      },
-      "dev_shiva": {
-        section: "devotion",
-        festivals: ["mahashivratri"],
-        label: "Rigveda: Maha Mrityunjaya Mantra",
-        text: "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।<br>उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥",
-        translit: "Oṁ Tryambakaṁ yajāmahe sugandhiṁ puṣṭi-vardhanam | Urvārukam iva bandhanān mṛtyor mukṣīya māmṛtāt ||",
-        meaning: "“We meditate on the three-eyed Lord Shiva who nourishes all beings. May He liberate us from bondages and grant inner tranquility.”"
-      },
-      "dev_durga": {
-        section: "devotion",
-        festivals: ["navratri"],
-        label: "Durga Saptashati: Sarva Mangala Mangalye",
-        text: "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके ।<br>शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
-        translit: "Sarva-maṅgala-māṅgalye śive sarvārtha-sādhike | Śaraṇye tryambake gauri nārāyaṇi namo 'stu te ||",
-        meaning: "“Salutations to Divine Mother Narayani, the auspiciousness behind all blessings, who fulfills every noble purpose and shelters all.”"
-      },
-      "dev_rama": {
-        section: "devotion",
-        festivals: ["ramnavami"],
-        label: "Ramcharitmanas: Bhaye Pragat Kripala",
-        text: "भए प्रगट कृपाला दीनदयाला कौसल्या हितकारी ।<br>हरषित महतारी मुनि मन हारी अद्भुत रूप बिचारी ॥",
-        translit: "Bhae pragaṭa kṛpālā dīnadayālā kausalyā hitakārī | Haraṣita mahatārī muni mana hārī adbhuta rūpa bicārī ||",
-        meaning: "“The compassionate Lord Rama has manifested for the welfare of all beings. May His ideals of righteous duty guide our lives.”"
-      },
-      "dev_hanuman": {
-        section: "devotion",
-        festivals: ["hanumanjayanti"],
-        label: "Hanuman Chalisa: Buddhiheena Tanu Janike",
-        text: "बुद्धिहीन तनु जानिके सुमिरौं पवन-कुमार ।<br>बल बुद्धि विद्या देहु मोहिं हरहु कलेस बिकार ॥",
-        translit: "Buddhihīna tanu jānike sumirauṁ pavana-kumāra | Bala buddhi vidyā dehu mohiṁ harahu kalesa bikāra ||",
-        meaning: "“Remembering Lord Hanuman, we pray for courage, intellect, wisdom, and the dispelling of all negative afflictions.”"
-      },
-      "dev_surya_chhath": {
-        section: "devotion",
-        festivals: ["chhathpuja", "makarsankranti"],
-        label: "Surya Ashtakam: Adideva Namastubhyam (Chhath Mahaparv)",
-        text: "आदिदेव नमस्तुभ्यं प्रसीद मम भास्कर ।<br>दिवाकर नमस्तुभ्यं प्रभाकर नमोऽस्तु ते ॥",
-        translit: "Ādideva namastubhyaṁ prasīda mama bhāskara | Divākara namastubhyaṁ prabhākara namo 'stu te ||",
-        meaning: "“Salutations to the Sun God, the eternal dispeller of darkness and creator of life. May Your divine rays bring vitality and longevity.”"
-      },
-
-      // ----------------- FAMILY & PARENTAL REVERENCE -----------------
-      "fam_matru_pitru": {
-        section: "family",
-        festivals: ["diwali", "newyear", "gurupurnima"],
+      "p_matru_pitru": {
+        category: "family",
+        festivals: ["diwali", "newyear", "gurupurnima", "chhathpuja"],
         label: "Taittiriya: Matru Devo Bhava, Pitru Devo Bhava",
         text: "मातृदेवो भव । पितृदेवो भव ।<br>आचार्यदेवो भव । अतिथिदेवो भव ॥",
         translit: "Mātṛ-devo bhava | Pitṛ-devo bhava | Ācārya-devo bhava | Atithi-devo bhava ||",
         meaning: "“Honor your Mother as Divine, your Father as Divine, your Teacher as Divine, and your Guest as Divine.”"
       },
-      "fam_janani_mother": {
-        section: "family",
-        festivals: ["navratri", "diwali"],
-        label: "Ramayana: Janani Janmabhumishcha (Mother & Motherland)",
+      "p_janani_mother": {
+        category: "family",
+        festivals: ["navratri", "diwali", "chhathpuja"],
+        label: "Ramayana: Janani Janmabhumishcha",
         text: "अपि स्वर्णमयी लङ्का न मे लक्ष्मण रोचते ।<br>जननी जन्मभूमिश्च स्वर्गादपि गरीयसी ॥",
         translit: "Api svarṇamayī laṅkā na me lakṣmaṇa rocate | Jananī janmabhūmiś ca svargād api garīyasī ||",
-        meaning: "“Even a kingdom of pure gold cannot entice me; for the Mother and the Motherland are vastly superior even to Heaven.”"
+        meaning: "“Neither gold nor treasures compare to the boundless shelter of Mother and Motherland; they surpass heaven itself.”"
       },
-      "fam_pita_swargah": {
-        section: "family",
-        festivals: ["gurupurnima", "diwali"],
-        label: "Mahabharata: Pita Swargah (Father - The Pillar)",
+      "p_pita_swargah": {
+        category: "family",
+        festivals: ["gurupurnima", "diwali", "makarsankranti"],
+        label: "Mahabharata: Pita Swargah Pita Dharmah",
         text: "पिता स्वर्गः पिता धर्मः पिता हि परमं तपः ।<br>पितरि प्रीतिमापन्ने प्रीयन्ते सर्वदेवताः ॥",
         translit: "Pitā svargaḥ pitā dharmaḥ pitā hi paramaṁ tapaḥ | Pitari prītim āpanne prīyante sarva-devatāḥ ||",
-        meaning: "“Father is heaven, father is righteousness, and the ultimate refuge. When the father is pleased, all divine forces are pleased.”"
+        meaning: "“Father represents righteousness and ultimate refuge. When father is revered and contented, divine blessings flow.”"
       },
-      "fam_rakhi_bali": {
-        section: "family",
+      "p_rakhi_bali": {
+        category: "family",
         festivals: ["rakshabandhan"],
         label: "Raksha Sutra: Yena Baddho Bali Raja",
         text: "येन बद्धो बली राजा दानवेन्द्रो महाबलः ।<br>तेन त्वां प्रतिबद्ध्नामि रक्षे मा चल मा चल ॥",
         translit: "Yena baddho balī rājā dānavendro mahābalaḥ | Tena tvāṁ pratibadhnāmi rakṣe mā cala mā cala ||",
-        meaning: "“With the sacred bond of protection, I tie this thread of love and security upon you. May our bond remain unbreakable.”"
+        meaning: "“With the sacred bond of protection, I bind this thread upon you. May our mutual love and fidelity remain eternal.”"
+      },
+      "p_gurur_brahma": {
+        category: "wisdom",
+        festivals: ["gurupurnima", "teachersday", "gurunanak"],
+        label: "Guru Gita: Gurur Brahma Gurur Vishnu",
+        text: "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ।<br>गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
+        translit: "Gurur Brahmā Gurur Viṣṇur Gurur Devo Maheśvaraḥ | Guruḥ Sākṣāt Paraṁ Brahma Tasmai Śrī-Gurave Namaḥ ||",
+        meaning: "“The Guru is Brahma, Vishnu, and Shiva incarnate. Salutations to that supreme guiding master.”"
+      },
+      "p_vidya_vinayam": {
+        category: "wisdom",
+        festivals: ["teachersday", "gurupurnima", "basantpanchami"],
+        label: "Hitopadesha: Vidya Dadati Vinayam",
+        text: "विद्या ददाति विनयं विनयाद्याति पात्रताम् ।<br>पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम् ॥",
+        translit: "Vidyā dadāti vinayaṁ vinayād yāti pātratām | Pātratvād dhanam āpnoti dhanād dharmaṁ tataḥ sukham ||",
+        meaning: "“True learning brings humility; from humility comes worthiness and noble joy in life.”"
+      },
+      "p_ganesha": {
+        category: "devotion",
+        festivals: ["ganeshchaturthi", "diwali"],
+        label: "Atharvashirsha: Vakratunda Mahakaya",
+        text: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+        translit: "Vakratuṇḍa mahākāya sūryakoṭi-samaprabha | Nirvighnaṁ kuru me deva sarva-kāryeṣu sarvadā ||",
+        meaning: "“O Lord of immense brilliance and majesty, grant that all our endeavors be free of obstacles always.”"
+      },
+      "p_shiva": {
+        category: "devotion",
+        festivals: ["mahashivratri"],
+        label: "Rigveda: Maha Mrityunjaya Mantra",
+        text: "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।<br>उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥",
+        translit: "Oṁ Tryambakaṁ yajāmahe sugandhiṁ puṣṭi-vardhanam | Urvārukam iva bandhanān mṛtyor mukṣīya māmṛtāt ||",
+        meaning: "“We meditate on Lord Shiva who vitalizes and nourishes life. May He grant liberation, longevity, and inner tranquility.”"
+      },
+      "p_durga": {
+        category: "devotion",
+        festivals: ["navratri"],
+        label: "Durga Saptashati: Sarva Mangala Mangalye",
+        text: "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके ।<br>शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
+        translit: "Sarva-maṅgala-māṅgalye śive sarvārtha-sādhike | Śaraṇye tryambake gauri nārāyaṇi namo 'stu te ||",
+        meaning: "“To the auspicious Mother who fulfills every noble purpose and shelters all seekers, salutations unto Divine Mother.”"
+      },
+      "p_rama": {
+        category: "devotion",
+        festivals: ["ramnavami"],
+        label: "Ramcharitmanas: Bhaye Pragat Kripala",
+        text: "भए प्रगट कृपाला दीनदयाला कौसल्या हितकारी ।<br>हरषित महतारी मुनि मन हारी अद्भुत रूप बिचारी ॥",
+        translit: "Bhae pragaṭa kṛpālā dīnadayālā kausalyā hitakārī | Haraṣita mahatārī muni mana hārī adbhuta rūpa bicārī ||",
+        meaning: "“The compassionate Lord Rama has manifested for universal welfare. May His righteousness guide our hearts.”"
+      },
+      "p_hanuman": {
+        category: "devotion",
+        festivals: ["hanumanjayanti"],
+        label: "Hanuman Chalisa: Buddhiheena Tanu Janike",
+        text: "बुद्धिहीन तनु जानिके सुमिरौं पवन-कुमार ।<br>बल बुद्धि विद्या देहु मोहिं हरहु कलेस बिकार ॥",
+        translit: "Buddhihīna tanu jānike sumirauṁ pavana-kumāra | Bala buddhi vidyā dehu mohiṁ harahu kalesa bikāra ||",
+        meaning: "“Remembering Lord Hanuman, we pray for strength, wisdom, vitality, and the eradication of all distress.”"
+      },
+      "p_surya_chhath": {
+        category: "devotion",
+        festivals: ["chhathpuja", "makarsankranti"],
+        label: "Surya Ashtakam: Adideva Namastubhyam (Chhath Mahaparv)",
+        text: "आदिदेव नमस्तुभ्यं प्रसीद मम भास्कर ।<br>दिवाकर नमस्तुभ्यं प्रभाकर नमोऽस्तु ते ॥",
+        translit: "Ādideva namastubhyaṁ prasīda mama bhāskara | Divākara namastubhyaṁ prabhākara namo 'stu te ||",
+        meaning: "“Salutations to the primal Sun God, dispeller of darkness and source of all vitality and health.”"
+      }
+    };
+
+    const CORPORATE_SHLOKAS = {
+      "c_samgacchadhvam": {
+        category: "collaboration",
+        festivals: ["newyear", "diwali", "vishwakarma", "makarsankranti", "gudipadwa"],
+        label: "Rigveda: Unity, Teamwork & Alignment (Samgacchadhvam)",
+        text: "सङ्गच्छध्वं संवदध्वं सं वो मनांसि जानताम् ।<br>देवा भागं यथा पूर्वे सञ्जानाना उपासते ॥",
+        translit: "Saṅgacchadhvaṁ saṁvadadhvaṁ saṁ vo manāṁsi jānatām | Devā bhāgaṁ yathā pūrve sañjānānā upāsate ||",
+        meaning: "“May we walk together, communicate with mutual understanding, and synchronize our minds toward noble shared prosperity.”"
+      },
+      "c_shubha_labh": {
+        category: "prosperity",
+        festivals: ["diwali", "dhanteras", "newyear", "gudipadwa"],
+        label: "Shubha-Labha & Kuber: Ethical Abundance",
+        text: "ॐ श्रीं ह्रीं क्लीं श्रीं क्लीं वित्तेश्वराय नमः ।<br>शुभं करोति कल्याणमारोग्यं धनसंपदाम् ॥",
+        translit: "Oṁ Śrīṁ Hrīṁ Klīṁ Śrīṁ Klīṁ Vitteśvarāya Namaḥ | Śubhaṁ karoti kalyāṇam-ārogyaṁ dhana-saṁpadām ||",
+        meaning: "“May ethical prosperity, health, and good fortune enrich our clients, teams, and enterprise.”"
+      },
+      "c_sam_no_varunah": {
+        category: "partnerships",
+        festivals: ["diwali", "dhanteras", "newyear", "vishwakarma"],
+        label: "Rigveda: Auspicious Partnerships (Sam No Mitra)",
+        text: "ॐ शं नो मित्रः शं वरुणः । शं नो भवत्वर्यमा ।<br>शं न इन्द्रो बृहस्पतिः । शं नो विष्णुरुरुक्रमः ॥",
+        translit: "Oṁ Śaṁ no Mitraḥ Śaṁ Varuṇaḥ | Śaṁ no Bhavatv Aryamā | Śaṁ na Indro Bṛhaspatiḥ | Śaṁ no Viṣṇur Urukramaḥ ||",
+        meaning: "“May divine grace bless our relationships, alliances, and stakeholders with peace and enduring trust.”"
+      },
+      "c_karmanye": {
+        category: "excellence",
+        festivals: ["janmashtami", "newyear", "vishwakarma"],
+        label: "Gita 2.47: Professional Commitment & Duty",
+        text: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+        translit: "Karmaṇy-evādhikāras te mā phaleṣu kadācana | Mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi ||",
+        meaning: "“Dedicate yourself wholly to excellence in execution and ethical responsibility without anxious attachment to rewards.”"
+      },
+      "c_lakshmi_suktam": {
+        category: "prosperity",
+        festivals: ["dhanteras", "diwali"],
+        label: "Lakshmi Suktam: Enduring Commercial Prosperity",
+        text: "ॐ महालक्ष्म्यै च विद्महे विष्णुपत्नी च धीमहि ।<br>तन्नो लक्ष्मीः प्रचोदयात् ॥",
+        translit: "Oṁ Mahā-Lakṣmyai ca vidmahe Viṣṇu-patnī ca dhīmahi | Tanno Lakṣmīḥ pracodayāt ||",
+        meaning: "“May Goddess Lakshmi inspire and guide our enterprise with ethical abundance, clarity, and enduring fortune.”"
+      },
+      "c_vishwakarma": {
+        category: "excellence",
+        festivals: ["vishwakarma", "makarsankranti", "newyear"],
+        label: "Rigveda: Industry, Craft & Creation",
+        text: "विश्वकर्मा नमस्तेऽस्तु विश्वात्मा विश्वसंभवः ।<br>शिल्पशास्त्रप्रणेता च जगत्कर्ता नमोऽस्तु ते ॥",
+        translit: "Viśvakarmā namas te 'stu viśvātmā viśva-saṁbhavaḥ | Śilpa-śāstra-praṇetā ca jagat-kartā namo 'stu te ||",
+        meaning: "“Salutations to the spirit of innovation, craftsmanship, engineering, and diligent industry that builds society.”"
+      },
+      "c_sarve_bhavantu_corp": {
+        category: "general",
+        festivals: ["newyear", "diwali", "holi", "buddhapurnima", "eid", "christmas"],
+        label: "Universal Welfare of Clients, Staff & Society",
+        text: "सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ।<br>सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥",
+        translit: "Sarve bhavantu sukhinaḥ sarve santu nirāmayāḥ | Sarve bhadrāṇi paśyantu mā kaścid duḥkha-bhāg bhavet ||",
+        meaning: "“May all our patrons, employees, partners, and society at large experience health, fulfillment, and lasting peace.”"
       }
     };
 
@@ -816,8 +758,267 @@
     };
 
     // =========================================================================
-    // ⚙️ SHLOKA DYNAMIC CATEGORY FILTERING ENGINE & CUSTOM INPUT
+    // ⚙️ CONTROLLERS: RECIPIENTS, EXPANDED SENDER ROLES, SHLOKAS & MESSAGES
     // =========================================================================
+    let currentGreetingMode = "personal";
+
+    function setGreetingMode(mode) {
+      currentGreetingMode = mode;
+      document.getElementById('tabPersonal').classList.toggle('active', mode === 'personal');
+      document.getElementById('tabBusiness').classList.toggle('active', mode === 'business');
+      document.getElementById('businessSection').classList.toggle('visible', mode === 'business');
+
+      // 1. Populate Comprehensive Recipient Categories (Every Relation Covered)
+      const recSelect = document.getElementById('recipientCategory');
+      recSelect.innerHTML = '';
+      if (mode === 'business') {
+        recSelect.innerHTML = `
+          <optgroup label="Clients & Customers">
+            <option value="clients">🤝 Valued Clients & Customers</option>
+            <option value="patrons">💎 Premium Patrons & Key Accounts</option>
+          </optgroup>
+          <optgroup label="Partners & Vendors">
+            <option value="partners">💼 Business Partners & Strategic Alliances</option>
+            <option value="vendors">📦 Suppliers, Distributors & Vendors</option>
+          </optgroup>
+          <optgroup label="Internal Staff & Management">
+            <option value="employees">👥 Esteemed Team & Employees</option>
+            <option value="colleague">💼 Professional Network & Peers</option>
+            <option value="board">🏛️ Board of Directors & Investors</option>
+          </optgroup>
+        `;
+        
+        // Expanded Corporate Sender List
+        document.getElementById('designation').innerHTML = `
+          <optgroup label="Leadership & Executives">
+            <option value="The Management">The Management</option>
+            <option value="Leadership Team">Leadership Team</option>
+            <option value="Founder & CEO">Founder & CEO</option>
+            <option value="Managing Director">Managing Director</option>
+            <option value="Board of Directors">Board of Directors</option>
+            <option value="Co-Founders">Co-Founders</option>
+            <option value="Executive Committee">Executive Committee</option>
+          </optgroup>
+          <optgroup label="Operational & Functional Teams">
+            <option value="Corporate Office">Corporate Office</option>
+            <option value="Human Resources Team">Human Resources Team</option>
+            <option value="Operations Team">Operations Team</option>
+            <option value="Engineering & Tech Team">Engineering & Tech Team</option>
+            <option value="Client Success Team">Client Success Team</option>
+            <option value="Marketing & Creative Team">Marketing & Creative Team</option>
+            <option value="Sales & Business Development">Sales & Business Development</option>
+            <option value="Accounts & Finance Team">Accounts & Finance Team</option>
+          </optgroup>
+          <optgroup label="Regional & Branch Units">
+            <option value="Branch Office">Branch Office</option>
+            <option value="Regional Leadership">Regional Leadership</option>
+            <option value="Entire Family of Employees">Entire Family of Employees</option>
+          </optgroup>
+        `;
+        document.getElementById('teacherName').placeholder = "e.g. Valued Clients & Patrons";
+        document.getElementById('salutation').value = "Patron";
+        document.getElementById('customRecipientBox').classList.remove('visible');
+      } else {
+        recSelect.innerHTML = `
+          <optgroup label="Parents & Grandparents">
+            <option value="parents">👨‍👩‍👧 Parents (Mom & Dad)</option>
+            <option value="mom">👩 Mother (Maa / Mummy / Amma)</option>
+            <option value="dad">👨 Father (Pitaji / Papa / Appa)</option>
+            <option value="paternal_grandparents">👴👵 Paternal Grandparents (Dada-Dadi)</option>
+            <option value="maternal_grandparents">👴👵 Maternal Grandparents (Nana-Nani)</option>
+            <option value="grandfather">👴 Grandfather (Dada / Nana)</option>
+            <option value="grandmother">👵 Grandmother (Dadi / Nani)</option>
+          </optgroup>
+          <optgroup label="Spouse, Partner & Children">
+            <option value="husband">🤵 Husband (Pati Parmeshwar)</option>
+            <option value="wife">👰 Wife (Dharampatni)</option>
+            <option value="son">👦 Son (Beta / Putr)</option>
+            <option value="daughter">👧 Daughter (Beti / Kanya)</option>
+            <option value="children">👦👧 Children (Kids / Bachhe)</option>
+            <option value="grandchild">🧒 Grandchild (Pota/Poti/Naati/Naatin)</option>
+          </optgroup>
+          <optgroup label="Siblings & Cousins">
+            <option value="elder_brother">👦 Elder Brother (Bade Bhaiya / Dada)</option>
+            <option value="younger_brother">👦 Younger Brother (Chhota Bhai / Anuj)</option>
+            <option value="elder_sister">👧 Elder Sister (Badi Didi / Akka)</option>
+            <option value="younger_sister">👧 Younger Sister (Chhoti Behen / Chhoti)</option>
+            <option value="sibling">👫 Sibling (Brother / Sister)</option>
+            <option value="cousin">🧑 Cousin Brother / Sister</option>
+          </optgroup>
+          <optgroup label="Uncles & Aunts (Paternal & Maternal)">
+            <option value="chacha_chachi">🧔🧕 Paternal Uncle & Aunt (Chacha-Chachi)</option>
+            <option value="tau_tai">🧔🧕 Elder Paternal Uncle & Aunt (Tauji-Taiji)</option>
+            <option value="bua_fufa">🧔🧕 Paternal Aunt & Uncle (Bua-Fufaji)</option>
+            <option value="mama_mami">🧔🧕 Maternal Uncle & Aunt (Mama-Mami)</option>
+            <option value="masi_mausa">🧔🧕 Maternal Aunt & Uncle (Masi-Mausaji)</option>
+          </optgroup>
+          <optgroup label="In-Laws & Extended Kinship">
+            <option value="inlaws">🏡 In-Laws (Sasural Parivar)</option>
+            <option value="father_in_law">👨 Father-in-Law (Sasurji)</option>
+            <option value="mother_in_law">👩 Mother-in-Law (Sasumaa)</option>
+            <option value="brother_in_law_devar">🧑 Brother-in-Law (Jeth / Devar / Sala / Jeeja)</option>
+            <option value="sister_in_law_nanad">👩 Sister-in-Law (Nanad / Bhabhi / Sali / Jethani)</option>
+            <option value="son_in_law">🤵 Son-in-Law (Damadji)</option>
+            <option value="daughter_in_law">👰 Daughter-in-Law (Bahurani)</option>
+            <option value="nephew_niece">🧒 Nephew / Niece (Bhatija/Bhanja/Bhatiji/Bhanji)</option>
+          </optgroup>
+          <optgroup label="Teachers, Mentors & Guides">
+            <option value="teacher">👨‍🏫 Teacher / Professor / Educator</option>
+            <option value="guru">🕉️ Spiritual Guru / Acharya / Preceptor</option>
+            <option value="mentor">💡 Life Mentor / Senior Guide</option>
+            <option value="doctor">🩺 Doctor / Healer</option>
+          </optgroup>
+          <optgroup label="Friends, Companions & Society">
+            <option value="best_friend">🤝 Best Friend / Childhood Friend</option>
+            <option value="close_friend">🧑 Close Friend / Companion</option>
+            <option value="colleague">💼 Colleague / Work Companion</option>
+            <option value="neighbor">🏡 Neighbor / Well Wisher</option>
+          </optgroup>
+          <option value="custom_personal">✨ Custom Recipient (Specify Role Below)</option>
+        `;
+
+        // Comprehensive Sender List Covering Every Possible Relation
+        document.getElementById('designation').innerHTML = `
+          <optgroup label="Descendants & Offspring">
+            <option value="Son">Son (Beta / Putr)</option>
+            <option value="Daughter">Daughter (Beti / Putri)</option>
+            <option value="Children">Loving Children</option>
+            <option value="Grandson">Grandson (Pota / Naati)</option>
+            <option value="Granddaughter">Granddaughter (Poti / Naatin)</option>
+            <option value="Grandchildren">Grandchildren</option>
+          </optgroup>
+          <optgroup label="Spouse & Life Partners">
+            <option value="Husband">Husband</option>
+            <option value="Wife">Wife</option>
+          </optgroup>
+          <optgroup label="Siblings & Cousins">
+            <option value="Brother">Brother (Bhaiya / Bhai)</option>
+            <option value="Younger Brother">Younger Brother (Chhota Bhai)</option>
+            <option value="Elder Brother">Elder Brother (Bada Bhai)</option>
+            <option value="Sister">Sister (Behen / Didi)</option>
+            <option value="Younger Sister">Younger Sister (Chhoti Behen)</option>
+            <option value="Elder Sister">Elder Sister (Badi Didi)</option>
+            <option value="Cousin">Cousin</option>
+          </optgroup>
+          <optgroup label="Parents & Eldership">
+            <option value="Father">Father (Papa / Dad)</option>
+            <option value="Mother">Mother (Mummy / Maa)</option>
+            <option value="Parents">Both Parents</option>
+            <option value="Grandfather">Grandfather (Dada / Nana)</option>
+            <option value="Grandmother">Grandmother (Dadi / Nani)</option>
+          </optgroup>
+          <optgroup label="Avuncular & Extended Kinship">
+            <option value="Nephew">Nephew (Bhatija / Bhanja)</option>
+            <option value="Niece">Niece (Bhatiji / Bhanji)</option>
+            <option value="Uncle">Uncle (Chacha / Mama / Tauji / Fufa)</option>
+            <option value="Aunt">Aunt (Chachi / Mami / Taiji / Bua / Masi)</option>
+          </optgroup>
+          <optgroup label="In-Laws & Affinity Relations">
+            <option value="Son-in-Law">Son-in-Law (Damad)</option>
+            <option value="Daughter-in-Law">Daughter-in-Law (Bahu)</option>
+            <option value="Brother-in-Law">Brother-in-Law (Jeeja / Sala / Devar)</option>
+            <option value="Sister-in-Law">Sister-in-Law (Bhabhi / Sali / Nanad)</option>
+            <option value="Father-in-Law">Father-in-Law (Sasurji)</option>
+            <option value="Mother-in-Law">Mother-in-Law (Sasumaa)</option>
+            <option value="Entire Family">Entire Family (Samast Parivar)</option>
+          </optgroup>
+          <optgroup label="Students, Disciples & Seekers">
+            <option value="Student">Student</option>
+            <option value="Disciple">Disciple (Shishya)</option>
+            <option value="Mentee">Mentee</option>
+            <option value="Alumnus">Alumnus</option>
+            <option value="Devotee">Devotee (Bhakta)</option>
+            <option value="Patient">Patient (Swasthya Anuyayi)</option>
+          </optgroup>
+          <optgroup label="Social, Friends & Colleagues">
+            <option value="Best Friend">Best Friend</option>
+            <option value="Childhood Friend">Childhood Friend</option>
+            <option value="Friend">Friend</option>
+            <option value="Colleague">Colleague</option>
+            <option value="Neighbor">Neighbor</option>
+            <option value="Well Wisher">Well Wisher (Shubhchintak)</option>
+          </optgroup>
+        `;
+        document.getElementById('teacherName').placeholder = "e.g. Mom & Dad";
+        document.getElementById('salutation').value = "Ji";
+      }
+
+      // 2. Populate Shloka Category Dropdown
+      const catSelect = document.getElementById('shlokaCategorySelect');
+      catSelect.innerHTML = '';
+      if (mode === 'business') {
+        document.getElementById('shlokaSectionHeading').textContent = "🏢 Select Business & Vedic Blessing Category:";
+        catSelect.innerHTML = `
+          <option value="occasion">🎉 Current Festival Commercial Blessing</option>
+          <option value="collaboration">🤝 Collaboration & Unity (Sangacchadhvam)</option>
+          <option value="prosperity">🪙 Prosperity, Wealth & Fortune (Lakshmi & Shubha Labh)</option>
+          <option value="excellence">⭐ Excellence, Duty & Engineering (Karmanye & Vishwakarma)</option>
+          <option value="general">🌐 Universal Peace & Client Welfare (Sarve Bhavantu)</option>
+          <option value="all">📖 View All Corporate Verses</option>
+          <option value="custom_shloka">✍️ Write / Type Custom Business Verse (Hindi/English)</option>
+        `;
+      } else {
+        document.getElementById('shlokaSectionHeading').textContent = "📜 Select Spiritual Shloka / Vedic Blessing Category:";
+        catSelect.innerHTML = `
+          <option value="occasion">🎉 Current Festival / Occasion Specific</option>
+          <option value="general">✨ General & Universal Well-being (Sarve Bhavantu)</option>
+          <option value="family">👨‍👩‍👧 Family, Parents & Harmony (Matru/Pitru Vandana)</option>
+          <option value="wisdom">📚 Wisdom, Guru & Learning (Guru Gita & Vidya)</option>
+          <option value="devotion">🙏 Deity Blessings (Rama, Shiva, Durga, Ganesha, Hanuman)</option>
+          <option value="all">📖 View Complete Sacred Catalog</option>
+          <option value="custom_shloka">✍️ Write / Type Custom Shloka or Verse (Hindi/English)</option>
+        `;
+      }
+
+      onOccasionChange();
+    }
+
+    function onRecipientCategoryChange() {
+      const cat = document.getElementById('recipientCategory').value;
+      const customBox = document.getElementById('customRecipientBox');
+      const nameInput = document.getElementById('teacherName');
+      const sal = document.getElementById('salutation');
+
+      if (cat === 'custom_personal') {
+        customBox.classList.add('visible');
+        nameInput.placeholder = "e.g. Name of Recipient";
+      } else {
+        customBox.classList.remove('visible');
+        
+        // Auto-configure appropriate salutations based on selection
+        if (['mom', 'dad', 'parents', 'paternal_grandparents', 'maternal_grandparents', 'grandfather', 'grandmother', 'father_in_law', 'mother_in_law', 'inlaws'].includes(cat)) {
+          sal.value = "Ji";
+          nameInput.placeholder = "e.g. Respected Name";
+        } else if (['teacher', 'mentor', 'doctor'].includes(cat)) {
+          sal.value = "Sir";
+          nameInput.placeholder = "e.g. Prof. / Dr. Sharma";
+        } else if (cat === 'guru') {
+          sal.value = "Ji";
+          nameInput.placeholder = "e.g. Guruji / Swamiji";
+        } else if (['elder_brother', 'younger_brother', 'brother_in_law_devar'].includes(cat)) {
+          sal.value = "Bhaiya";
+          nameInput.placeholder = "e.g. Brother's Name";
+        } else if (['elder_sister', 'younger_sister', 'sister_in_law_nanad'].includes(cat)) {
+          sal.value = "Didi";
+          nameInput.placeholder = "e.g. Sister's Name";
+        } else if (['chacha_chachi', 'tau_tai', 'bua_fufa', 'mama_mami', 'masi_mausa'].includes(cat)) {
+          sal.value = "Ji";
+          nameInput.placeholder = "e.g. Uncle / Aunt's Name";
+        } else if (['clients', 'patrons'].includes(cat)) {
+          sal.value = "Patron";
+          nameInput.placeholder = "Valued Clients & Patrons";
+        } else if (['partners', 'vendors', 'employees', 'board'].includes(cat)) {
+          sal.value = "Team";
+          nameInput.placeholder = "Esteemed Partners / Team";
+        } else {
+          sal.value = "Ji";
+          nameInput.placeholder = "e.g. Name of Recipient";
+        }
+      }
+
+      renderPresetMessages();
+    }
+
     function onShlokaCategoryChange() {
       const catMode = document.getElementById('shlokaCategorySelect').value;
       const customBox = document.getElementById('customShlokaBox');
@@ -842,22 +1043,22 @@
 
       const occKey = document.getElementById('occasionSelect').value;
       const shlokaSelect = document.getElementById('shlokaSelect');
+      const dataSource = (currentGreetingMode === 'business') ? CORPORATE_SHLOKAS : PERSONAL_SHLOKAS;
 
       shlokaSelect.innerHTML = '';
       let filteredKeys = [];
 
       if (catMode === 'occasion') {
-        filteredKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].festivals && SHLOKA_DATA[k].festivals.includes(occKey));
+        filteredKeys = Object.keys(dataSource).filter(k => dataSource[k].festivals && dataSource[k].festivals.includes(occKey));
         if (filteredKeys.length === 0) {
-          filteredKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].section === 'general');
+          filteredKeys = Object.keys(dataSource).filter(k => dataSource[k].category === 'general');
         }
       } else if (catMode === 'all') {
-        filteredKeys = Object.keys(SHLOKA_DATA);
+        filteredKeys = Object.keys(dataSource);
       } else {
-        filteredKeys = Object.keys(SHLOKA_DATA).filter(k => SHLOKA_DATA[k].section === catMode);
+        filteredKeys = Object.keys(dataSource).filter(k => dataSource[k].category === catMode);
       }
 
-      // Add a custom option inside the dropdown list as well
       const customOpt = document.createElement('option');
       customOpt.value = "custom_option";
       customOpt.textContent = "✍️ [Custom Verse - Type Below]";
@@ -866,7 +1067,7 @@
       filteredKeys.forEach(k => {
         const opt = document.createElement('option');
         opt.value = k;
-        opt.textContent = SHLOKA_DATA[k].label;
+        opt.textContent = dataSource[k].label;
         shlokaSelect.appendChild(opt);
       });
 
@@ -894,48 +1095,38 @@
       renderPresetMessages();
     }
 
-    function onRecipientCategoryChange() {
-      const cat = document.getElementById('recipientCategory').value;
-      const nameInput = document.getElementById('teacherName');
-      const sal = document.getElementById('salutation');
-
-      if (cat === 'clients') { nameInput.placeholder = "Valued Clients & Customers"; sal.value = "Patron"; }
-      else if (cat === 'partners') { nameInput.placeholder = "Esteemed Partners & Vendors"; sal.value = "Team"; }
-      else if (cat === 'employees') { nameInput.placeholder = "All Team Members"; sal.value = "Team"; }
-      else if (cat === 'parents') { nameInput.placeholder = "Mom & Dad"; sal.value = "Ji"; }
-      else if (cat === 'teacher') { nameInput.placeholder = "Prof. Sharma"; sal.value = "Sir"; }
-
-      renderPresetMessages();
-    }
-
     function renderPresetMessages() {
       const presetSelect = document.getElementById('presetSelect');
-      presetSelect.innerHTML = '';
+      const occKey = document.getElementById('occasionSelect').value;
+      const occTitle = (FESTIVAL_CONFIG[occKey]?.title || "Festive Greetings").replace(/✨|📚|🪔|🎆|🧵|🐘|🌺|🪁|🪈|🔱|🎨|🌙|🎄|🪙|🌅|🏹|🚩|⚙️|🪴|☸️|🕊️|🪯|🌿|🌼|🪕/g, '').trim();
 
+      presetSelect.innerHTML = '';
       let presets = {};
+
       if (currentGreetingMode === 'business') {
         presets = {
-          "b1": "On this auspicious festive occasion, we extend our heartfelt gratitude for your continued trust and partnership.\nMay this celebration bring exponential growth, success, and prosperity to you and your family.",
-          "b2": "Wishing our valued patrons and partners a blessed celebration!\nThank you for being an integral part of our journey. Looking forward to soaring to new heights together.",
-          "b3": "May the divine lights and joy of this festive season illuminate your home and business with peace, health, and limitless opportunities."
+          "b_festive": `On the auspicious occasion of ${occTitle}, we extend our heartfelt greetings to you and your family.\nMay this season inspire sustainable success, abundant opportunities, and ethical prosperity in all your endeavors.`,
+          "b_partnership": `Wishing our esteemed partners, clients, and team members a radiant ${occTitle}!\nThank you for your continuous trust, collaboration, and shared vision. Looking forward to reaching greater milestones together.`,
+          "b_gratitude": `May the sacred joy and divine illumination of ${occTitle} bring health, peace, and boundless vitality to your home and enterprise.`
         };
       } else {
         presets = {
-          "p1": "May the divine grace and joy of this sacred celebration fill your home with peace, robust health, and boundless abundance.",
-          "p2": "Your guidance and love are the bedrock of our lives. Wishing you endless happiness and longevity on this auspicious day!"
+          "p_festive": `Wishing you and your family a very happy and joyous ${occTitle}!\nMay the divine grace and light of this auspicious day bring good health, endless peace, and harmonious moments to your life.`,
+          "p_gratitude": `Your presence, guidance, and affection are my greatest blessing on this sacred day of ${occTitle}.\nThank you for being my constant anchor and source of strength.`,
+          "p_spiritual": `On this sacred celebration of ${occTitle}, may timeless wisdom illuminate your path, eradicate all doubts, and fill your heart with enduring tranquility.`
         };
       }
 
       Object.keys(presets).forEach(k => {
         const opt = document.createElement('option');
         opt.value = k;
-        opt.textContent = presets[k].substring(0, 48) + "...";
+        opt.textContent = presets[k].substring(0, 52) + "...";
         presetSelect.appendChild(opt);
       });
 
       const customOpt = document.createElement('option');
       customOpt.value = "custom";
-      customOpt.textContent = "-- Custom Message --";
+      customOpt.textContent = "-- Write Custom Message --";
       presetSelect.appendChild(customOpt);
 
       presetSelect.value = Object.keys(presets)[0];
@@ -950,11 +1141,11 @@
       }
     }
 
-    // Helper to get active shloka data (predefined or custom typed)
     function getActiveShlokaData() {
       const catMode = document.getElementById('shlokaCategorySelect').value;
       const shlokaKey = document.getElementById('shlokaSelect').value;
       const customText = document.getElementById('customShlokaText').value.trim();
+      const dataSource = (currentGreetingMode === 'business') ? CORPORATE_SHLOKAS : PERSONAL_SHLOKAS;
 
       if (catMode === 'custom_shloka' || shlokaKey === 'custom_option' || (customText && customText.length > 0 && (catMode === 'custom_shloka' || shlokaKey === 'custom_option'))) {
         return {
@@ -964,7 +1155,7 @@
           meaning: document.getElementById('customShlokaMeaning').value.trim() || "Custom Shloka & Spiritual Blessing"
         };
       }
-      return SHLOKA_DATA[shlokaKey] || SHLOKA_DATA["gen_sarve_bhavantu"];
+      return dataSource[shlokaKey] || dataSource[Object.keys(dataSource)[0]];
     }
 
     function toggleShlokaMeaning(show) {
@@ -988,9 +1179,14 @@
       const bName = document.getElementById('businessName').value.trim();
       const name = document.getElementById('teacherName').value.trim();
       const sal = document.getElementById('salutation').value;
+      const recCat = document.getElementById('recipientCategory').value;
+      const customRole = document.getElementById('customRoleTitle').value.trim();
+      const customSal = document.getElementById('customSalutationInput').value.trim();
 
       let toDisplay = name ? `To: ${name} ${sal}`.trim() : "✨ Special Festive Greeting ✨";
-      if (currentGreetingMode === 'business' && bName) {
+      if (recCat === 'custom_personal') {
+        toDisplay = `To: ${name || 'Dearest One'}${customRole ? ' (' + customRole + ')' : ''} ${customSal}`.trim();
+      } else if (currentGreetingMode === 'business' && bName) {
         toDisplay = `${bName}\nWishes: ${name || 'You'}`;
       }
 
@@ -1011,6 +1207,8 @@
         bl: document.getElementById('businessLink').value.trim(),
         o: document.getElementById('occasionSelect').value,
         c: document.getElementById('recipientCategory').value,
+        cr: document.getElementById('customRoleTitle').value.trim(),
+        cs: document.getElementById('customSalutationInput').value.trim(),
         t: document.getElementById('teacherName').value.trim(),
         ti: document.getElementById('salutation').value,
         sc: document.getElementById('shlokaCategorySelect').value,
@@ -1033,7 +1231,7 @@
       const url = getGeneratedURL();
       const bName = document.getElementById('businessName').value.trim();
       const sender = bName ? bName : (document.getElementById('studentName').value.trim() || 'Us');
-      const text = `🌸 *Festive Greeting from ${sender}* 🌸\n\nI have crafted an interactive greeting card for you with traditional animations and blessings.\n\n👉 *Tap to open your card:* \n${url}`;
+      const text = `🌸 *Festive Greeting from ${sender}* 🌸\n\nI have crafted an interactive greeting card with animations and traditional blessings.\n\n👉 *Tap to open your card:* \n${url}`;
       window.location.href = `whatsapp://send?text=${encodeURIComponent(text)}`;
     }
 
@@ -1271,13 +1469,23 @@
       const sName = document.getElementById('studentName').value.trim();
       const bName = document.getElementById('businessName').value.trim();
       const custom = document.getElementById('customMessage').value.trim();
+      const recCat = document.getElementById('recipientCategory').value;
+      const customRole = document.getElementById('customRoleTitle').value.trim();
+      const customSal = document.getElementById('customSalutationInput').value.trim();
+
+      let salutationDisplay = sal ? ' ' + sal : '';
+      let recipientRoleNotice = '';
+      if (recCat === 'custom_personal') {
+        salutationDisplay = customSal ? ' ' + customSal : '';
+        recipientRoleNotice = customRole ? ` (${customRole})` : '';
+      }
 
       let signOff = `${des} ${sName ? '— ' + sName : ''}`;
       if (currentGreetingMode === 'business' && bName) {
         signOff = `Warm Regards,\n${bName} (${des} ${sName ? '— ' + sName : ''})`;
       }
 
-      fullMsg = `Dear ${name} ${sal},\n\n${custom}\n\n${signOff}`;
+      fullMsg = `Dear ${name}${recipientRoleNotice}${salutationDisplay},\n\n${custom}\n\n${signOff}`;
       typeWriter();
     }
 
@@ -1312,7 +1520,7 @@
     // 🚀 INITIALIZATION & URL HYDRATION
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      onOccasionChange();
+      setGreetingMode('personal');
       initParticles('spark');
 
       const params = new URLSearchParams(window.location.search);
@@ -1322,7 +1530,12 @@
         if (params.has('bs')) document.getElementById('businessSlogan').value = params.get('bs');
         if (params.has('bl')) document.getElementById('businessLink').value = params.get('bl');
         if (params.has('o')) document.getElementById('occasionSelect').value = params.get('o');
-        if (params.has('c')) document.getElementById('recipientCategory').value = params.get('c');
+        if (params.has('c')) {
+          document.getElementById('recipientCategory').value = params.get('c');
+          onRecipientCategoryChange();
+        }
+        if (params.has('cr')) document.getElementById('customRoleTitle').value = params.get('cr');
+        if (params.has('cs')) document.getElementById('customSalutationInput').value = params.get('cs');
         if (params.has('t')) document.getElementById('teacherName').value = params.get('t');
         if (params.has('ti')) document.getElementById('salutation').value = params.get('ti');
         if (params.has('sc')) {
